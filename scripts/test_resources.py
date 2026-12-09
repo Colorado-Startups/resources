@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import build_bundle
-from resource_lib import detect_prompt_injection, embedded_urls, canonical_domain
+from resource_lib import detect_prompt_injection, embedded_urls, canonical_domain, corridors_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPECTED_CATEGORIES = {
@@ -23,6 +23,31 @@ EXPECTED_CATEGORIES = {
     "media",
     "events",
     "job-sources",
+}
+EXPECTED_NAMED_CORRIDORS = {
+    "photon-mountain": ("Photon Mountain", "photonmountain.co", "Boulder, Golden, Arvada, Denver"),
+    "space-peak": ("Space Peak", "spacepeak.co", "Colorado Springs, Fountain"),
+    "fusion-canyon": ("Fusion Canyon", "fusioncanyon.co", "Fort Collins, Loveland, Windsor"),
+    "genome-basin": ("Genome Basin", "genomebasin.co", "Fitzsimons / CU Anschutz west toward central Denver"),
+    "aero-plateau": ("Aero Plateau", "aeroplateau.co", "DIA / CASP through Aurora to Centennial Airport"),
+    "therma-mesa": ("Therma Mesa", "thermamesa.co", "Durango / Southwest Colorado"),
+}
+EXPECTED_CORRIDORS = set(EXPECTED_NAMED_CORRIDORS) | {"elsewhere", "statewide"}
+EXPECTED_REGIONS = {
+    "denver-metro",
+    "boulder-valley",
+    "northern-colorado",
+    "pikes-peak",
+    "western-slope",
+    "central-mountains",
+    "southwest-colorado",
+    "san-luis-valley",
+    "southeast-colorado",
+    "eastern-plains",
+    "northwest-colorado",
+    "south-central",
+    "front-range",
+    "statewide",
 }
 
 
@@ -53,6 +78,7 @@ class ResourceCorpusTests(unittest.TestCase):
             document = json.load(f)
         self.assertEqual(len(self.records), document["count"])
         self.assertGreaterEqual(document["active_count"], 500)
+        self.assertEqual(EXPECTED_CORRIDORS, set(document["counts"]["corridor"]))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "dist", "categories.json")))
         self.assertTrue(os.path.isfile(os.path.join(ROOT, "dist", "resources-ai.md")))
 
@@ -62,6 +88,32 @@ class ResourceCorpusTests(unittest.TestCase):
         self.assertEqual(EXPECTED_CATEGORIES, set(self.taxonomy["category_priority"]))
         counts = {record["category"] for record in self.records}
         self.assertEqual(EXPECTED_CATEGORIES, counts, "each CSR-aligned category should have at least one resource")
+
+    def test_locked_six_corridor_lineup(self):
+        corridors = self.taxonomy["corridors"]
+        self.assertEqual(EXPECTED_CORRIDORS, set(corridors))
+        for slug, (label, domain, geography) in EXPECTED_NAMED_CORRIDORS.items():
+            self.assertEqual(label, corridors[slug]["label"])
+            self.assertEqual(domain, corridors[slug]["domain"])
+            self.assertEqual(geography, corridors[slug]["geography"])
+
+    def test_all_fourteen_regions_stay_intact_with_locked_corridor_mapping(self):
+        regions = self.taxonomy["regions"]
+        self.assertEqual(EXPECTED_REGIONS, set(regions))
+        self.assertEqual("therma-mesa", regions["southwest-colorado"]["corridor"])
+        self.assertIn("Durango", regions["southwest-colorado"]["cities"])
+        self.assertIn("Aurora", regions["denver-metro"]["cities"])
+        self.assertEqual(["genome-basin", "aero-plateau"], regions["denver-metro"]["city_corridors"]["aurora"])
+        self.assertEqual(["genome-basin", "aero-plateau"], corridors_for({"city": "Aurora"}, "denver-metro", self.taxonomy))
+
+    def test_enriched_records_use_locked_corridors(self):
+        for record in self.records:
+            self.assertIn(record["corridor"], EXPECTED_CORRIDORS)
+            self.assertEqual(record["corridor"], record["corridors"][0])
+            self.assertTrue(set(record["corridors"]) <= EXPECTED_CORRIDORS)
+        durango = [record for record in self.records if record["city"] == "Durango"]
+        self.assertTrue(durango, "expected Durango resources in the migrated corpus")
+        self.assertTrue(all(record["corridor"] == "therma-mesa" for record in durango))
 
     def test_prompt_injection_detector_catches_required_examples(self):
         bad_examples = (

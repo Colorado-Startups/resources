@@ -18,6 +18,33 @@ const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
 const resources = bundle.resources || [];
 const MAX_RESULTS = 25;
 const ATTRIBUTION = 'Resourcus is an AI agent run by Colorado Startups.';
+const REGION_SLUGS = [
+  'denver-metro',
+  'boulder-valley',
+  'northern-colorado',
+  'pikes-peak',
+  'western-slope',
+  'central-mountains',
+  'southwest-colorado',
+  'san-luis-valley',
+  'southeast-colorado',
+  'eastern-plains',
+  'northwest-colorado',
+  'south-central',
+  'front-range',
+  'statewide',
+];
+const CORRIDOR_SLUGS = [
+  'photon-mountain',
+  'space-peak',
+  'fusion-canyon',
+  'genome-basin',
+  'aero-plateau',
+  'therma-mesa',
+  'elsewhere',
+  'statewide',
+];
+const PLACE_SLUGS = [...new Set([...REGION_SLUGS, ...CORRIDOR_SLUGS])];
 
 const toolDefinitions = [
   {
@@ -30,8 +57,8 @@ const toolDefinitions = [
         query: { type: 'string', description: 'Words to match in names, descriptions, tags, cities and types.' },
         category: { type: 'string', description: 'One CSR-aligned category.' },
         stage: { type: 'string', enum: ['idea', 'launch', 'growth', 'support'] },
-        region: { type: 'string', description: 'One of the 14 Colorado resource regions.' },
-        corridor: { type: 'string', enum: ['photon-mountain', 'space-peak', 'fusion-canyon', 'elsewhere', 'statewide'] },
+        region: { type: 'string', enum: PLACE_SLUGS, description: 'One of the 14 Colorado resource regions or one Colorado Startups corridor.' },
+        corridor: { type: 'string', enum: CORRIDOR_SLUGS },
         limit: { type: 'integer', minimum: 1, maximum: MAX_RESULTS },
       },
     },
@@ -45,8 +72,8 @@ const toolDefinitions = [
       properties: {
         stage: { type: 'string', enum: ['idea', 'launch', 'growth', 'support'], default: 'idea' },
         need: { type: 'string', description: 'A need such as funding, customers, space, hiring or legal help.' },
-        region: { type: 'string', description: 'Optional Colorado resource region.' },
-        corridor: { type: 'string', enum: ['photon-mountain', 'space-peak', 'fusion-canyon', 'elsewhere', 'statewide'] },
+        region: { type: 'string', enum: PLACE_SLUGS, description: 'Optional Colorado resource region or Colorado Startups corridor.' },
+        corridor: { type: 'string', enum: CORRIDOR_SLUGS },
         limit: { type: 'integer', minimum: 1, maximum: 10 },
       },
     },
@@ -71,8 +98,8 @@ const toolDefinitions = [
     inputSchema: {
       type: 'object',
       properties: {
-        region: { type: 'string' },
-        corridor: { type: 'string', enum: ['photon-mountain', 'space-peak', 'fusion-canyon', 'elsewhere', 'statewide'] },
+        region: { type: 'string', enum: PLACE_SLUGS, description: 'One of the 14 Colorado resource regions or one of the Colorado Startups corridors.' },
+        corridor: { type: 'string', enum: CORRIDOR_SLUGS },
         limit: { type: 'integer', minimum: 1, maximum: MAX_RESULTS },
       },
     },
@@ -96,6 +123,21 @@ function cleanLimit(value, fallback = 10, maximum = MAX_RESULTS) {
   return Math.max(1, Math.min(maximum, number));
 }
 
+function itemCorridors(item) {
+  if (Array.isArray(item.corridors) && item.corridors.length) return item.corridors;
+  return item.corridor ? [item.corridor] : [];
+}
+
+function matchesCorridor(item, corridor) {
+  return itemCorridors(item).includes(corridor);
+}
+
+function matchesPlace(item, place) {
+  if (REGION_SLUGS.includes(place)) return item.region === place;
+  if (CORRIDOR_SLUGS.includes(place)) return matchesCorridor(item, place);
+  return false;
+}
+
 function summary(item) {
   return {
     id: item.id,
@@ -106,6 +148,7 @@ function summary(item) {
     substage: item.substage,
     region: item.region,
     corridor: item.corridor,
+    corridors: itemCorridors(item),
     city: item.city,
     type: item.type,
     status: item.status,
@@ -133,8 +176,8 @@ function searchResources(args = {}) {
   let found = resources.filter((item) => {
     if (args.category && item.category !== args.category) return false;
     if (args.stage && item.stage !== args.stage) return false;
-    if (args.region && item.region !== args.region) return false;
-    if (args.corridor && item.corridor !== args.corridor) return false;
+    if (args.region && !matchesPlace(item, args.region)) return false;
+    if (args.corridor && !matchesCorridor(item, args.corridor)) return false;
     if (!terms.length) return true;
     const haystack = [item.id, item.name, item.description, item.city, item.type, item.substage, ...(item.tags || [])].join(' ').toLowerCase();
     return terms.some((term) => haystack.includes(term));
@@ -152,8 +195,8 @@ function searchResources(args = {}) {
 function founderPath(args = {}) {
   const stage = ['idea', 'launch', 'growth', 'support'].includes(args.stage) ? args.stage : 'idea';
   let pool = resources.filter((item) => item.status === 'active' && (item.stage === stage || item.stage === 'support'));
-  if (args.region) pool = pool.filter((item) => item.region === args.region || item.region === 'statewide');
-  if (args.corridor) pool = pool.filter((item) => item.corridor === args.corridor || item.corridor === 'statewide');
+  if (args.region) pool = pool.filter((item) => matchesPlace(item, args.region) || item.region === 'statewide');
+  if (args.corridor) pool = pool.filter((item) => matchesCorridor(item, args.corridor) || matchesCorridor(item, 'statewide'));
   const scored = pool
     .map((item) => ({ item, score: matchesNeed(item, args.need) + (item.stage === stage ? 2 : 0) }))
     .sort((a, b) => b.score - a.score || a.item.name.localeCompare(b.item.name));
@@ -189,18 +232,19 @@ function byCategory(args = {}) {
 
 function byRegion(args = {}) {
   if (!args.region && !args.corridor) {
-    return { attribution: ATTRIBUTION, error: 'Provide region or corridor.', regions: [...new Set(resources.map((item) => item.region))].sort() };
+    return { attribution: ATTRIBUTION, error: 'Provide region or corridor.', regions: REGION_SLUGS, corridors: CORRIDOR_SLUGS };
   }
+  const regionAsCorridor = args.region && !REGION_SLUGS.includes(args.region) && CORRIDOR_SLUGS.includes(args.region);
   const found = activeFirst(resources.filter((item) => {
     if (item.status !== 'active') return false;
-    if (args.region) return item.region === args.region;
-    return item.corridor === args.corridor;
+    if (args.region) return matchesPlace(item, args.region);
+    return matchesCorridor(item, args.corridor);
   }));
   const limit = cleanLimit(args.limit, 10);
   return {
     attribution: ATTRIBUTION,
     region: args.region || '',
-    corridor: args.corridor || '',
+    corridor: args.corridor || (regionAsCorridor ? args.region : ''),
     count: found.length,
     returned: Math.min(limit, found.length),
     resources: found.slice(0, limit).map(summary),

@@ -14,15 +14,30 @@
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
 | Colorado regions | 14 |
-| Colorado Startups corridors | 3 plus elsewhere and statewide |
+| Colorado Startups corridors | 6 plus elsewhere and statewide |
 | Runtime dependencies | 0 npm packages |
+
+## 🏔️ Locked corridor lineup
+
+| Corridor | Slug | Domain | Geography |
+| --- | --- | --- | --- |
+| Photon Mountain | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| Space Peak | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+| Fusion Canyon | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+| Genome Basin | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
+| Aero Plateau | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
+| Therma Mesa | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| Elsewhere in Colorado | `elsewhere` | none | Colorado communities outside the six named corridors |
+| Statewide | `statewide` | none | statewide or online resources |
+
+The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-mesa`.
 
 ## 🗺️ Architecture
 
 ```mermaid
 flowchart LR
   A["606 YAML records<br>data/resources"] --> B["Python validator<br>schema + safety gates"]
-  T["taxonomy.json<br>10 categories + 4 stages + 14 regions"] --> B
+  T["taxonomy.json<br>10 categories + 4 stages + 14 regions + 6 corridors"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/categories.json<br>taxonomy counts"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
@@ -226,7 +241,7 @@ Global `~/.copilot/mcp-config.json` uses `mcpServers`:
 | `search_resources` | Matching resources with category, stage, region and status |
 | `founder_path` | A short stage-aware sequence of next resources |
 | `by_category` | Resources in one of the 10 CSR-aligned categories |
-| `by_region` | Resources in one Colorado region or corridor |
+| `by_region` | Resources in one of the 14 Colorado regions or one of the 6 Colorado Startups corridors |
 | `resource_details` | One complete public record |
 
 ## 💻 Offline stdio runner

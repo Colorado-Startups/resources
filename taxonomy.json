@@ -293,19 +293,43 @@
   "corridors": {
     "photon-mountain": {
       "label": "Photon Mountain",
-      "summary": "Denver, Boulder, Golden and nearby Front Range communities."
+      "domain": "photonmountain.co",
+      "geography": "Boulder, Golden, Arvada, Denver",
+      "summary": "Boulder, Golden, Arvada and Denver."
     },
     "space-peak": {
       "label": "Space Peak",
-      "summary": "Colorado Springs, Fountain and the Pikes Peak region."
+      "domain": "spacepeak.co",
+      "geography": "Colorado Springs, Fountain",
+      "summary": "Colorado Springs and Fountain."
     },
     "fusion-canyon": {
       "label": "Fusion Canyon",
-      "summary": "Fort Collins, Loveland, Windsor and nearby Northern Colorado communities."
+      "domain": "fusioncanyon.co",
+      "geography": "Fort Collins, Loveland, Windsor",
+      "summary": "Fort Collins, Loveland and Windsor."
+    },
+    "genome-basin": {
+      "label": "Genome Basin",
+      "domain": "genomebasin.co",
+      "geography": "Fitzsimons / CU Anschutz west toward central Denver",
+      "summary": "Fitzsimons and CU Anschutz west toward central Denver."
+    },
+    "aero-plateau": {
+      "label": "Aero Plateau",
+      "domain": "aeroplateau.co",
+      "geography": "DIA / CASP through Aurora to Centennial Airport",
+      "summary": "DIA and CASP through Aurora to Centennial Airport."
+    },
+    "therma-mesa": {
+      "label": "Therma Mesa",
+      "domain": "thermamesa.co",
+      "geography": "Durango / Southwest Colorado",
+      "summary": "Durango and Southwest Colorado."
     },
     "elsewhere": {
       "label": "Elsewhere in Colorado",
-      "summary": "Colorado communities outside the three named corridors."
+      "summary": "Colorado communities outside the six named corridors."
     },
     "statewide": {
       "label": "Statewide",
@@ -316,6 +340,12 @@
     "denver-metro": {
       "label": "Denver Metro",
       "corridor": "photon-mountain",
+      "city_corridors": {
+        "aurora": [
+          "genome-basin",
+          "aero-plateau"
+        ]
+      },
       "cities": [
         "Denver",
         "Golden",
@@ -401,7 +431,7 @@
     },
     "southwest-colorado": {
       "label": "Southwest Colorado",
-      "corridor": "elsewhere",
+      "corridor": "therma-mesa",
       "cities": [
         "Durango",
         "Cortez",

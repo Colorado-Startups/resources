@@ -11,12 +11,27 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const serverPath = path.join(root, 'mcp', 'stdio-server.mjs');
 const bundlePath = path.join(root, 'dist', 'resources.json');
+const NAMED_CORRIDOR_SLUGS = ['photon-mountain', 'space-peak', 'fusion-canyon', 'genome-basin', 'aero-plateau', 'therma-mesa'];
+const REGION_SLUGS = [
+  'denver-metro',
+  'boulder-valley',
+  'northern-colorado',
+  'pikes-peak',
+  'western-slope',
+  'central-mountains',
+  'southwest-colorado',
+  'san-luis-valley',
+  'southeast-colorado',
+  'eastern-plains',
+  'northwest-colorado',
+  'south-central',
+  'front-range',
+  'statewide',
+];
 
 before(() => {
-  if (!fs.existsSync(bundlePath)) {
-    const build = spawnSync('python3', ['-I', path.join(root, 'scripts', 'build_bundle.py')], { cwd: root, encoding: 'utf8' });
-    assert.equal(build.status, 0, `bundle build failed: ${build.stderr}`);
-  }
+  const build = spawnSync('python3', ['-I', path.join(root, 'scripts', 'build_bundle.py')], { cwd: root, encoding: 'utf8' });
+  assert.equal(build.status, 0, `bundle build failed: ${build.stderr}`);
 });
 
 function session(messages) {
@@ -67,6 +82,56 @@ test('tools/list returns the five Resourcus tools', async () => {
   assert.equal(replies.length, 1);
   const names = replies[0].result.tools.map((tool) => tool.name).sort();
   assert.deepEqual(names, ['by_category', 'by_region', 'founder_path', 'resource_details', 'search_resources']);
+});
+
+test('by_region schema exposes six corridors and fourteen regions', async () => {
+  const replies = await session([{ jsonrpc: '2.0', id: 1, method: 'tools/list' }]);
+  const tool = replies[0].result.tools.find((entry) => entry.name === 'by_region');
+  const regionEnum = tool.inputSchema.properties.region.enum;
+  const corridorEnum = tool.inputSchema.properties.corridor.enum;
+  for (const slug of NAMED_CORRIDOR_SLUGS) {
+    assert.ok(regionEnum.includes(slug), `region enum includes ${slug}`);
+    assert.ok(corridorEnum.includes(slug), `corridor enum includes ${slug}`);
+  }
+  for (const slug of REGION_SLUGS) {
+    assert.ok(regionEnum.includes(slug), `region enum includes ${slug}`);
+  }
+});
+
+test('by_region accepts each of the six corridor slugs in the region input', async () => {
+  const calls = NAMED_CORRIDOR_SLUGS.map((slug, index) => ({
+    jsonrpc: '2.0',
+    id: index + 1,
+    method: 'tools/call',
+    params: { name: 'by_region', arguments: { region: slug, limit: 25 } },
+  }));
+  const replies = await session(calls);
+  assert.equal(replies.length, NAMED_CORRIDOR_SLUGS.length);
+  for (const [index, slug] of NAMED_CORRIDOR_SLUGS.entries()) {
+    const payload = JSON.parse(replies[index].result.content[0].text);
+    assert.equal(payload.error, undefined);
+    assert.equal(payload.corridor, slug);
+    assert.ok(Number.isInteger(payload.count), `${slug} returns a numeric count`);
+    assert.ok(payload.resources.every((item) => item.corridors.includes(slug)), `${slug} rows match the corridor`);
+  }
+});
+
+test('by_region accepts each of the fourteen region slugs', async () => {
+  const calls = REGION_SLUGS.map((slug, index) => ({
+    jsonrpc: '2.0',
+    id: index + 1,
+    method: 'tools/call',
+    params: { name: 'by_region', arguments: { region: slug, limit: 1 } },
+  }));
+  const replies = await session(calls);
+  assert.equal(replies.length, REGION_SLUGS.length);
+  for (const [index, slug] of REGION_SLUGS.entries()) {
+    const payload = JSON.parse(replies[index].result.content[0].text);
+    assert.equal(payload.error, undefined);
+    assert.equal(payload.region, slug);
+    assert.ok(Number.isInteger(payload.count), `${slug} returns a numeric count`);
+    assert.ok(payload.resources.every((item) => item.region === slug), `${slug} rows match the region`);
+  }
 });
 
 test('mixed batch returns an array with one reply per non-notification request', async () => {

@@ -209,9 +209,19 @@ def region_for(record, taxonomy, city_map=None):
 
 
 def corridor_for_region(region, taxonomy):
-    """Return the corridor for a region, or statewide when the region is missing."""
+    """Return the primary corridor for a region, or statewide when the region is missing."""
     data = taxonomy.get("regions", {}).get(region or "", {})
     return data.get("corridor", "statewide")
+
+
+def corridors_for(record, region, taxonomy):
+    """Return every corridor that matches a resource, including city-level overlaps."""
+    data = taxonomy.get("regions", {}).get(region or "", {})
+    city = str(record.get("city", "")).strip().casefold()
+    city_corridors = data.get("city_corridors", {}).get(city)
+    if city_corridors:
+        return list(city_corridors)
+    return [corridor_for_region(region, taxonomy)]
 
 
 def validate_record(record, path, taxonomy):
