@@ -1,0 +1,51 @@
+name: Bug
+description: Report a tooling, bundle, MCP or validation problem.
+title: "Bug: "
+labels: ["bug", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        | Helpful details | Why |
+        | --- | --- |
+        | Command output | Shows the exact failing gate |
+        | Resource id | Narrows data problems |
+        | Tool name | Narrows MCP problems |
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - resource data
+        - taxonomy
+        - bundle builder
+        - link checker
+        - harvester
+        - Resourcus MCP
+        - plugin or skill
+        - documentation
+        - CI
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Paste command output without secrets or contact data.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run command
+        2. Observe output
+    validations:
+      required: true

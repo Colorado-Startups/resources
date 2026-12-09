@@ -1,0 +1,15 @@
+{
+  "name": "colorado-startups-resources",
+  "description": "Resourcus, an AI agent run by Colorado Startups, for Colorado startup resource discovery.",
+  "owner": {
+    "name": "Colorado Startups",
+    "url": "https://coloradostartups.org"
+  },
+  "plugins": [
+    {
+      "name": "resourcus",
+      "source": "./plugins/resourcus",
+      "description": "The read-only Resourcus MCP server, an AI agent run by Colorado Startups, plus a resource discovery skill."
+    }
+  ]
+}

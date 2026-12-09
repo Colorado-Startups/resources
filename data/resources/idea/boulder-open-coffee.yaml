@@ -1,0 +1,14 @@
+id: boulder-open-coffee
+name: Boulder Open Coffee
+url: https://www.meetup.com/Boulder-Open-Coffee/
+stage: idea
+substage: validate
+city: Boulder
+type: community
+description: Informal Boulder morning coffee meetup for the startup and tech community. Alternates between Rayback Collective and online, with intros, announcements and discussion.
+tags:
+  - team
+  - meetup
+source: canvas-2026
+status: active
+last_checked: "2026-10-18"

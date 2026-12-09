@@ -1,0 +1,16 @@
+{
+  "name": "resourcus",
+  "displayName": "Resourcus by Colorado Startups",
+  "version": "1.0.0",
+  "description": "Read-only Colorado startup resource discovery through Resourcus, an AI agent run by Colorado Startups.",
+  "author": {
+    "name": "Colorado Startups",
+    "url": "https://coloradostartups.org"
+  },
+  "homepage": "https://coloradostartups.org/resources/",
+  "repository": "https://github.com/Colorado-Startups/resources",
+  "license": "0BSD",
+  "privacyPolicyUrl": "https://coloradostartups.org/privacy/",
+  "supportUrl": "https://github.com/Colorado-Startups/resources/issues",
+  "keywords": ["colorado", "startups", "resources", "founders", "mcp"]
+}

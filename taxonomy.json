@@ -1,0 +1,502 @@
+{
+  "schema": "colorado-startups.resources.taxonomy/v1",
+  "categories": {
+    "funding": {
+      "label": "Funding",
+      "summary": "Investors, funds, grants, lenders and capital programs.",
+      "match": {
+        "types": [
+          "investor"
+        ],
+        "substages": [
+          "investors"
+        ],
+        "tags": [
+          "venture-capital",
+          "seed",
+          "investors",
+          "series-a",
+          "series-c",
+          "private-equity",
+          "banking",
+          "finance"
+        ],
+        "keywords": [
+          "venture capital",
+          "angel investor",
+          "seed fund",
+          "loan fund"
+        ]
+      }
+    },
+    "programs": {
+      "label": "Programs",
+      "summary": "Accelerators, incubators, venture studios and structured founder programs.",
+      "match": {
+        "types": [
+          "accelerator",
+          "incubator"
+        ],
+        "substages": [],
+        "tags": [
+          "accelerator",
+          "incubator",
+          "pitch"
+        ],
+        "keywords": [
+          "accelerator",
+          "incubator",
+          "venture studio",
+          "founder program"
+        ]
+      }
+    },
+    "communities-and-spaces": {
+      "label": "Communities and spaces",
+      "summary": "Founder communities, meetups, coworking spaces and innovation centers.",
+      "match": {
+        "types": [
+          "community",
+          "coworking"
+        ],
+        "substages": [
+          "organizations"
+        ],
+        "tags": [
+          "meetup",
+          "coworking",
+          "networking",
+          "community"
+        ],
+        "keywords": [
+          "coworking",
+          "meetup",
+          "founder community"
+        ]
+      }
+    },
+    "economic-development": {
+      "label": "Economic development",
+      "summary": "Public agencies, chambers, nonprofit ecosystem builders and place based initiatives.",
+      "match": {
+        "types": [
+          "government",
+          "nonprofit"
+        ],
+        "substages": [],
+        "tags": [
+          "economic-development"
+        ],
+        "keywords": [
+          "economic development",
+          "chamber of commerce",
+          "small business development center"
+        ]
+      }
+    },
+    "service-providers": {
+      "label": "Service providers",
+      "summary": "Legal, accounting, banking, hiring, marketing, product and operations specialists.",
+      "match": {
+        "types": [
+          "service-provider",
+          "other",
+          "tool"
+        ],
+        "substages": [
+          "service-providers"
+        ],
+        "tags": [
+          "legal",
+          "accounting",
+          "consulting",
+          "marketing",
+          "insurance",
+          "real-estate",
+          "patents",
+          "branding"
+        ],
+        "keywords": [
+          "law firm",
+          "accounting",
+          "consulting",
+          "marketing agency"
+        ]
+      }
+    },
+    "universities-and-research": {
+      "label": "Universities and research",
+      "summary": "University entrepreneurship centers, technology transfer, research commercialization and labs.",
+      "match": {
+        "types": [
+          "university"
+        ],
+        "substages": [],
+        "tags": [
+          "university"
+        ],
+        "keywords": [
+          "university",
+          "technology transfer",
+          "research commercialization",
+          "i-corps"
+        ]
+      }
+    },
+    "workforce-development": {
+      "label": "Workforce development",
+      "summary": "Education, training, apprenticeships, technical skills and talent development.",
+      "match": {
+        "types": [
+          "education"
+        ],
+        "substages": [
+          "educate"
+        ],
+        "tags": [
+          "coding",
+          "skills",
+          "training"
+        ],
+        "keywords": [
+          "bootcamp",
+          "training",
+          "apprenticeship",
+          "workforce development",
+          "coding school"
+        ]
+      }
+    },
+    "media": {
+      "label": "Media",
+      "summary": "Newsrooms, publications, podcasts and newsletters covering Colorado startups.",
+      "match": {
+        "types": [
+          "media"
+        ],
+        "substages": [],
+        "tags": [
+          "news",
+          "blog",
+          "podcast"
+        ],
+        "keywords": [
+          "startup news",
+          "business journal",
+          "podcast",
+          "newsletter"
+        ]
+      }
+    },
+    "events": {
+      "label": "Events",
+      "summary": "Pitch events, demo days, hackathons, conferences and founder gatherings.",
+      "match": {
+        "types": [
+          "event"
+        ],
+        "substages": [],
+        "tags": [
+          "events",
+          "hackathon"
+        ],
+        "keywords": [
+          "demo day",
+          "pitch event",
+          "hackathon",
+          "conference"
+        ]
+      }
+    },
+    "job-sources": {
+      "label": "Job sources",
+      "summary": "Startup job boards, career lists and talent marketplaces.",
+      "match": {
+        "types": [],
+        "substages": [],
+        "tags": [
+          "jobs",
+          "careers",
+          "job-source"
+        ],
+        "ids": [
+          "built-in-colorado",
+          "colorado-startup-jobs"
+        ],
+        "keywords": [
+          "job listings",
+          "job board",
+          "career board",
+          "startup jobs"
+        ]
+      }
+    }
+  },
+  "category_order": [
+    "funding",
+    "programs",
+    "communities-and-spaces",
+    "economic-development",
+    "service-providers",
+    "universities-and-research",
+    "workforce-development",
+    "media",
+    "events",
+    "job-sources"
+  ],
+  "category_priority": [
+    "job-sources",
+    "media",
+    "events",
+    "funding",
+    "universities-and-research",
+    "economic-development",
+    "programs",
+    "communities-and-spaces",
+    "workforce-development",
+    "service-providers"
+  ],
+  "stages": {
+    "idea": {
+      "label": "Idea",
+      "summary": "Explore, learn, validate and find the first team.",
+      "substages": {
+        "validate": "Customer discovery, validation, community and first team.",
+        "educate": "Education, skills and founder basics."
+      }
+    },
+    "launch": {
+      "label": "Launch",
+      "summary": "Form the company, build the first product and enter the market.",
+      "substages": {
+        "develop": "Programs and places that help build and launch.",
+        "investors": "Early capital sources.",
+        "service-providers": "Providers for formation, operations and go to market."
+      }
+    },
+    "growth": {
+      "label": "Growth",
+      "summary": "Scale customers, team, operations and capital.",
+      "substages": {
+        "investors": "Growth capital sources.",
+        "service-providers": "Providers for scaling customers, team and operations."
+      }
+    },
+    "support": {
+      "label": "Support",
+      "summary": "Ongoing ecosystem support across every stage.",
+      "substages": {
+        "organizations": "Ecosystem organizations that support founders across stages."
+      }
+    }
+  },
+  "corridors": {
+    "photon-mountain": {
+      "label": "Photon Mountain",
+      "summary": "Denver, Boulder, Golden and nearby Front Range communities."
+    },
+    "space-peak": {
+      "label": "Space Peak",
+      "summary": "Colorado Springs, Fountain and the Pikes Peak region."
+    },
+    "fusion-canyon": {
+      "label": "Fusion Canyon",
+      "summary": "Fort Collins, Loveland, Windsor and nearby Northern Colorado communities."
+    },
+    "elsewhere": {
+      "label": "Elsewhere in Colorado",
+      "summary": "Colorado communities outside the three named corridors."
+    },
+    "statewide": {
+      "label": "Statewide",
+      "summary": "Resources that serve founders across Colorado or online."
+    }
+  },
+  "regions": {
+    "denver-metro": {
+      "label": "Denver Metro",
+      "corridor": "photon-mountain",
+      "cities": [
+        "Denver",
+        "Golden",
+        "Broomfield",
+        "Centennial",
+        "Englewood",
+        "Northglenn",
+        "Thornton",
+        "Westminster",
+        "Arvada",
+        "Aurora",
+        "Commerce City",
+        "Lakewood",
+        "Littleton"
+      ]
+    },
+    "boulder-valley": {
+      "label": "Boulder Valley",
+      "corridor": "photon-mountain",
+      "cities": [
+        "Boulder",
+        "Lafayette",
+        "Longmont",
+        "Louisville",
+        "Erie",
+        "Superior",
+        "Niwot"
+      ]
+    },
+    "northern-colorado": {
+      "label": "Northern Colorado",
+      "corridor": "fusion-canyon",
+      "cities": [
+        "Fort Collins",
+        "Loveland",
+        "Greeley",
+        "Windsor",
+        "Berthoud",
+        "Estes Park",
+        "Wellington",
+        "Timnath"
+      ]
+    },
+    "pikes-peak": {
+      "label": "Pikes Peak",
+      "corridor": "space-peak",
+      "cities": [
+        "Colorado Springs",
+        "Fountain",
+        "Manitou Springs",
+        "Monument",
+        "Woodland Park"
+      ]
+    },
+    "western-slope": {
+      "label": "Western Slope",
+      "corridor": "elsewhere",
+      "cities": [
+        "Grand Junction",
+        "Fruita",
+        "Palisade",
+        "Montrose",
+        "Delta",
+        "Glenwood Springs",
+        "Rifle",
+        "Carbondale"
+      ]
+    },
+    "central-mountains": {
+      "label": "Central Mountains",
+      "corridor": "elsewhere",
+      "cities": [
+        "Aspen",
+        "Bailey",
+        "Breckenridge",
+        "Vail",
+        "Avon",
+        "Eagle",
+        "Frisco",
+        "Leadville",
+        "Winter Park"
+      ]
+    },
+    "southwest-colorado": {
+      "label": "Southwest Colorado",
+      "corridor": "elsewhere",
+      "cities": [
+        "Durango",
+        "Cortez",
+        "Pagosa Springs",
+        "Telluride",
+        "Ridgway",
+        "Ouray",
+        "Silverton",
+        "Mancos"
+      ]
+    },
+    "san-luis-valley": {
+      "label": "San Luis Valley",
+      "corridor": "elsewhere",
+      "cities": [
+        "Alamosa",
+        "Monte Vista",
+        "Del Norte",
+        "Center",
+        "Antonito",
+        "Saguache",
+        "Creede"
+      ]
+    },
+    "southeast-colorado": {
+      "label": "Southeast Colorado",
+      "corridor": "elsewhere",
+      "cities": [
+        "La Junta",
+        "Lamar",
+        "Trinidad",
+        "Las Animas",
+        "Springfield",
+        "Walsenburg"
+      ]
+    },
+    "eastern-plains": {
+      "label": "Eastern Plains",
+      "corridor": "elsewhere",
+      "cities": [
+        "Sterling",
+        "Akron",
+        "Burlington",
+        "Cheyenne Wells",
+        "Fort Morgan",
+        "Holyoke",
+        "Julesburg",
+        "Limon",
+        "Wray",
+        "Yuma"
+      ]
+    },
+    "northwest-colorado": {
+      "label": "Northwest Colorado",
+      "corridor": "elsewhere",
+      "cities": [
+        "Steamboat Springs",
+        "Craig",
+        "Meeker",
+        "Rangely",
+        "Hayden",
+        "Oak Creek",
+        "Kremmling"
+      ]
+    },
+    "south-central": {
+      "label": "South Central Colorado",
+      "corridor": "elsewhere",
+      "cities": [
+        "Pueblo",
+        "Canon City",
+        "Salida",
+        "Buena Vista",
+        "Florence",
+        "Westcliffe"
+      ]
+    },
+    "front-range": {
+      "label": "Front Range",
+      "corridor": "statewide",
+      "cities": [
+        "Front Range",
+        "Multiple Front Range"
+      ]
+    },
+    "statewide": {
+      "label": "Statewide",
+      "corridor": "statewide",
+      "cities": [
+        "statewide",
+        "online",
+        "Colorado",
+        "Multiple",
+        "various"
+      ]
+    }
+  }
+}

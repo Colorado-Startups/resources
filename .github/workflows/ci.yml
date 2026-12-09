@@ -1,0 +1,33 @@
+name: ci
+
+# Bastion's CI standard runs the short gate and the full-history secret scan on hosted runners.
+# Dependabot bumps the full-SHA action pins.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@feedd40e028a73d4eca485d455bdd20b8fa21a5a # v7.2.0
+    with:
+      short: |
+        python3 -I tools/checks.py --self-test
+        python3 -I tools/checks.py
+        python3 -I scripts/build_bundle.py --check
+        python3 -I scripts/test_resources.py
+        node --check scripts/check_links.mjs
+        node --check scripts/harvest.mjs
+        node --check mcp/stdio-server.mjs
+        python3 -I scripts/build_bundle.py
+        node --test mcp/test-stdio.mjs
+        node scripts/check_links.mjs --dry-run --limit 5
+        node scripts/harvest.mjs --dry-run
+      standard: bash tools/secret_scan.sh

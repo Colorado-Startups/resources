@@ -1,0 +1,14 @@
+id: angel-investment-network
+name: Angel Investment Network
+url: https://www.angelinvestmentnetwork.us/angel-investors-colorado
+stage: launch
+substage: develop
+city: statewide
+type: investor
+description: Online platform where Colorado founders pitch business ideas to angel investors for capital, advice and contacts.
+tags:
+  - investors
+  - networking
+source: canvas-2026
+status: active
+last_checked: "2026-11-02"

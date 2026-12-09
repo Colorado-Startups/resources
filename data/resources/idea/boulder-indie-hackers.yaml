@@ -1,0 +1,14 @@
+id: boulder-indie-hackers
+name: Boulder Indie Hackers
+url: https://www.meetup.com/Boulder-Indie-Hackers/
+stage: idea
+substage: validate
+city: Boulder
+type: community
+description: Boulder meetup for product builders.
+tags:
+  - product
+  - meetup
+source: canvas-2026
+status: dead
+last_checked: "2026-11-02"
