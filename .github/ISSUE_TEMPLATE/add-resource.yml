@@ -21,12 +21,12 @@ body:
 
         | Corridor slug | Domain | Geography |
         | --- | --- | --- |
-        | photon-mountain | photonmountain.co | Boulder, Golden, Arvada, Denver |
-        | space-peak | spacepeak.co | Colorado Springs, Fountain |
-        | fusion-canyon | fusioncanyon.co | Fort Collins, Loveland, Windsor |
-        | genome-basin | genomebasin.co | Fitzsimons / CU Anschutz west toward central Denver |
-        | aero-plateau | aeroplateau.co | DIA / CASP through Aurora to Centennial Airport |
-        | therma-mesa | thermamesa.co | Durango / Southwest Colorado |
+        | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+        | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+        | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+        | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
+        | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
+        | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
 
         Aurora maps to both genome-basin and aero-plateau. Southwest Colorado and Durango map to therma-mesa.
   - type: input
