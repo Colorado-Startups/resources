@@ -20,7 +20,7 @@ from resource_lib import (
     ResourceFormatError,
     canonical_domain,
     category_for,
-    corridor_for_region,
+    corridors_for,
     parse_resource_yaml,
     region_for,
     validate_record,
@@ -74,7 +74,24 @@ EXPECTED_REGIONS = {
     "front-range",
     "statewide",
 }
-EXPECTED_CORRIDORS = {"photon-mountain", "space-peak", "fusion-canyon", "elsewhere", "statewide"}
+EXPECTED_CORRIDORS = {
+    "photon-mountain",
+    "space-peak",
+    "fusion-canyon",
+    "genome-basin",
+    "aero-plateau",
+    "therma-mesa",
+    "elsewhere",
+    "statewide",
+}
+EXPECTED_NAMED_CORRIDORS = {
+    "photon-mountain": ("Photon Mountain", "photonmountain.co", "Boulder, Golden, Arvada, Denver"),
+    "space-peak": ("Space Peak", "spacepeak.co", "Colorado Springs, Fountain"),
+    "fusion-canyon": ("Fusion Canyon", "fusioncanyon.co", "Fort Collins, Loveland, Windsor"),
+    "genome-basin": ("Genome Basin", "genomebasin.co", "Fitzsimons / CU Anschutz west toward central Denver"),
+    "aero-plateau": ("Aero Plateau", "aeroplateau.co", "DIA / CASP through Aurora to Centennial Airport"),
+    "therma-mesa": ("Therma Mesa", "thermamesa.co", "Durango / Southwest Colorado"),
+}
 
 
 def validate_taxonomy(taxonomy):
@@ -91,18 +108,44 @@ def validate_taxonomy(taxonomy):
         errors.append("stages must exactly match idea, launch, growth and support")
     if set(taxonomy.get("regions", {})) != EXPECTED_REGIONS:
         errors.append("regions must exactly match the 14 Colorado resource regions")
-    if set(taxonomy.get("corridors", {})) != EXPECTED_CORRIDORS:
+    corridor_data = taxonomy.get("corridors", {})
+    if set(corridor_data) != EXPECTED_CORRIDORS:
         errors.append("corridors must exactly match the Colorado Startups corridor keys")
+    for slug, (label, domain, geography) in EXPECTED_NAMED_CORRIDORS.items():
+        item = corridor_data.get(slug, {})
+        if item.get("label") != label:
+            errors.append(f"corridor {slug} must use the locked name {label!r}")
+        if item.get("domain") != domain:
+            errors.append(f"corridor {slug} must use the locked domain {domain!r}")
+        if item.get("geography") != geography:
+            errors.append(f"corridor {slug} must use the locked geography {geography!r}")
     seen_cities = {}
     for region, data in taxonomy.get("regions", {}).items():
         corridor = data.get("corridor")
         if corridor not in EXPECTED_CORRIDORS:
             errors.append(f"region {region} has unknown corridor {corridor!r}")
+        region_city_keys = set()
         for city in data.get("cities", []):
             key = city.casefold()
+            region_city_keys.add(key)
             if key in seen_cities:
                 errors.append(f"city {city!r} is mapped in both {seen_cities[key]} and {region}")
             seen_cities[key] = region
+        city_corridors = data.get("city_corridors", {})
+        if not isinstance(city_corridors, dict):
+            errors.append(f"region {region} city_corridors must be an object")
+            continue
+        for city_key, mapped_corridors in city_corridors.items():
+            if city_key not in region_city_keys:
+                errors.append(f"region {region} maps corridors for unknown city {city_key!r}")
+            if not isinstance(mapped_corridors, list) or not mapped_corridors:
+                errors.append(f"region {region} city {city_key!r} must map to at least one corridor")
+                continue
+            if len(mapped_corridors) != len(set(mapped_corridors)):
+                errors.append(f"region {region} city {city_key!r} repeats a corridor")
+            for mapped in mapped_corridors:
+                if mapped not in EXPECTED_CORRIDORS:
+                    errors.append(f"region {region} city {city_key!r} has unknown corridor {mapped!r}")
     for stage, data in taxonomy.get("stages", {}).items():
         if not data.get("substages"):
             errors.append(f"stage {stage} has no substages")
@@ -152,7 +195,8 @@ def load_resources(taxonomy):
         enriched = dict(record)
         enriched["category"] = category_for(record, taxonomy)
         enriched["region"] = region
-        enriched["corridor"] = corridor_for_region(region, taxonomy)
+        enriched["corridors"] = corridors_for(record, region, taxonomy)
+        enriched["corridor"] = enriched["corridors"][0]
         enriched["canonical_domain"] = canonical_domain(record["url"])
         records.append(enriched)
 
@@ -195,13 +239,23 @@ def duplicate_urls(records):
     return {url: sorted(ids) for url, ids in groups.items() if url and len(ids) > 1}
 
 
+def corridor_counts(records):
+    """Count resources in every corridor they match, including overlapping corridors."""
+    counts = Counter()
+    for record in records:
+        for corridor in record.get("corridors") or [record.get("corridor")]:
+            if corridor:
+                counts[corridor] += 1
+    return counts
+
+
 def bundle(records, taxonomy):
     """Return the machine-readable resources document."""
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     status = Counter(record["status"] for record in records)
     categories = Counter(record["category"] for record in records)
     regions = Counter(record["region"] for record in records)
-    corridors = Counter(record["corridor"] for record in records)
+    corridors = corridor_counts(records)
     return {
         "schema": "colorado-startups.resources.bundle/v1",
         "generated_at": now,
@@ -214,7 +268,7 @@ def bundle(records, taxonomy):
             "status": dict(sorted(status.items())),
             "category": {key: categories.get(key, 0) for key in taxonomy["category_order"]},
             "region": dict(sorted(regions.items())),
-            "corridor": dict(sorted(corridors.items())),
+            "corridor": {key: corridors.get(key, 0) for key in taxonomy["corridors"]},
         },
         "resources": records,
     }
@@ -224,7 +278,7 @@ def categories_document(records, taxonomy):
     """Return category, stage, region and corridor documentation with live counts."""
     counts = Counter(record["category"] for record in records)
     region_counts = Counter(record["region"] for record in records)
-    corridor_counts = Counter(record["corridor"] for record in records)
+    corridor_totals = corridor_counts(records)
     categories = {}
     for key in taxonomy["category_order"]:
         item = dict(taxonomy["categories"][key])
@@ -239,7 +293,7 @@ def categories_document(records, taxonomy):
     corridors = {}
     for key, item in taxonomy["corridors"].items():
         corridors[key] = dict(item)
-        corridors[key]["count"] = corridor_counts.get(key, 0)
+        corridors[key]["count"] = corridor_totals.get(key, 0)
     return {
         "schema": "colorado-startups.resources.categories/v1",
         "categories": categories,
@@ -287,8 +341,8 @@ def ai_markdown(document, category_doc):
         "",
         "## Resources",
         "",
-        "| id | name | category | stage | substage | region | corridor | city | type | status | url | description | tags | source | last checked |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| id | name | category | stage | substage | region | corridor | corridors | city | type | status | url | description | tags | source | last checked |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     columns = (
         "id",
@@ -298,6 +352,7 @@ def ai_markdown(document, category_doc):
         "substage",
         "region",
         "corridor",
+        "corridors",
         "city",
         "type",
         "status",

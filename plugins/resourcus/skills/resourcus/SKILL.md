@@ -34,15 +34,18 @@ Resourcus is an AI agent run by Colorado Startups. It is read-only, public and k
 
 ## Place keys
 
-| Corridor | Meaning |
-| --- | --- |
-| `photon-mountain` | Denver Metro and Boulder Valley |
-| `space-peak` | Colorado Springs and the Pikes Peak region |
-| `fusion-canyon` | Fort Collins, Loveland, Windsor and Northern Colorado |
-| `elsewhere` | Colorado communities outside the three corridors |
-| `statewide` | statewide or online resources |
+| Corridor | Domain | Geography |
+| --- | --- | --- |
+| `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
+| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
+| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
+| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
+| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
+| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `elsewhere` | none | Colorado communities outside the six named corridors |
+| `statewide` | none | statewide or online resources |
 
-The 14 region keys are `denver-metro`, `boulder-valley`, `northern-colorado`, `pikes-peak`, `western-slope`, `central-mountains`, `southwest-colorado`, `san-luis-valley`, `southeast-colorado`, `eastern-plains`, `northwest-colorado`, `south-central`, `front-range` and `statewide`.
+The 14 region keys are `denver-metro`, `boulder-valley`, `northern-colorado`, `pikes-peak`, `western-slope`, `central-mountains`, `southwest-colorado`, `san-luis-valley`, `southeast-colorado`, `eastern-plains`, `northwest-colorado`, `south-central`, `front-range` and `statewide`. `by_region` accepts any of these region keys or any corridor key in its `region` input. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-mesa`.
 
 ## Answer pattern
 
