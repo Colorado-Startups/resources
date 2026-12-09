@@ -69,6 +69,58 @@ test('tools/list returns the five Resourcus tools', async () => {
   assert.deepEqual(names, ['by_category', 'by_region', 'founder_path', 'resource_details', 'search_resources']);
 });
 
+test('mixed batch returns an array with one reply per non-notification request', async () => {
+  const batch = [
+    initialize(1, '2025-11-25'),
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', id: 2, method: 'ping' },
+    { jsonrpc: '2.0', id: 3, method: 'tools/list' },
+  ];
+  const lines = await session([batch]);
+  assert.equal(lines.length, 1, 'batch answer is a single line');
+  const replies = lines[0];
+  assert.ok(Array.isArray(replies), 'answer is a JSON array');
+  assert.deepEqual(replies.map((reply) => reply.id).sort(), [1, 2, 3]);
+  assert.ok(replies.every((reply) => reply.jsonrpc === '2.0' && reply.result !== undefined));
+});
+
+test('notification-only batch produces no output', async () => {
+  const batch = [
+    { jsonrpc: '2.0', method: 'notifications/initialized' },
+    { jsonrpc: '2.0', method: 'ping' },
+  ];
+  const lines = await session([batch]);
+  assert.equal(lines.length, 0, 'no response line may be emitted');
+});
+
+test('empty batch is rejected with a single -32600 error object', async () => {
+  const lines = await session([[]]);
+  assert.equal(lines.length, 1);
+  const reply = lines[0];
+  assert.ok(!Array.isArray(reply), 'answer is a single object, not an array');
+  assert.equal(reply.id, null);
+  assert.equal(reply.error.code, -32600);
+});
+
+test('by_category and by_region exclude non-active review records', async () => {
+  const bundle = JSON.parse(fs.readFileSync(bundlePath, 'utf8'));
+  const corpus = bundle.resources;
+  const category = corpus.find((item) => item.status === 'review').category;
+  const region = corpus.find((item) => item.status === 'review').region;
+  const activeInCategory = corpus.filter((item) => item.category === category && item.status === 'active').length;
+  const activeInRegion = corpus.filter((item) => item.region === region && item.status === 'active').length;
+  const replies = await session([
+    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'by_category', arguments: { category, limit: 25 } } },
+    { jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'by_region', arguments: { region, limit: 25 } } },
+  ]);
+  const byCat = JSON.parse(replies[0].result.content[0].text);
+  const byReg = JSON.parse(replies[1].result.content[0].text);
+  assert.ok(byCat.resources.every((item) => item.status === 'active'), 'by_category rows are all active');
+  assert.ok(byReg.resources.every((item) => item.status === 'active'), 'by_region rows are all active');
+  assert.equal(byCat.count, activeInCategory, 'review records are excluded from the by_category count');
+  assert.equal(byReg.count, activeInRegion, 'review records are excluded from the by_region count');
+});
+
 test('search_resources returns attributed results', async () => {
   const replies = await session([
     initialize(1, '2025-11-25'),

@@ -176,7 +176,7 @@ function founderPath(args = {}) {
 }
 
 function byCategory(args = {}) {
-  const found = activeFirst(resources.filter((item) => item.category === args.category && item.status !== 'dead'));
+  const found = activeFirst(resources.filter((item) => item.category === args.category && item.status === 'active'));
   const limit = cleanLimit(args.limit, 10);
   return {
     attribution: ATTRIBUTION,
@@ -192,7 +192,7 @@ function byRegion(args = {}) {
     return { attribution: ATTRIBUTION, error: 'Provide region or corridor.', regions: [...new Set(resources.map((item) => item.region))].sort() };
   }
   const found = activeFirst(resources.filter((item) => {
-    if (item.status === 'dead') return false;
+    if (item.status !== 'active') return false;
     if (args.region) return item.region === args.region;
     return item.corridor === args.corridor;
   }));
@@ -240,8 +240,9 @@ function negotiateProtocolVersion(requested) {
 }
 
 function handle(message) {
-  if (!message || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
-    return message && 'id' in message ? errorResponse(message.id, -32600, 'Invalid JSON-RPC request') : null;
+  const isObject = message !== null && typeof message === 'object' && !Array.isArray(message);
+  if (!isObject || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
+    return isObject && 'id' in message ? errorResponse(message.id, -32600, 'Invalid JSON-RPC request') : null;
   }
   const id = message.id;
   const hasId = Object.prototype.hasOwnProperty.call(message, 'id');
@@ -270,6 +271,13 @@ function handle(message) {
   return errorResponse(id, -32601, `Method not found: ${message.method}`);
 }
 
+function handleBatch(messages) {
+  if (!messages.length) return errorResponse(null, -32600, 'Invalid JSON-RPC request');
+  const answers = messages.map((entry) => handle(entry)).filter((entry) => entry !== null);
+  if (!answers.length) return null;
+  return `[${answers.join(',')}]`;
+}
+
 const rl = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
 rl.on('line', (line) => {
   if (!line.trim()) return;
@@ -280,6 +288,6 @@ rl.on('line', (line) => {
     process.stdout.write(`${errorResponse(null, -32700, 'Parse error')}\n`);
     return;
   }
-  const answer = handle(message);
+  const answer = Array.isArray(message) ? handleBatch(message) : handle(message);
   if (answer) process.stdout.write(`${answer}\n`);
 });
