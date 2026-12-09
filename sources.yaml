@@ -1,0 +1,68 @@
+schema: colorado-startups.resources.sources/v1
+cadence: weekly
+sources:
+  - id: oedit
+    name: Colorado Office of Economic Development and International Trade
+    kind: government
+    url: https://oedit.colorado.gov/
+    discovery: page
+  - id: colorado-sbdc-network
+    name: Colorado SBDC Network
+    kind: government
+    url: https://sbdc.colorado.gov/
+    discovery: page
+  - id: advanced-industries-grant-program
+    name: Advanced Industries Grant Program
+    kind: government
+    url: https://oedit.colorado.gov/advanced-industries-grant-program
+    discovery: page
+  - id: startup-colorado
+    name: Startup Colorado
+    kind: nonprofit
+    url: https://startupcolorado.org/
+    discovery: page
+  - id: venture-partners-cu-boulder
+    name: Venture Partners at CU Boulder
+    kind: university
+    url: https://www.colorado.edu/venturepartners/
+    discovery: page
+  - id: csu-strata
+    name: CSU Strata
+    kind: university
+    url: https://csustrata.org/
+    discovery: page
+  - id: mines-beck-venture-center
+    name: Mines Beck Venture Center
+    kind: university
+    url: https://ventures.mines.edu/
+    discovery: page
+  - id: du-project-x-ite
+    name: DU Project X-ITE
+    kind: university
+    url: https://impact.du.edu/initiative/creating-access-opportunity-10-9/
+    discovery: page
+  - id: innosphere-ventures
+    name: Innosphere Ventures
+    kind: program
+    url: https://innosphere.org/
+    discovery: page
+  - id: exponential-impact
+    name: Exponential Impact
+    kind: program
+    url: https://exponentialimpact.com/
+    discovery: page
+  - id: colorado-bioscience-association
+    name: Colorado BioScience Association
+    kind: association
+    url: https://cobioscience.com/
+    discovery: page
+  - id: colorado-technology-association
+    name: Colorado Technology Association
+    kind: association
+    url: https://coloradotechnology.org/
+    discovery: page
+  - id: community-pull-requests
+    name: Community pull requests
+    kind: community
+    url: https://github.com/Colorado-Startups/resources/pulls
+    discovery: manual

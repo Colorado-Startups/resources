@@ -1,0 +1,122 @@
+name: weekly-check
+
+# Monday freshness pass: validate, check every non-retired URL without failing the job on network trouble,
+# harvest review-only candidates and keep one open freshness issue current.
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-resource-freshness
+  cancel-in-progress: false
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build validated bundle
+        run: python3 -I scripts/build_bundle.py
+
+      - name: Check link health
+        run: node scripts/check_links.mjs
+
+      - name: Harvest candidate resources
+        run: node scripts/harvest.mjs
+
+      - name: Upload freshness artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: weekly-resource-freshness
+          path: |
+            dist/link-health.json
+            dist/harvest-proposals/
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Prepare freshness report
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+
+          with open("dist/link-health.json", encoding="utf-8") as f:
+              links = json.load(f)
+          manifest_path = "dist/harvest-proposals/manifest.json"
+          harvest = {"proposals": [], "errors": []}
+          if os.path.exists(manifest_path):
+              with open(manifest_path, encoding="utf-8") as f:
+                  harvest = json.load(f)
+          counts = links.get("counts", {})
+          actionable = [r for r in links.get("results", []) if r.get("state") in {"dead", "redirected", "unreachable"}]
+          proposals = harvest.get("proposals", [])
+          if not actionable and not proposals:
+              open("weekly-body.md", "w", encoding="utf-8").close()
+              print("freshness: no issue update needed")
+              raise SystemExit(0)
+          lines = [
+              "## Weekly resource freshness",
+              "",
+              "| Signal | Count |",
+              "| --- | ---: |",
+              f"| Checked URLs | {links.get('checked', 0)} |",
+              f"| Redirected | {counts.get('redirected', 0)} |",
+              f"| Dead | {counts.get('dead', 0)} |",
+              f"| Unreachable | {counts.get('unreachable', 0)} |",
+              f"| Harvest candidates | {len(proposals)} |",
+              f"| Harvest source errors | {len(harvest.get('errors', []))} |",
+              "",
+              "### Link findings",
+              "",
+              "| State | Resource | Status | Target |",
+              "| --- | --- | ---: | --- |",
+          ]
+          for item in actionable[:40]:
+              target = item.get("redirected_to") or item.get("error") or ""
+              lines.append(f"| {item.get('state')} | `{item.get('id')}` | {item.get('status')} | {target} |")
+          if len(actionable) > 40:
+              lines.append(f"| more | {len(actionable) - 40} additional findings |  |  |")
+          lines += ["", "### Harvest candidates", "", "| Candidate | Source | URL |", "| --- | --- | --- |"]
+          for item in proposals[:30]:
+              lines.append(f"| `{item.get('id')}` | {item.get('source')} | {item.get('url')} |")
+          if len(proposals) > 30:
+              lines.append(f"| more | {len(proposals) - 30} additional candidates |  |")
+          if harvest.get("errors"):
+              lines += ["", "### Harvest source errors", "", "| Source | Error |", "| --- | --- |"]
+              for item in harvest.get("errors", [])[:20]:
+                  lines.append(f"| {item.get('source')} | {item.get('error')} |")
+          lines += [
+              "",
+              "Candidates are review-only proposals from `dist/harvest-proposals` in the workflow artifact.",
+              "Resourcus is an AI agent run by Colorado Startups.",
+          ]
+          with open("weekly-body.md", "w", encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          PY
+
+      - name: Create or update freshness issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ ! -s weekly-body.md ]; then
+            echo "freshness: no open findings"
+            exit 0
+          fi
+          existing=$(gh issue list --search "Weekly resource freshness in:title" --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file weekly-body.md
+            echo "freshness: commented on issue #$existing"
+          else
+            gh issue create --title "Weekly resource freshness" --body-file weekly-body.md
+            echo "freshness: opened issue"
+          fi

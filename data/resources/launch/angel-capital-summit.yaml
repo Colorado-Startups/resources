@@ -1,0 +1,14 @@
+id: angel-capital-summit
+name: Angel Capital Summit
+url: http://angelcapitalsummit.org/
+stage: launch
+substage: develop
+city: Denver
+type: event
+description: Denver event connecting launch-stage founders with investors.
+tags:
+  - investors
+  - networking
+source: canvas-2026
+status: review
+last_checked: "2026-10-08"

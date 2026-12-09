@@ -1,0 +1,13 @@
+id: analytive
+name: Analytive
+url: https://analytive.com/
+stage: launch
+substage: service-providers
+city: Fort Collins
+type: service-provider
+description: Fort Collins digital marketing agency offering account-based marketing, SEO, lead funnels and paid ads.
+tags:
+  - marketing
+source: canvas-2026
+status: active
+last_checked: "2026-11-02"

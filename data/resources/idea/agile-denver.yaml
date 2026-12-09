@@ -1,0 +1,13 @@
+id: agile-denver
+name: Agile Denver
+url: https://www.meetup.com/Agile-Denver2/
+stage: idea
+substage: educate
+city: Denver
+type: community
+description: Denver nonprofit for agile and lean practice. Hosts monthly meetups, a member Slack and groups like Agile Boulder and Human-Centered AI.
+tags:
+  - meetup
+source: canvas-2026
+status: active
+last_checked: "2026-10-18"

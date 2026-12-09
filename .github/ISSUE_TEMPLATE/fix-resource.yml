@@ -1,0 +1,52 @@
+name: Fix resource
+description: Correct, refresh or retire an existing resource.
+title: "Fix resource: "
+labels: ["resource", "freshness", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        | Fix type | Examples |
+        | --- | --- |
+        | Factual | name, URL, stage, city, type, description |
+        | Freshness | checked date, changed terms, redirect |
+        | Retirement | dead program or removed page |
+  - type: input
+    id: resource_id
+    attributes:
+      label: Resource id
+      placeholder: example-resource-id
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: First-party source URL
+      placeholder: https://example.com/program
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: State the current fact, the proposed fact and the date checked.
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - normal
+        - broken link
+        - misleading listing
+        - safety concern
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: This correction contains no contact data, secret or email address.
+          required: true

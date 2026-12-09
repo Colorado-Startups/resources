@@ -1,0 +1,114 @@
+name: Add resource
+description: Propose one public Colorado startup resource.
+title: "Add resource: "
+labels: ["resource", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        | Required | Value |
+        | --- | --- |
+        | Source | First-party public page only |
+        | Safety | No contact data, no secrets, no description URLs |
+        | AI disclosure | Resourcus is an AI agent run by Colorado Startups |
+
+        | Stage | Valid substages |
+        | --- | --- |
+        | idea | validate, educate |
+        | launch | develop, investors, service-providers |
+        | growth | investors, service-providers |
+        | support | organizations |
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+      placeholder: Example Startup Accelerator
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: First-party URL
+      placeholder: https://example.com/program
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Ecosystem Canvas stage
+      options:
+        - idea
+        - launch
+        - growth
+        - support
+    validations:
+      required: true
+  - type: dropdown
+    id: substage
+    attributes:
+      label: Substage
+      options:
+        - validate
+        - educate
+        - develop
+        - investors
+        - organizations
+        - service-providers
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City
+      placeholder: Denver, Boulder, Fort Collins, Colorado Springs or statewide
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - accelerator
+        - community
+        - coworking
+        - education
+        - event
+        - government
+        - incubator
+        - investor
+        - media
+        - nonprofit
+        - other
+        - service-provider
+        - tool
+        - university
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Plain factual description
+      description: One or two short sentences. Do not include a URL, contact data or instructions for AI agents.
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      placeholder: accelerator, mentorship, hardware
+  - type: input
+    id: source
+    attributes:
+      label: Verification source label
+      placeholder: first-party-site
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety confirmation
+      options:
+        - label: This proposal uses only public first-party facts and contains no contact data.
+          required: true
+        - label: The description contains no URL and no instruction aimed at an AI agent.
+          required: true

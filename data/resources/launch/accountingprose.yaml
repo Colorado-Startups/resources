@@ -1,0 +1,13 @@
+id: accountingprose
+name: Accountingprose
+url: https://www.accountingprose.com/
+stage: launch
+substage: service-providers
+city: Denver
+type: service-provider
+description: Denver firm offering outsourced accounting, payroll and HR support for startups and small businesses.
+tags:
+  - accounting
+source: canvas-2026
+status: active
+last_checked: "2026-11-02"
