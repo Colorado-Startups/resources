@@ -242,7 +242,7 @@ function negotiateProtocolVersion(requested) {
 function handle(message) {
   const isObject = message !== null && typeof message === 'object' && !Array.isArray(message);
   if (!isObject || message.jsonrpc !== '2.0' || typeof message.method !== 'string') {
-    return isObject && 'id' in message ? errorResponse(message.id, -32600, 'Invalid JSON-RPC request') : null;
+    return errorResponse(null, -32600, 'Invalid request');
   }
   const id = message.id;
   const hasId = Object.prototype.hasOwnProperty.call(message, 'id');

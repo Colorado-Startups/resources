@@ -93,6 +93,35 @@ test('notification-only batch produces no output', async () => {
   assert.equal(lines.length, 0, 'no response line may be emitted');
 });
 
+test('batch of one primitive returns a 1-element array with a -32600 error', async () => {
+  const lines = await session([[1]]);
+  assert.equal(lines.length, 1);
+  const replies = lines[0];
+  assert.ok(Array.isArray(replies), 'answer is a JSON array');
+  assert.equal(replies.length, 1);
+  assert.equal(replies[0].id, null);
+  assert.equal(replies[0].error.code, -32600);
+});
+
+test('batch mixing a valid ping with junk returns ping reply plus two -32600 errors', async () => {
+  const batch = [
+    { jsonrpc: '2.0', id: 7, method: 'ping' },
+    1,
+    {},
+  ];
+  const lines = await session([batch]);
+  assert.equal(lines.length, 1);
+  const replies = lines[0];
+  assert.ok(Array.isArray(replies), 'answer is a JSON array');
+  assert.equal(replies.length, 3);
+  assert.equal(replies[0].id, 7, 'ping reply comes first');
+  assert.deepEqual(replies[0].result, {});
+  for (const reply of replies.slice(1)) {
+    assert.equal(reply.id, null);
+    assert.equal(reply.error.code, -32600);
+  }
+});
+
 test('empty batch is rejected with a single -32600 error object', async () => {
   const lines = await session([[]]);
   assert.equal(lines.length, 1);
