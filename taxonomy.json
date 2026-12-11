@@ -344,6 +344,15 @@
         "aurora": [
           "genome-basin",
           "aero-plateau"
+        ],
+        "centennial": [
+          "aero-plateau"
+        ],
+        "englewood": [
+          "aero-plateau"
+        ],
+        "lone tree": [
+          "aero-plateau"
         ]
       },
       "cities": [
@@ -359,7 +368,8 @@
         "Aurora",
         "Commerce City",
         "Lakewood",
-        "Littleton"
+        "Littleton",
+        "Lone Tree"
       ]
     },
     "boulder-valley": {

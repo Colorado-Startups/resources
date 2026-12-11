@@ -28,6 +28,7 @@ jobs:
         node --check mcp/stdio-server.mjs
         python3 -I scripts/build_bundle.py
         node --test mcp/test-stdio.mjs
+        node --test worker/test/worker.test.mjs
         node scripts/check_links.mjs --dry-run --limit 5
         node scripts/harvest.mjs --dry-run
       standard: bash tools/secret_scan.sh

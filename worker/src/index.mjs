@@ -1,0 +1,198 @@
+// Resourcus Worker: $0 Cloudflare Free Edge host for HTML resource directory,
+// resources.json, categories.json, ai.md, and Streamable HTTP /mcp.
+// Runs in-memory with zero filesystem or Node-runtime reads at request time.
+
+import distResources from "../../dist/resources.json" with { type: "json" };
+import distCategories from "../../dist/categories.json" with { type: "json" };
+import {
+  createHandlers,
+  handleRpcRaw,
+  INSTRUCTIONS,
+  SERVER_INFO,
+} from "../../mcp/core.mjs";
+
+const DIRECTORY_HOME_URL = "https://coloradostartups.org/ecosystem-canvas/";
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id",
+};
+
+function esc(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function validUrl(url) {
+  const text = String(url ?? "").trim();
+  if (!text || text.length > 500 || /[\u0000-\u0020]/.test(text)) return "";
+  try {
+    const u = new URL(text);
+    return /^https?:$/.test(u.protocol) ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function renderAiMarkdown(bundle, categoriesDoc) {
+  const resources = bundle.resources ?? [];
+  const lines = [
+    "# Colorado Startup Resources AI bundle",
+    "",
+    INSTRUCTIONS,
+    "",
+    `| Metric | Count |`,
+    `| --- | ---: |`,
+    `| Resources | ${bundle.count ?? resources.length} |`,
+    `| Active | ${bundle.active_count ?? resources.filter((r) => r.status === "active").length} |`,
+    `| Categories | ${Object.keys(categoriesDoc.categories ?? {}).length} |`,
+    `| Regions | ${Object.keys(categoriesDoc.regions ?? {}).length} |`,
+    `| Corridors | ${Object.keys(categoriesDoc.corridors ?? {}).length} |`,
+    "",
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
+function renderHtml(bundle, categoriesDoc, origin) {
+  const resources = bundle.resources ?? [];
+  const corridorCounts = bundle.counts?.corridor ?? {};
+  const corridorRows = Object.entries(categoriesDoc.corridors ?? {})
+    .map(([slug, meta]) => `<tr><td><code>${esc(slug)}</code></td><td>${esc(meta.label)}</td><td>${corridorCounts[slug] ?? 0}</td></tr>`)
+    .join("");
+  const previewRows = resources
+    .slice(0, 25)
+    .map((item) => {
+      const safeUrl = validUrl(item.url);
+      const link = safeUrl ? `<a href="${esc(safeUrl)}" rel="noopener">${esc(item.name)}</a>` : esc(item.name);
+      return `<li><strong>${link}</strong> <span class="meta">${esc(item.city)} | ${esc(item.corridor)} | ${esc(item.category)}</span></li>`;
+    })
+    .join("");
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resourcus Directory Hub | Colorado Startup Resources</title>
+<style>
+:root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 1rem}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap}
+.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}
+.meta{color:var(--dim);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Resourcus Directory Hub</h1>
+<p>Resourcus is an AI agent run by Colorado Startups. Open-source founder resource catalog and keyless MCP server on Cloudflare Free Edge.</p>
+<div class="kpis">
+  <div class="kpi"><strong>${bundle.active_count ?? resources.length}</strong> active resources</div>
+  <div class="kpi"><strong>${Object.keys(categoriesDoc.categories ?? {}).length}</strong> categories</div>
+  <div class="kpi"><strong>${esc(origin)}/mcp</strong> Streamable HTTP MCP</div>
+</div>
+<div class="card">
+  <h2>Open Data &amp; API Feeds</h2>
+  <p><a class="btn" href="/resources.json">resources.json</a> <a href="/categories.json">categories.json</a> | <a href="/resources-ai.md">resources-ai.md</a></p>
+</div>
+<div class="card">
+  <h2>Resources by Regional Hub</h2>
+  <table><thead><tr><th>Slug</th><th>Regional Hub</th><th>Resources</th></tr></thead><tbody>${corridorRows}</tbody></table>
+</div>
+<div class="card">
+  <h2>Sample Active Listings</h2>
+  <ul>${previewRows}</ul>
+</div>
+</main>
+</body>
+</html>`;
+}
+
+export function createWorkerApp(
+  bundle = distResources,
+  categoriesDoc = distCategories,
+) {
+  const resources = bundle.resources ?? [];
+  const handlers = createHandlers(resources);
+  const aiMarkdown = renderAiMarkdown(bundle, categoriesDoc);
+
+  return {
+    async fetch(request) {
+      const url = new URL(request.url);
+      if (request.method === "OPTIONS") {
+        return new Response(null, { status: 204, headers: CORS_HEADERS });
+      }
+      if (url.pathname === "/" && request.method === "GET") {
+        return new Response(renderHtml(bundle, categoriesDoc, url.origin), {
+          headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+        });
+      }
+      if (url.pathname === "/resources.json" && request.method === "GET") {
+        return new Response(JSON.stringify(bundle, null, 2), {
+          headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
+        });
+      }
+      if (url.pathname === "/categories.json" && request.method === "GET") {
+        return new Response(JSON.stringify(categoriesDoc, null, 2), {
+          headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
+        });
+      }
+      if (url.pathname === "/resources-ai.md" && request.method === "GET") {
+        return new Response(aiMarkdown, {
+          headers: { "Content-Type": "text/markdown; charset=utf-8", ...CORS_HEADERS },
+        });
+      }
+      if (url.pathname === "/mcp") {
+        if (request.method === "GET") {
+          return new Response(
+            JSON.stringify({
+              name: SERVER_INFO.name,
+              title: SERVER_INFO.title,
+              transport: "streamable-http",
+              mcp: `${url.origin}/mcp`,
+              instructions: INSTRUCTIONS,
+              readOnly: true,
+            }),
+            { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
+          );
+        }
+        if (request.method === "POST") {
+          const out = handleRpcRaw(await request.text(), handlers);
+          if (out === null) {
+            return new Response(null, { status: 202, headers: CORS_HEADERS });
+          }
+          return new Response(out, {
+            headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
+          });
+        }
+      }
+      return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+    },
+
+    async scheduled(event, env, ctx) {
+      const target = typeof env?.REBUILD_WEBHOOK_URL === "string" && validUrl(env.REBUILD_WEBHOOK_URL)
+        ? env.REBUILD_WEBHOOK_URL
+        : DIRECTORY_HOME_URL;
+      const run = (async () => {
+        try {
+          const method = target === DIRECTORY_HOME_URL ? "HEAD" : "POST";
+          const res = await fetch(target, { method });
+          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target, status: res.status, indexed: resources.length }));
+        } catch (err) {
+          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target, error: err instanceof Error ? err.message : String(err) }));
+        }
+      })();
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(run);
+      await run;
+    },
+  };
+}
+
+export default createWorkerApp();

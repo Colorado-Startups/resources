@@ -61,6 +61,56 @@ sources:
     kind: association
     url: https://coloradotechnology.org/
     discovery: page
+  - id: fitzsimons-innovation-community
+    name: Fitzsimons Innovation Community
+    kind: incubator
+    url: https://fitzsimonsinnovation.com/
+    discovery: page
+  - id: cu-anschutz-innovations
+    name: CU Anschutz Innovations
+    kind: university
+    url: https://www.cuanschutz.edu/innovations
+    discovery: page
+  - id: aurora-economic-development-council
+    name: Aurora Economic Development Council
+    kind: association
+    url: https://auroraedc.com/
+    discovery: page
+  - id: colorado-space-business-roundtable
+    name: Colorado Space Business Roundtable
+    kind: association
+    url: https://coloradosbr.org/events/
+    discovery: page
+  - id: aerospace-colorado
+    name: Aerospace Colorado
+    kind: association
+    url: https://aerospacecolorado.org/
+    discovery: page
+  - id: south-metro-denver-chamber
+    name: South Metro Denver Chamber
+    kind: association
+    url: https://www.bestchamber.com/
+    discovery: page
+  - id: wings-exploration-of-flight
+    name: Wings Over the Rockies Exploration of Flight
+    kind: nonprofit
+    url: https://wingsmuseum.org/visit/locations/exploration-of-flight/
+    discovery: page
+  - id: durango-chamber-of-commerce
+    name: Durango Chamber of Commerce
+    kind: association
+    url: https://durangobusiness.org/
+    discovery: page
+  - id: durango-space
+    name: Durango Space
+    kind: coworking
+    url: https://www.durangospace.com/
+    discovery: page
+  - id: fort-lewis-katz-school-of-business
+    name: Fort Lewis College Katz School of Business
+    kind: university
+    url: https://www.fortlewis.edu/academics/schools-departments/katz-school-of-business/katz-school-of-business-home
+    discovery: page
   - id: community-pull-requests
     name: Community pull requests
     kind: community

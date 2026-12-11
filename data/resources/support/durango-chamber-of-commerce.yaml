@@ -1,0 +1,16 @@
+id: durango-chamber-of-commerce
+name: Durango Chamber of Commerce
+url: https://durangobusiness.org/
+stage: support
+substage: organizations
+city: Durango
+type: nonprofit
+description: Business association and founder leadership network connecting startups, remote teams, tourism tech builders, and rural enterprises across Durango and La Plata County.
+tags:
+  - chamber
+  - networking
+  - economic-development
+  - therma-mesa
+source: regional-sweep-2026
+status: active
+last_checked: "2026-12-10"
