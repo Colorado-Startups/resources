@@ -1,0 +1,16 @@
+id: aurora-economic-development-council
+name: Aurora Economic Development Council
+url: https://auroraedc.com/
+stage: support
+substage: organizations
+city: Aurora
+type: nonprofit
+description: Regional economic development council supporting bioscience, aerospace, defense, and technology companies expanding across Aurora, Fitzsimons, and eastern Denver metro corridors.
+tags:
+  - economic-development
+  - aerospace
+  - biotech
+  - genome-basin
+source: regional-sweep-2026
+status: active
+last_checked: "2026-12-10"

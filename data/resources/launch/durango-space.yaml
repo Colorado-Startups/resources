@@ -1,0 +1,16 @@
+id: durango-space
+name: Durango Space
+url: https://www.durangospace.com/
+stage: launch
+substage: develop
+city: Durango
+type: coworking
+description: Downtown Durango coworking hub providing private offices, dedicated desks, meeting rooms, and peer community meetups for Southwest Colorado founders and remote builders.
+tags:
+  - coworking
+  - community
+  - workspace
+  - therma-mesa
+source: regional-sweep-2026
+status: active
+last_checked: "2026-12-10"

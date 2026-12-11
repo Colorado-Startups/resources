@@ -1,0 +1,16 @@
+id: fitzsimons-innovation-community
+name: Fitzsimons Innovation Community
+url: https://fitzsimonsinnovation.com/
+stage: launch
+substage: develop
+city: Aurora
+type: incubator
+description: Life sciences and biotech innovation campus in Aurora adjacent to CU Anschutz offering wet labs, modular office suites, and clinical research community space for therapeutic and health technology companies.
+tags:
+  - biotech
+  - life-sciences
+  - lab-space
+  - genome-basin
+source: regional-sweep-2026
+status: active
+last_checked: "2026-12-10"
