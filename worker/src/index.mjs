@@ -38,29 +38,51 @@ function validUrl(url) {
   }
 }
 
+function mdCell(value) {
+  return String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+}
+
 function renderAiMarkdown(bundle, categoriesDoc) {
   const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
+  const categories = categoriesDoc.categories ?? {};
+  const categoryOrder = Array.isArray(categoriesDoc.category_order)
+    ? categoriesDoc.category_order
+    : Object.keys(categories);
   const lines = [
     "# Colorado Startup Resources AI bundle",
     "",
     INSTRUCTIONS,
     "",
-    `| Metric | Count |`,
-    `| --- | ---: |`,
+    "| Metric | Count |",
+    "| --- | ---: |",
     `| Resources | ${bundle.count ?? (bundle.resources ?? []).length} |`,
     `| Active | ${resources.length} |`,
-    `| Categories | ${Object.keys(categoriesDoc.categories ?? {}).length} |`,
+    `| Categories | ${Object.keys(categories).length} |`,
     `| Regions | ${Object.keys(categoriesDoc.regions ?? {}).length} |`,
     `| Corridors | ${Object.keys(categoriesDoc.corridors ?? {}).length} |`,
     "",
+    "## Categories",
+    "",
+    "| Category | Resources | Use |",
+    "| --- | ---: | --- |",
+  ];
+  for (const key of categoryOrder) {
+    const meta = categories[key];
+    if (!meta) continue;
+    lines.push(`| \`${mdCell(key)}\` | ${meta.count ?? 0} | ${mdCell(meta.summary)} |`);
+  }
+  lines.push(
+    "",
     "## Active Resources",
     "",
-    "| ID | Name | City | Corridor | Category | URL |",
+    "| ID | Name | City | Corridors | Category | URL |",
     "| --- | --- | --- | --- | --- | --- |",
-  ];
+  );
   for (const item of resources) {
-    const row = [item.id, item.name, item.city, item.corridor, item.category, item.url]
-      .map((cell) => String(cell ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " "));
+    const corridors = Array.isArray(item.corridors) && item.corridors.length
+      ? item.corridors.join(", ")
+      : item.corridor;
+    const row = [item.id, item.name, item.city, corridors, item.category, item.url].map(mdCell);
     lines.push(`| ${row.join(" | ")} |`);
   }
   return `${lines.join("\n")}\n`;

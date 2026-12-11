@@ -31,7 +31,12 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.equal(mdRes.status, 200);
   const mdText = await mdRes.text();
   assert.match(mdText, /Colorado Startup Resources/);
-  assert.match(mdText, /fitzsimons-innovation-community/);
+  assert.match(mdText, /## Categories/);
+  assert.match(mdText, /\| `programs` \|/);
+  const fitzLine = mdText.split("\n").find((line) => line.includes("| fitzsimons-innovation-community |"));
+  assert.ok(fitzLine, "expected fitzsimons-innovation-community row in /resources-ai.md");
+  assert.match(fitzLine, /genome-basin/);
+  assert.match(fitzLine, /aero-plateau/);
 
   const sseRes = await app.fetch(
     new Request("https://resources.example.com/mcp", { headers: { Accept: "text/event-stream" } }),
@@ -106,7 +111,60 @@ test("worker rejects malformed JSON-RPC, strips unsafe HTML hrefs, and runs sche
   assert.equal(badRpc.status, 200);
   assert.equal((await badRpc.json()).error.code, -32600);
 
+  const unknownTool = await app.fetch(
+    new Request("https://resources.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: "proto-check",
+        method: "tools/call",
+        params: { name: "toString", arguments: {} },
+      }),
+    }),
+  );
+  assert.equal(unknownTool.status, 200);
+  assert.equal((await unknownTool.json()).error.code, -32602);
+
   let waited = false;
   await app.scheduled({ cron: "0 6 * * 1" }, {}, { waitUntil: () => { waited = true; } });
   assert.equal(waited, true);
+
+  const secretUrl = "https://hooks.example.com/rebuild?token=secret-value-123";
+  const originalFetch = globalThis.fetch;
+  const originalLog = console.log;
+  const logged = [];
+  let calledUrl = "";
+  globalThis.fetch = async (url) => {
+    calledUrl = String(url);
+    return new Response("ok", { status: 200 });
+  };
+  console.log = (...args) => { logged.push(args.join(" ")); };
+  try {
+    await app.scheduled(
+      { cron: "0 6 * * 1" },
+      { REBUILD_WEBHOOK_URL: secretUrl },
+      { waitUntil: (promise) => promise },
+    );
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(calledUrl, secretUrl);
+    assert.ok(logged.some((line) => line.includes('"target":"rebuild-webhook"') && line.includes('"status":200')));
+    assert.ok(logged.every((line) => !line.includes("secret-value-123")));
+    globalThis.fetch = async () => {
+      throw new TypeError("network failed for secret-value-123");
+    };
+    await app.scheduled(
+      { cron: "0 6 * * 1" },
+      { REBUILD_WEBHOOK_URL: secretUrl },
+      { waitUntil: (promise) => promise },
+    );
+    await new Promise((r) => setTimeout(r, 10));
+    const joined = logged.join("\n");
+    assert.match(joined, /"target":"rebuild-webhook"/);
+    assert.match(joined, /"error":"TypeError"/);
+    assert.ok(!joined.includes("secret-value-123"));
+  } finally {
+    globalThis.fetch = originalFetch;
+    console.log = originalLog;
+  }
 });
