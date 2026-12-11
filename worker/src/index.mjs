@@ -16,7 +16,7 @@ const DIRECTORY_HOME_URL = "https://coloradostartups.org/ecosystem-canvas/";
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version",
 };
 
 function esc(value) {
@@ -39,7 +39,7 @@ function validUrl(url) {
 }
 
 function renderAiMarkdown(bundle, categoriesDoc) {
-  const resources = bundle.resources ?? [];
+  const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
   const lines = [
     "# Colorado Startup Resources AI bundle",
     "",
@@ -47,18 +47,27 @@ function renderAiMarkdown(bundle, categoriesDoc) {
     "",
     `| Metric | Count |`,
     `| --- | ---: |`,
-    `| Resources | ${bundle.count ?? resources.length} |`,
-    `| Active | ${bundle.active_count ?? resources.filter((r) => r.status === "active").length} |`,
+    `| Resources | ${bundle.count ?? (bundle.resources ?? []).length} |`,
+    `| Active | ${resources.length} |`,
     `| Categories | ${Object.keys(categoriesDoc.categories ?? {}).length} |`,
     `| Regions | ${Object.keys(categoriesDoc.regions ?? {}).length} |`,
     `| Corridors | ${Object.keys(categoriesDoc.corridors ?? {}).length} |`,
     "",
+    "## Active Resources",
+    "",
+    "| ID | Name | City | Corridor | Category | URL |",
+    "| --- | --- | --- | --- | --- | --- |",
   ];
+  for (const item of resources) {
+    const row = [item.id, item.name, item.city, item.corridor, item.category, item.url]
+      .map((cell) => String(cell ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " "));
+    lines.push(`| ${row.join(" | ")} |`);
+  }
   return `${lines.join("\n")}\n`;
 }
 
 function renderHtml(bundle, categoriesDoc, origin) {
-  const resources = bundle.resources ?? [];
+  const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
   const corridorCounts = bundle.counts?.corridor ?? {};
   const corridorRows = Object.entries(categoriesDoc.corridors ?? {})
     .map(([slug, meta]) => `<tr><td><code>${esc(slug)}</code></td><td>${esc(meta.label)}</td><td>${corridorCounts[slug] ?? 0}</td></tr>`)
@@ -151,6 +160,13 @@ export function createWorkerApp(
       }
       if (url.pathname === "/mcp") {
         if (request.method === "GET") {
+          const accept = request.headers.get("accept") ?? "";
+          if (accept.includes("text/event-stream")) {
+            return new Response("Method Not Allowed", {
+              status: 405,
+              headers: { Allow: "POST, OPTIONS", "Content-Type": "text/plain; charset=utf-8", ...CORS_HEADERS },
+            });
+          }
           return new Response(
             JSON.stringify({
               name: SERVER_INFO.name,
@@ -177,16 +193,17 @@ export function createWorkerApp(
     },
 
     async scheduled(event, env, ctx) {
-      const target = typeof env?.REBUILD_WEBHOOK_URL === "string" && validUrl(env.REBUILD_WEBHOOK_URL)
-        ? env.REBUILD_WEBHOOK_URL
-        : DIRECTORY_HOME_URL;
+      const validated = typeof env?.REBUILD_WEBHOOK_URL === "string" ? validUrl(env.REBUILD_WEBHOOK_URL) : "";
+      const target = validated || DIRECTORY_HOME_URL;
+      const safeTarget = target === DIRECTORY_HOME_URL ? DIRECTORY_HOME_URL : "rebuild-webhook";
       const run = (async () => {
         try {
           const method = target === DIRECTORY_HOME_URL ? "HEAD" : "POST";
           const res = await fetch(target, { method });
-          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target, status: res.status, indexed: resources.length }));
+          await res.body?.cancel();
+          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target: safeTarget, status: res.status, indexed: resources.length }));
         } catch (err) {
-          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target, error: err instanceof Error ? err.message : String(err) }));
+          console.log(JSON.stringify({ cron: event?.cron ?? "manual", target: safeTarget, error: err instanceof Error ? err.name : "fetch_error" }));
         }
       })();
       if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(run);

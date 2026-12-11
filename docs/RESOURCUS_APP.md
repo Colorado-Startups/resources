@@ -16,7 +16,7 @@ flowchart LR
 | ---: | --- | --- | ---: |
 | 1 | Connect GitHub & fork `resources` | Buyer repository ready with zero-install Python bundle builder | `$0` |
 | 2 | Add YAML cards in `data/resources/` | Custom ecosystem directory validated on push | `$0` |
-| 3 | Deploy Cloudflare Worker (`worker/`) | Live `/`, `/resources.json`, `/categories.json`, `/resources-ai.md` | `$0` Free Tier |
+| 3 | Deploy Cloudflare Worker (`npx wrangler deploy --cwd worker`) | Live `/`, `/resources.json`, `/categories.json`, `/resources-ai.md` | `$0` Free Tier |
 | 4 | Run weekly link check (`0 6 * * 1`) | Automated link validation and scheduled Worker heartbeat | `$0` Free Tier |
 | 5 | Copy `/mcp` URL into AI Desktop App | Keyless 5-tool read-only directory queries | `$0` |
 

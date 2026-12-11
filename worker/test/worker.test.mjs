@@ -29,7 +29,14 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
 
   const mdRes = await app.fetch(new Request("https://resources.example.com/resources-ai.md"));
   assert.equal(mdRes.status, 200);
-  assert.match(await mdRes.text(), /Colorado Startup Resources/);
+  const mdText = await mdRes.text();
+  assert.match(mdText, /Colorado Startup Resources/);
+  assert.match(mdText, /fitzsimons-innovation-community/);
+
+  const sseRes = await app.fetch(
+    new Request("https://resources.example.com/mcp", { headers: { Accept: "text/event-stream" } }),
+  );
+  assert.equal(sseRes.status, 405);
 });
 
 test("worker handles Streamable HTTP /mcp queries for all newly populated corridors", async () => {

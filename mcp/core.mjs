@@ -296,7 +296,7 @@ export function handleRpcMessage(message, handlers) {
   if (message.method === "tools/list") return response(id, { tools: toolDefinitions });
   if (message.method === "tools/call") {
     const name = message.params?.name;
-    const handler = handlers[name];
+    const handler = typeof name === "string" && Object.hasOwn(handlers, name) ? handlers[name] : null;
     if (!handler) return errorResponse(id, -32602, `Unknown tool: ${name || ""}`);
     try {
       return response(id, textResult(handler(message.params?.arguments || {})));
