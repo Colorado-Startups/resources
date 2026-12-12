@@ -172,16 +172,18 @@ export interface TaxonomyDoc {
   corridors: Record<string, { label: string; domain?: string | null; geography?: string }>;
 }
 
-function unquoteYaml(raw: string): string {
+function unquoteYaml(raw: string, where: string): string {
   const s = raw.trim();
-  if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
+  if (s.startsWith('"')) {
+    if (s.length < 2 || !s.endsWith('"')) throw new ResourceFormatError(`${where}: unterminated double-quoted string`);
     try {
       return String(JSON.parse(s));
     } catch {
       return s.slice(1, -1);
     }
   }
-  if (s.length >= 2 && s.startsWith("'") && s.endsWith("'")) {
+  if (s.startsWith("'")) {
+    if (s.length < 2 || !s.endsWith("'")) throw new ResourceFormatError(`${where}: unterminated single-quoted string`);
     return s.slice(1, -1).replace(/''/g, "'");
   }
   return s;
@@ -193,31 +195,33 @@ export function parseResourceYaml(text: string, sourcePath = "<input>"): Record<
   const lines = text.split(/\r?\n/);
   for (let i = 0; i < lines.length; i += 1) {
     const raw = lines[i];
+    const where = `${sourcePath}:${i + 1}`;
     const stripped = raw.trim();
     if (!stripped || stripped.startsWith("#")) continue;
     if (stripped.startsWith("- ")) {
-      if (currentListKey === null) throw new ResourceFormatError(`${sourcePath}:${i + 1}: unexpected list item`);
-      (out[currentListKey] as string[]).push(unquoteYaml(stripped.slice(2)));
+      if (currentListKey === null) throw new ResourceFormatError(`${where}: unexpected list item`);
+      (out[currentListKey] as string[]).push(unquoteYaml(stripped.slice(2), where));
       continue;
     }
     const kv = /^([A-Za-z_][A-Za-z0-9_]*):(?:\s+(.*))?$/.exec(raw);
     if (kv && !raw.startsWith(" ")) {
       const key = kv[1];
+      if (Object.hasOwn(out, key)) throw new ResourceFormatError(`${where}: duplicate key ${key}`);
       const val = (kv[2] ?? "").trim();
       if (!val) {
         out[key] = [];
         currentListKey = key;
       } else if (val.startsWith("[") && val.endsWith("]")) {
         const inner = val.slice(1, -1).trim();
-        out[key] = inner ? inner.split(",").map((part) => unquoteYaml(part)) : [];
+        out[key] = inner ? inner.split(",").map((part) => unquoteYaml(part, where)) : [];
         currentListKey = null;
       } else {
-        out[key] = unquoteYaml(val);
+        out[key] = unquoteYaml(val, where);
         currentListKey = null;
       }
       continue;
     }
-    throw new ResourceFormatError(`${sourcePath}:${i + 1}: unsupported YAML shape: ${raw.slice(0, 60)}`);
+    throw new ResourceFormatError(`${where}: unsupported YAML shape: ${raw.slice(0, 60)}`);
   }
   return out;
 }

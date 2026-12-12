@@ -94,9 +94,10 @@ jobs:
           fs.writeFileSync("weekly-body.md", `${lines.join("\n")}\n`, "utf8");
           JS
 
-      - name: Create or update freshness issue and Board #21 item
+      - name: Create or update freshness issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECT_BOARD_TOKEN: ${{ secrets.PROJECT_BOARD_TOKEN }}
         run: |
           set -euo pipefail
           if [ ! -s weekly-body.md ]; then
@@ -107,9 +108,13 @@ jobs:
           existing=$(gh issue list --search "Weekly resource freshness in:title" --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file weekly-body.md
-            gh issue edit "$existing" --add-label freshness || true
+            gh issue edit "$existing" --add-label freshness
             url=$(gh issue view "$existing" --json url --jq '.url')
           else
             url=$(gh issue create --title "Weekly resource freshness" --label freshness --body-file weekly-body.md)
           fi
-          gh project item-add 21 --owner Colorado-Startups --url "$url" || true
+          if [ -n "${PROJECT_BOARD_TOKEN:-}" ]; then
+            GH_TOKEN="$PROJECT_BOARD_TOKEN" gh project item-add 21 --owner Colorado-Startups --url "$url"
+          else
+            echo "::notice::Set PROJECT_BOARD_TOKEN secret to auto-add $url to Project Board #21."
+          fi

@@ -128,17 +128,7 @@ function renderHtml(bundle: BundleShape, categoriesDoc: CategoriesShape, origin:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resourcus Directory Hub | Colorado Startup Resources</title>
-<style>
-:root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
-main{max-width:56rem;margin:0 auto;padding:2rem 1rem}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}
-.kpis{display:flex;gap:1rem;flex-wrap:wrap}
-.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}
-.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}
-.meta{color:var(--dim);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <main>
@@ -225,6 +215,12 @@ export function createWorkerApp(
         return new Response(renderHtml(bundle, categoriesDoc, url.origin), {
           headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": STRICT_CSP, "X-Content-Type-Options": "nosniff" },
         });
+      }
+      if (url.pathname === "/styles.css" && request.method === "GET") {
+        return new Response(
+          ":root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:56rem;margin:0 auto;padding:2rem 1rem}.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}.kpis{display:flex;gap:1rem;flex-wrap:wrap}.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}.meta{color:var(--dim);font-size:.9rem}\n",
+          { headers: { "Content-Type": "text/css; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
+        );
       }
       if (url.pathname === "/resources.json" && request.method === "GET") {
         return new Response(JSON.stringify(bundle, null, 2), {

@@ -45,6 +45,32 @@ function parseSources(text: string): HarvestSource[] {
   return sources.filter((s): s is HarvestSource => Boolean(s.id && s.name && s.url && s.discovery));
 }
 
+function validateSources(sources: readonly HarvestSource[]): string[] {
+  const errors: string[] = [];
+  const seen = new Set<string>();
+  for (const s of sources) {
+    if (seen.has(s.id)) errors.push(`duplicate source id ${s.id}`);
+    seen.add(s.id);
+    if (!/^https:\/\/[^\s]+$/.test(s.url)) errors.push(`${s.id} url must be https`);
+    if (!s.kind) errors.push(`${s.id} missing kind`);
+  }
+  return errors;
+}
+
+function parseArgs(argv: readonly string[]): { dryRun: boolean; limit: number } | null {
+  const out = { dryRun: false, limit: Infinity };
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === "--dry-run") out.dryRun = true;
+    else if (argv[i] === "--limit") {
+      const val = Number(argv[i + 1]);
+      if (!Number.isInteger(val) || val < 1) return null;
+      out.limit = val;
+      i += 1;
+    } else return null;
+  }
+  return out;
+}
+
 function decodeHtml(value: string): string {
   return value
     .replace(/&amp;/g, "&")
@@ -112,16 +138,23 @@ function extractAnchors(html: string, baseUrl: string): Array<{ text: string; ur
 }
 
 async function main(): Promise<void> {
-  const args = process.argv.slice(2);
-  const dryRun = args.includes("--dry-run");
-  const limIdx = args.indexOf("--limit");
-  const limit = limIdx >= 0 ? Number(args[limIdx + 1]) : Infinity;
+  const parsedArgs = parseArgs(process.argv.slice(2));
+  if (!parsedArgs) {
+    console.error("usage: node scripts/harvest.ts [--dry-run] [--limit N]");
+    process.exit(2);
+  }
+  const { dryRun, limit } = parsedArgs;
 
   if (!fs.existsSync(sourcesPath)) {
     console.error("harvest: sources.yaml is missing");
     process.exit(2);
   }
   const sources = parseSources(fs.readFileSync(sourcesPath, "utf8")).filter((s) => s.discovery === "page");
+  const sourceErrors = validateSources(sources);
+  if (sources.length === 0 || sourceErrors.length > 0) {
+    console.error(`harvest: ${sourceErrors.join("; ") || "sources.yaml has no page discovery sources"}`);
+    process.exit(2);
+  }
   if (dryRun) {
     console.log(`harvest: dry run; ${sources.length} page source(s) validated; network disabled`);
     return;

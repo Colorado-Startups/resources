@@ -11,10 +11,10 @@
 
 | Gate | Result |
 | --- | --- |
-| `python3 -I tools/checks.py --self-test` | not run |
-| `python3 -I tools/checks.py` | not run |
-| `python3 -I scripts/build_bundle.py --check` | not run |
-| `python3 -I scripts/test_resources.py` | not run |
+| `node tools/checks.ts --self-test` | not run |
+| `node tools/checks.ts` | not run |
+| `node scripts/build_bundle.ts --check` | not run |
+| `node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts` | not run |
 
 ## 🛡️ Safety checklist
 
