@@ -16,8 +16,14 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.match(html, /Resourcus Directory Hub/);
+  assert.match(html, /name="description"/);
+  assert.match(html, /rel="icon"/);
   assert.match(html, /href="\/styles\.css"/);
   assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
+  const icoRes = await app.fetch(new Request("https://resources.example.com/favicon.ico"));
+  assert.equal(icoRes.status, 204);
+  const svgRes = await app.fetch(new Request("https://resources.example.com/favicon.svg"));
+  assert.equal(svgRes.status, 200);
   const cssRes = await app.fetch(new Request("https://resources.example.com/styles.css"));
   assert.equal(cssRes.status, 200);
   assert.match(await cssRes.text(), /#001970/);

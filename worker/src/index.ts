@@ -129,6 +129,8 @@ function renderHtml(bundle: BundleShape, categoriesDoc: CategoriesShape, origin:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Colorado Startup Resources directory hub and keyless Streamable HTTP MCP server maintained by Resourcus for Colorado Startups.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Resourcus Directory Hub | Colorado Startup Resources</title>
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -224,6 +226,15 @@ export function createWorkerApp(
         return new Response(renderHtml(bundle, categoriesDoc, url.origin), {
           headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": STRICT_CSP, "X-Content-Type-Options": "nosniff" },
         });
+      }
+      if (url.pathname === "/favicon.svg" && request.method === "GET") {
+        return new Response(
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#001970"/><path d="M9 9h9.5c3.2 0 5.5 1.9 5.5 5 0 2.3-1.2 4-3.3 4.7L24 23h-4.4l-2.9-3.9H13V23H9V9zm4 3.4v3.8h5c1.3 0 2.1-.7 2.1-1.9 0-1.2-.8-1.9-2.1-1.9h-5z" fill="#FFD100"/></svg>\n',
+          { headers: { "Content-Type": "image/svg+xml; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
+        );
+      }
+      if (url.pathname === "/favicon.ico" && request.method === "GET") {
+        return new Response(null, { status: 204 });
       }
       if (url.pathname === "/styles.css" && request.method === "GET") {
         return new Response(
