@@ -45,7 +45,7 @@ function parseSources(text: string): HarvestSource[] {
   return sources.filter((s): s is HarvestSource => Boolean(s.id && s.name && s.url && s.discovery));
 }
 
-function validateSources(sources: readonly HarvestSource[]): string[] {
+export function validateSources(sources: readonly HarvestSource[]): string[] {
   const errors: string[] = [];
   const seen = new Set<string>();
   for (const s of sources) {
@@ -57,7 +57,7 @@ function validateSources(sources: readonly HarvestSource[]): string[] {
   return errors;
 }
 
-function parseArgs(argv: readonly string[]): { dryRun: boolean; limit: number } | null {
+export function parseArgs(argv: readonly string[]): { dryRun: boolean; limit: number } | null {
   const out = { dryRun: false, limit: Infinity };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === "--dry-run") out.dryRun = true;
@@ -228,4 +228,4 @@ async function main(): Promise<void> {
   console.log(`harvest: sources=${Math.min(sources.length, limit)} proposals=${proposals.length} source-errors=${errors.length}`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

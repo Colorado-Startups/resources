@@ -176,16 +176,22 @@ function unquoteYaml(raw: string, where: string): string {
   const s = raw.trim();
   if (s.startsWith('"')) {
     if (s.length < 2 || !s.endsWith('"')) throw new ResourceFormatError(`${where}: unterminated double-quoted string`);
+    let parsed: unknown;
     try {
-      return String(JSON.parse(s));
+      parsed = JSON.parse(s);
     } catch {
-      return s.slice(1, -1);
+      throw new ResourceFormatError(`${where}: invalid double-quoted string`);
     }
+    if (typeof parsed !== "string") throw new ResourceFormatError(`${where}: invalid double-quoted string`);
+    return parsed;
   }
   if (s.startsWith("'")) {
     if (s.length < 2 || !s.endsWith("'")) throw new ResourceFormatError(`${where}: unterminated single-quoted string`);
-    return s.slice(1, -1).replace(/''/g, "'");
+    const inner = s.slice(1, -1);
+    if (inner.replace(/''/g, "").includes("'")) throw new ResourceFormatError(`${where}: invalid single-quoted string`);
+    return inner.replace(/''/g, "'");
   }
+  if (s.endsWith('"') || s.endsWith("'")) throw new ResourceFormatError(`${where}: stray trailing quote in unquoted scalar`);
   return s;
 }
 

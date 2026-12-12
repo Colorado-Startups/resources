@@ -65,10 +65,23 @@ test("worker handles Streamable HTTP /mcp queries for all newly populated corrid
       }),
     );
     assert.equal(rpc.status, 200);
-    const body = (await rpc.json()) as { result: { content: Array<{ text: string }> } };
+    assert.equal(rpc.headers.get("mcp-protocol-version"), "2026-07-28");
+    const body = (await rpc.json()) as { result: { resultType: string; content: Array<{ text: string }> } };
+    assert.equal(body.result.resultType, "complete");
     const payload = JSON.parse(body.result.content[0].text) as { count: number };
     assert.ok(payload.count >= 3, `${corridor} expected >= 3 resources, got ${payload.count}`);
   }
+
+  const legacyList = await app.fetch(
+    new Request("https://resources.example.com/mcp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "MCP-Protocol-Version": "2025-11-25" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: "legacy", method: "tools/list" }),
+    }),
+  );
+  assert.equal(legacyList.status, 200);
+  assert.equal(legacyList.headers.get("mcp-protocol-version"), "2025-11-25");
+  assert.equal(((await legacyList.json()) as { result: { resultType?: string } }).result.resultType, undefined);
 });
 
 test("worker rejects malformed JSON-RPC, strips unsafe HTML hrefs, and runs scheduled()", async () => {

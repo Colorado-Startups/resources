@@ -7,8 +7,10 @@ import {
   createHandlers,
   handleRpcRaw,
   INSTRUCTIONS,
+  negotiateProtocolVersion,
   SERVER_INFO,
   type McpResourceRecord,
+  type RpcSessionContext,
 } from "../../mcp/core.ts";
 
 const DIRECTORY_HOME_URL = "https://coloradostartups.org/ecosystem-canvas/";
@@ -195,10 +197,17 @@ export function createWorkerApp(
           );
         }
         if (request.method === "POST") {
-          const out = handleRpcRaw(await request.text(), handlers);
+          const sessionContext: RpcSessionContext = {
+            protocolVersion: negotiateProtocolVersion(request.headers.get("mcp-protocol-version")),
+          };
+          const out = handleRpcRaw(await request.text(), handlers, sessionContext);
           if (out === null) return new Response(null, { status: 202, headers: CORS_HEADERS });
           return new Response(out, {
-            headers: { "Content-Type": "application/json; charset=utf-8", "MCP-Protocol-Version": "2026-07-28", ...CORS_HEADERS },
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "MCP-Protocol-Version": sessionContext.protocolVersion,
+              ...CORS_HEADERS,
+            },
           });
         }
       }

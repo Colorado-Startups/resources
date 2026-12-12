@@ -56,15 +56,30 @@ jobs:
           set -euo pipefail
           node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
           const url = "https://coloradostartups.org/mcp/resourcus";
+          const isValidInit = (msg) => Boolean(msg?.result?.serverInfo && msg?.result?.protocolVersion);
           try {
             const res = await fetch(url, {
               method: "POST",
-              headers: { "content-type": "application/json", "accept": "application/json" },
+              headers: { "content-type": "application/json", "accept": "application/json, text/event-stream" },
               body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "mcp-registry-probe", version: "1.0.0" } } }),
+              signal: AbortSignal.timeout(20_000),
             });
             if (!res.ok) { console.log("live=false"); process.exit(0); }
-            const msg = await res.json();
-            console.log(`live=${Boolean(msg?.result?.serverInfo && msg?.result?.protocolVersion)}`);
+            const ct = (res.headers.get("content-type") ?? "").toLowerCase();
+            if (ct.includes("text/event-stream")) {
+              const text = await res.text();
+              let found = false;
+              for (const line of text.split(/\r?\n/)) {
+                if (!line.startsWith("data:")) continue;
+                try {
+                  if (isValidInit(JSON.parse(line.slice(5).trim()))) { found = true; break; }
+                } catch {}
+              }
+              console.log(`live=${found}`);
+            } else {
+              const msg = await res.json();
+              console.log(`live=${isValidInit(msg)}`);
+            }
           } catch {
             console.log("live=false");
           }

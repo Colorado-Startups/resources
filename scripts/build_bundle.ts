@@ -401,19 +401,31 @@ export function buildDirectory(options: { root?: string; write?: boolean; checkO
     for (const c of r.corridors) corridorCounts[c] = (corridorCounts[c] ?? 0) + 1;
   }
 
+  const orderedCategoryCounts = Object.fromEntries(taxonomy.category_order.map((k) => [k, categoryCounts[k] ?? 0]));
+  const orderedCorridorCounts = Object.fromEntries(Object.keys(taxonomy.corridors).map((k) => [k, corridorCounts[k] ?? 0]));
+
   const bundle = {
-    schema: "colorado-startups.resources/v1",
-    generated_at: new Date().toISOString(),
-    attribution: "Resourcus is an AI agent run by Colorado Startups.",
+    schema: "colorado-startups.resources.bundle/v1",
+    generated_at: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+    source: "https://github.com/Colorado-Startups/resources",
+    license: "CC BY 4.0",
+    attribution: "Colorado Startups",
     count: records.length,
     active_count: statusCounts.active ?? 0,
-    counts: { status: statusCounts, category: categoryCounts, stage: stageCounts, region: regionCounts, corridor: corridorCounts },
+    counts: {
+      status: statusCounts,
+      category: orderedCategoryCounts,
+      stage: stageCounts,
+      region: regionCounts,
+      corridor: orderedCorridorCounts,
+    },
     resources: records,
   };
 
   const categoriesDoc = {
     schema: "colorado-startups.resources.categories/v1",
     category_order: taxonomy.category_order,
+    category_priority: taxonomy.category_priority,
     categories: Object.fromEntries(
       taxonomy.category_order.map((slug) => [
         slug,
@@ -422,10 +434,12 @@ export function buildDirectory(options: { root?: string; write?: boolean; checkO
     ),
     stages: taxonomy.stages,
     regions: Object.fromEntries(
-      Object.entries(taxonomy.regions).map(([slug, d]) => [
-        slug,
-        { label: d.label, corridor: d.corridor, count: regionCounts[slug] ?? 0 },
-      ]),
+      Object.entries(taxonomy.regions).map(([slug, d]) => {
+        const clean: Record<string, unknown> = { label: d.label, corridor: d.corridor };
+        if (d.city_corridors) clean.city_corridors = d.city_corridors;
+        clean.count = regionCounts[slug] ?? 0;
+        return [slug, clean];
+      }),
     ),
     corridors: Object.fromEntries(
       Object.entries(taxonomy.corridors).map(([slug, d]) => [

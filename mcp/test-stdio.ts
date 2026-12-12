@@ -148,3 +148,28 @@ test("by_category and by_region exclude non-active review records and search ret
   assert.match(searched.attribution, /AI agent run by Colorado Startups/);
   assert.ok(searched.count > 0 && searched.resources.length <= 3);
 });
+
+test("MCP 2026-07-28 includes resultType and CacheableResult while <= 2025-11-25 preserves legacy shapes", async () => {
+  const v2026 = await session([
+    initialize(1, "2026-07-28"),
+    { jsonrpc: "2.0", id: 2, method: "ping" },
+    { jsonrpc: "2.0", id: 3, method: "tools/list" },
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_resources", arguments: { query: "Colorado", limit: 1 } } },
+  ]);
+  assert.equal((v2026[1].result as { resultType: string }).resultType, "complete");
+  const list2026 = v2026[2].result as { resultType: string; ttlMs: number; cacheScope: string };
+  assert.equal(list2026.resultType, "complete");
+  assert.equal(list2026.ttlMs, 300_000);
+  assert.equal(list2026.cacheScope, "public");
+  assert.equal((v2026[3].result as { resultType: string }).resultType, "complete");
+
+  const v2025 = await session([
+    initialize(1, "2025-11-25"),
+    { jsonrpc: "2.0", id: 2, method: "ping" },
+    { jsonrpc: "2.0", id: 3, method: "tools/list" },
+    { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_resources", arguments: { query: "Colorado", limit: 1 } } },
+  ]);
+  assert.deepEqual(v2025[1].result, {});
+  assert.equal((v2025[2].result as { resultType?: string }).resultType, undefined);
+  assert.equal((v2025[3].result as { resultType?: string }).resultType, undefined);
+});

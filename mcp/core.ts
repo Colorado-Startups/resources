@@ -272,6 +272,10 @@ export function negotiateProtocolVersion(requested: unknown): string {
   return typeof requested === "string" && (PROTOCOL_VERSIONS as readonly string[]).includes(requested) ? requested : PROTOCOL_VERSIONS[0];
 }
 
+export interface RpcSessionContext {
+  protocolVersion: string;
+}
+
 function response(id: unknown, result: unknown): string {
   return JSON.stringify({ jsonrpc: "2.0", id, result });
 }
@@ -280,7 +284,16 @@ function errorResponse(id: unknown, code: number, message: string): string {
   return JSON.stringify({ jsonrpc: "2.0", id, error: { code, message } });
 }
 
-export function handleRpcMessage(message: unknown, handlers: ReturnType<typeof createHandlers>): string | null {
+function resolveVersion(versionOrContext?: string | RpcSessionContext): string {
+  if (!versionOrContext) return PROTOCOL_VERSIONS[0];
+  return typeof versionOrContext === "string" ? versionOrContext : versionOrContext.protocolVersion;
+}
+
+export function handleRpcMessage(
+  message: unknown,
+  handlers: ReturnType<typeof createHandlers>,
+  versionOrContext?: string | RpcSessionContext,
+): string | null {
   if (!message || typeof message !== "object" || Array.isArray(message)) {
     return errorResponse(null, -32600, "Invalid request");
   }
@@ -296,8 +309,10 @@ export function handleRpcMessage(message: unknown, handlers: ReturnType<typeof c
   if (!hasId) return null;
   const params = (msg.params ?? {}) as Record<string, unknown>;
   if (msg.method === "initialize") {
+    const negotiated = negotiateProtocolVersion(params.protocolVersion);
+    if (versionOrContext && typeof versionOrContext !== "string") versionOrContext.protocolVersion = negotiated;
     return response(id, {
-      protocolVersion: negotiateProtocolVersion(params.protocolVersion),
+      protocolVersion: negotiated,
       capabilities: { tools: { listChanged: false } },
       serverInfo: SERVER_INFO,
       instructions: INSTRUCTIONS,
@@ -313,15 +328,29 @@ export function handleRpcMessage(message: unknown, handlers: ReturnType<typeof c
       _meta: { "io.modelcontextprotocol/serverInfo": SERVER_INFO },
     });
   }
-  if (msg.method === "ping") return response(id, {});
-  if (msg.method === "tools/list") return response(id, { tools: toolDefinitions });
+  const activeVersion = resolveVersion(versionOrContext);
+  const isV2026 = activeVersion === "2026-07-28";
+  if (msg.method === "ping") return response(id, isV2026 ? { resultType: "complete" } : {});
+  if (msg.method === "tools/list") {
+    return response(
+      id,
+      isV2026
+        ? { resultType: "complete", ttlMs: 300_000, cacheScope: "public", tools: toolDefinitions }
+        : { tools: toolDefinitions },
+    );
+  }
   if (msg.method === "tools/call") {
     const name = String(params.name ?? "");
     const handler = Object.hasOwn(handlers, name) ? handlers[name as keyof typeof handlers] : null;
     if (!handler) return errorResponse(id, -32602, `Unknown tool: ${name}`);
     try {
       const out = handler((params.arguments ?? {}) as Record<string, unknown>);
-      return response(id, { structuredContent: out, content: [{ type: "text", text: JSON.stringify(out, null, 2) }] });
+      const payload: Record<string, unknown> = {
+        structuredContent: out,
+        content: [{ type: "text", text: JSON.stringify(out, null, 2) }],
+      };
+      if (isV2026) payload.resultType = "complete";
+      return response(id, payload);
     } catch (error) {
       return errorResponse(id, -32000, `Tool failed: ${(error as Error).message}`);
     }
@@ -329,7 +358,11 @@ export function handleRpcMessage(message: unknown, handlers: ReturnType<typeof c
   return errorResponse(id, -32601, `Method not found: ${msg.method}`);
 }
 
-export function handleRpcRaw(raw: string, handlers: ReturnType<typeof createHandlers>): string | null {
+export function handleRpcRaw(
+  raw: string,
+  handlers: ReturnType<typeof createHandlers>,
+  versionOrContext?: string | RpcSessionContext,
+): string | null {
   let message: unknown;
   try {
     message = JSON.parse(raw);
@@ -338,8 +371,10 @@ export function handleRpcRaw(raw: string, handlers: ReturnType<typeof createHand
   }
   if (Array.isArray(message)) {
     if (!message.length) return errorResponse(null, -32600, "Invalid JSON-RPC request");
-    const answers = message.map((entry) => handleRpcMessage(entry, handlers)).filter((e): e is string => e !== null);
+    const answers = message
+      .map((entry) => handleRpcMessage(entry, handlers, versionOrContext))
+      .filter((e): e is string => e !== null);
     return answers.length ? `[${answers.join(",")}]` : null;
   }
-  return handleRpcMessage(message, handlers);
+  return handleRpcMessage(message, handlers, versionOrContext);
 }

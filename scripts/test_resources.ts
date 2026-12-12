@@ -14,8 +14,11 @@ import {
   EXPECTED_CORRIDORS,
   EXPECTED_NAMED_CORRIDORS,
   EXPECTED_REGIONS,
+  parseResourceYaml,
+  ResourceFormatError,
   type TaxonomyDoc,
 } from "./resource_lib.ts";
+import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
 
 describe("Colorado Startup Resources corpus and safety", () => {
   const taxonomy = loadJson<TaxonomyDoc>(TAXONOMY_PATH);
@@ -102,5 +105,28 @@ describe("Colorado Startup Resources corpus and safety", () => {
 
     const skill = fs.readFileSync(path.join(ROOT, "plugins", "resourcus", "skills", "resourcus", "SKILL.md"), "utf8");
     assert.ok(skill.includes("Resourcus is an AI agent run by Colorado Startups"));
+  });
+
+  it("restores v1 bundle/categories fields and rejects malformed YAML quotes and bad harvest args", () => {
+    const bundle = loadJson<{ schema: string; source: string; license: string }>(path.join(ROOT, "dist", "resources.json"));
+    assert.equal(bundle.schema, "colorado-startups.resources.bundle/v1");
+    assert.equal(bundle.source, "https://github.com/Colorado-Startups/resources");
+    assert.equal(bundle.license, "CC BY 4.0");
+
+    const categories = loadJson<{
+      category_priority: string[];
+      regions: Record<string, { city_corridors?: Record<string, string[]> }>;
+    }>(path.join(ROOT, "dist", "categories.json"));
+    assert.ok(Array.isArray(categories.category_priority) && categories.category_priority.length === 10);
+    assert.deepEqual(categories.regions["denver-metro"]?.city_corridors?.aurora, ["genome-basin", "aero-plateau"]);
+
+    assert.throws(() => parseResourceYaml('name: "bad \\q"\n', "test.yaml"), ResourceFormatError);
+    assert.throws(() => parseResourceYaml('name: "a" "b"\n', "test.yaml"), ResourceFormatError);
+    assert.throws(() => parseResourceYaml('name: Foo"\n', "test.yaml"), ResourceFormatError);
+    assert.throws(() => parseResourceYaml("name: One\nname: Two\n", "test.yaml"), ResourceFormatError);
+
+    assert.deepEqual(parseHarvestArgs(["--dry-run", "--limit", "5"]), { dryRun: true, limit: 5 });
+    assert.equal(parseHarvestArgs(["--bogus"]), null);
+    assert.ok(validateSources([{ id: "a", name: "A", url: "http://insecure.example", discovery: "links" }]).length > 0);
   });
 });
