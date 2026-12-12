@@ -1,11 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "resourcus",
-  "main": "src/index.mjs",
+  "main": "src/index.ts",
   "compatibility_date": "2026-11-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../dist/public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/mcp", "/mcp/"]
+  },
   "build": {
-    "command": "python3 -I ../scripts/build_bundle.py"
+    "command": "node ../scripts/build_bundle.ts"
   },
   "observability": {
     "enabled": true,

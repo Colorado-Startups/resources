@@ -1,19 +1,10 @@
 name: mcp-registry
 
-# Lists Resourcus in the official MCP Registry from server.json at the repository root.
-# The flow uses GitHub OIDC, so no registry secret is stored. mcp-publisher is pinned to one
-# release and verified against its Sigstore bundle with cosign before it runs.
-#
-# Fires on a push to main that changes server.json, and on dispatch. It publishes only from
-# main, so a dispatch from a branch validates and stops. Bump version in server.json before
-# a server change merges because the registry keeps each version once.
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "server.json"
+    paths: ["server.json"]
 
 permissions: {}
 
@@ -36,10 +27,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377acc1a508b2f # v6.3.0
+        with:
+          node-version: "24"
       - name: Install cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-
       - name: Download and verify mcp-publisher
         run: |
           set -euo pipefail
@@ -56,55 +48,45 @@ jobs:
             "$archive"
           tar xzf "$archive" mcp-publisher
           rm -f "$archive" "$archive.sigstore.json"
-
       - name: Validate server.json
         run: ./mcp-publisher validate
-
       - name: Probe live MCP endpoint
         id: probe
         run: |
           set -euo pipefail
-          url="https://coloradostartups.org/mcp/resourcus"
-          payload='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"mcp-registry-probe","version":"1.0.0"}}}'
-          body="$(mktemp)"
-          code="$(curl --silent --show-error --output "$body" --write-out '%{http_code}' --max-time 20 \
-            --header 'content-type: application/json' \
-            --header 'accept: application/json, text/event-stream' \
-            --data "$payload" "$url" || echo 000)"
-          if [ "$code" != "200" ]; then
-            echo "::notice::Resourcus endpoint returned HTTP $code; skipping publish until the hosted endpoint is live."
-            echo "live=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if python3 - "$body" <<'PY'
-          import json
-          import sys
-
-          text = open(sys.argv[1], encoding="utf-8").read()
-          candidates = [text]
-          candidates.extend(line.split(":", 1)[1].strip() for line in text.splitlines() if line.startswith("data:"))
-          for candidate in candidates:
-              try:
-                  message = json.loads(candidate)
-              except ValueError:
-                  continue
-              result = message.get("result")
-              if isinstance(result, dict) and result.get("serverInfo") and result.get("protocolVersion"):
-                  sys.exit(0)
-          sys.exit(1)
-          PY
-          then
-            echo "live=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::notice::Resourcus endpoint did not return a JSON-RPC initialize result; skipping publish until the hosted endpoint is live."
-            echo "live=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-      - name: Log in with GitHub OIDC
+          node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
+          const url = "https://coloradostartups.org/mcp/resourcus";
+          const isValidInit = (msg) => Boolean(msg?.result?.serverInfo && msg?.result?.protocolVersion);
+          try {
+            const res = await fetch(url, {
+              method: "POST",
+              headers: { "content-type": "application/json", "accept": "application/json, text/event-stream" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "mcp-registry-probe", version: "1.0.0" } } }),
+              signal: AbortSignal.timeout(20_000),
+            });
+            if (!res.ok) { console.log("live=false"); process.exit(0); }
+            const ct = (res.headers.get("content-type") ?? "").toLowerCase();
+            if (ct.includes("text/event-stream")) {
+              const text = await res.text();
+              let found = false;
+              for (const line of text.split(/\r?\n/)) {
+                if (!line.startsWith("data:")) continue;
+                try {
+                  if (isValidInit(JSON.parse(line.slice(5).trim()))) { found = true; break; }
+                } catch {}
+              }
+              console.log(`live=${found}`);
+            } else {
+              const msg = await res.json();
+              console.log(`live=${isValidInit(msg)}`);
+            }
+          } catch {
+            console.log("live=false");
+          }
+          JS
+      - name: Publish via OIDC
         if: github.ref == 'refs/heads/main' && steps.probe.outputs.live == 'true'
-        run: ./mcp-publisher login github-oidc
-
-      - name: Publish to the MCP Registry
-        if: github.ref == 'refs/heads/main' && steps.probe.outputs.live == 'true'
-        run: ./mcp-publisher publish
+        run: |
+          set -euo pipefail
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

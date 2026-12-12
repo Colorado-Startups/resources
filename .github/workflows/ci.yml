@@ -1,7 +1,5 @@
 name: ci
 
-# Bastion's CI standard runs the short gate and the full-history secret scan on hosted runners.
-# Dependabot bumps the full-SHA action pins.
 on:
   pull_request:
   push:
@@ -16,19 +14,15 @@ concurrency:
 
 jobs:
   ci:
-    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.0
+    uses: SoulCraft-Org/bastion/.github/workflows/ci-standard.yml@0719662ec0229ad14c8d1aca4a5f2dfd4c954abf # v7.2.1
     with:
+      node-version: "24"
       short: |
-        python3 -I tools/checks.py --self-test
-        python3 -I tools/checks.py
-        python3 -I scripts/build_bundle.py --check
-        python3 -I scripts/test_resources.py
-        node --check scripts/check_links.mjs
-        node --check scripts/harvest.mjs
-        node --check mcp/stdio-server.mjs
-        python3 -I scripts/build_bundle.py
-        node --test mcp/test-stdio.mjs
-        node --test worker/test/worker.test.mjs
-        node scripts/check_links.mjs --dry-run --limit 5
-        node scripts/harvest.mjs --dry-run
+        node tools/checks.ts --self-test
+        node tools/checks.ts
+        node scripts/build_bundle.ts --check
+        node scripts/build_bundle.ts
+        node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
+        node scripts/check_links.ts --dry-run --limit 5
+        node scripts/harvest.ts --dry-run
       standard: bash tools/secret_scan.sh

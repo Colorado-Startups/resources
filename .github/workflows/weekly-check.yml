@@ -1,7 +1,5 @@
 name: weekly-check
 
-# Monday freshness pass: validate, check every non-retired URL without failing the job on network trouble,
-# harvest review-only candidates and keep one open freshness issue current.
 on:
   schedule:
     - cron: "17 9 * * 1"
@@ -25,14 +23,18 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377acc1a508b2f # v6.3.0
+        with:
+          node-version: "24"
+
       - name: Build validated bundle
-        run: python3 -I scripts/build_bundle.py
+        run: node scripts/build_bundle.ts
 
       - name: Check link health
-        run: node scripts/check_links.mjs
+        run: node scripts/check_links.ts
 
       - name: Harvest candidate resources
-        run: node scripts/harvest.mjs
+        run: node scripts/harvest.ts
 
       - name: Upload freshness artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -46,78 +48,73 @@ jobs:
 
       - name: Prepare freshness report
         run: |
-          python3 - <<'PY'
-          import json
-          import os
-
-          with open("dist/link-health.json", encoding="utf-8") as f:
-              links = json.load(f)
-          manifest_path = "dist/harvest-proposals/manifest.json"
-          harvest = {"proposals": [], "errors": []}
-          if os.path.exists(manifest_path):
-              with open(manifest_path, encoding="utf-8") as f:
-                  harvest = json.load(f)
-          counts = links.get("counts", {})
-          actionable = [r for r in links.get("results", []) if r.get("state") in {"dead", "redirected", "unreachable"}]
-          proposals = harvest.get("proposals", [])
-          if not actionable and not proposals:
-              open("weekly-body.md", "w", encoding="utf-8").close()
-              print("freshness: no issue update needed")
-              raise SystemExit(0)
-          lines = [
-              "## Weekly resource freshness",
-              "",
-              "| Signal | Count |",
-              "| --- | ---: |",
-              f"| Checked URLs | {links.get('checked', 0)} |",
-              f"| Redirected | {counts.get('redirected', 0)} |",
-              f"| Dead | {counts.get('dead', 0)} |",
-              f"| Unreachable | {counts.get('unreachable', 0)} |",
-              f"| Harvest candidates | {len(proposals)} |",
-              f"| Harvest source errors | {len(harvest.get('errors', []))} |",
-              "",
-              "### Link findings",
-              "",
-              "| State | Resource | Status | Target |",
-              "| --- | --- | ---: | --- |",
-          ]
-          for item in actionable[:40]:
-              target = item.get("redirected_to") or item.get("error") or ""
-              lines.append(f"| {item.get('state')} | `{item.get('id')}` | {item.get('status')} | {target} |")
-          if len(actionable) > 40:
-              lines.append(f"| more | {len(actionable) - 40} additional findings |  |  |")
-          lines += ["", "### Harvest candidates", "", "| Candidate | Source | URL |", "| --- | --- | --- |"]
-          for item in proposals[:30]:
-              lines.append(f"| `{item.get('id')}` | {item.get('source')} | {item.get('url')} |")
-          if len(proposals) > 30:
-              lines.append(f"| more | {len(proposals) - 30} additional candidates |  |")
-          if harvest.get("errors"):
-              lines += ["", "### Harvest source errors", "", "| Source | Error |", "| --- | --- |"]
-              for item in harvest.get("errors", [])[:20]:
-                  lines.append(f"| {item.get('source')} | {item.get('error')} |")
-          lines += [
-              "",
-              "Candidates are review-only proposals from `dist/harvest-proposals` in the workflow artifact.",
-              "Resourcus is an AI agent run by Colorado Startups.",
-          ]
-          with open("weekly-body.md", "w", encoding="utf-8") as f:
-              f.write("\n".join(lines) + "\n")
-          PY
+          node --input-type=module - <<'JS'
+          import fs from "node:fs";
+          const links = JSON.parse(fs.readFileSync("dist/link-health.json", "utf8"));
+          let harvest = { proposals: [], errors: [] };
+          if (fs.existsSync("dist/harvest-proposals/manifest.json")) {
+            harvest = JSON.parse(fs.readFileSync("dist/harvest-proposals/manifest.json", "utf8"));
+          }
+          const counts = links.counts || {};
+          const actionable = (links.results || []).filter((r) => ["dead", "redirected", "unreachable"].includes(r.state));
+          const proposals = harvest.proposals || [];
+          if (!actionable.length && !proposals.length) {
+            fs.writeFileSync("weekly-body.md", "", "utf8");
+            console.log("freshness: no issue update needed");
+            process.exit(0);
+          }
+          const lines = [
+            "## Weekly resource freshness",
+            "",
+            "| Signal | Count |",
+            "| --- | ---: |",
+            `| Checked URLs | ${links.checked || 0} |`,
+            `| Redirected | ${counts.redirected || 0} |`,
+            `| Dead | ${counts.dead || 0} |`,
+            `| Unreachable | ${counts.unreachable || 0} |`,
+            `| Harvest candidates | ${proposals.length} |`,
+            `| Harvest source errors | ${(harvest.errors || []).length} |`,
+            "",
+            "### Link findings",
+            "",
+            "| State | Resource | Status | Target |",
+            "| --- | --- | ---: | --- |",
+            ...actionable.slice(0, 40).map((i) => `| ${i.state} | \`${i.id}\` | ${i.status} | ${i.redirected_to || i.error || ""} |`),
+            ...(actionable.length > 40 ? [`| more | ${actionable.length - 40} additional findings | | |`] : []),
+            "",
+            "### Harvest candidates",
+            "",
+            "| Candidate | Source | URL |",
+            "| --- | --- | --- |",
+            ...proposals.slice(0, 30).map((p) => `| \`${p.id}\` | ${p.source} | ${p.url} |`),
+            ...(proposals.length > 30 ? [`| more | ${proposals.length - 30} additional candidates | |`] : []),
+            "",
+            "Resourcus is an AI agent run by Colorado Startups.",
+          ];
+          fs.writeFileSync("weekly-body.md", `${lines.join("\n")}\n`, "utf8");
+          JS
 
       - name: Create or update freshness issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROJECT_BOARD_TOKEN: ${{ secrets.PROJECT_BOARD_TOKEN }}
         run: |
           set -euo pipefail
           if [ ! -s weekly-body.md ]; then
             echo "freshness: no open findings"
             exit 0
           fi
+          gh label create freshness --color 001970 --description "Automated weekly link and discovery triage" || true
           existing=$(gh issue list --search "Weekly resource freshness in:title" --state open --limit 1 --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue comment "$existing" --body-file weekly-body.md
-            echo "freshness: commented on issue #$existing"
+            gh issue edit "$existing" --add-label freshness
+            url=$(gh issue view "$existing" --json url --jq '.url')
           else
-            gh issue create --title "Weekly resource freshness" --body-file weekly-body.md
-            echo "freshness: opened issue"
+            url=$(gh issue create --title "Weekly resource freshness" --label freshness --body-file weekly-body.md)
+          fi
+          if [ -n "${PROJECT_BOARD_TOKEN:-}" ]; then
+            GH_TOKEN="$PROJECT_BOARD_TOKEN" gh project item-add 21 --owner Colorado-Startups --url "$url"
+          else
+            echo "::notice::Set PROJECT_BOARD_TOKEN secret to auto-add $url to Project Board #21."
           fi

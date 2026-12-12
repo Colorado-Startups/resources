@@ -1,6 +1,5 @@
-// Resourcus Worker: $0 Cloudflare Free Edge host for HTML resource directory,
-// resources.json, categories.json, ai.md, and Streamable HTTP /mcp.
-// Runs in-memory with zero filesystem or Node-runtime reads at request time.
+// Resourcus Worker: $0 Cloudflare Static Assets CDN + Streamable HTTP /mcp.
+// Resourcus is an AI agent run by Colorado Startups.
 
 import distResources from "../../dist/resources.json" with { type: "json" };
 import distCategories from "../../dist/categories.json" with { type: "json" };
@@ -8,18 +7,43 @@ import {
   createHandlers,
   handleRpcRaw,
   INSTRUCTIONS,
+  negotiateProtocolVersion,
   SERVER_INFO,
-} from "../../mcp/core.mjs";
+  type McpResourceRecord,
+  type RpcSessionContext,
+} from "../../mcp/core.ts";
 
 const DIRECTORY_HOME_URL = "https://coloradostartups.org/ecosystem-canvas/";
 
-const CORS_HEADERS = {
+const STRICT_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'";
+
+const CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, MCP-Protocol-Version, Mcp-Method, Mcp-Name",
 };
 
-function esc(value) {
+interface BundleShape {
+  count?: number;
+  active_count?: number;
+  counts?: { corridor?: Record<string, number> };
+  resources?: McpResourceRecord[];
+}
+
+interface CategoriesShape {
+  categories?: Record<string, { label?: string; summary?: string; count?: number }>;
+  category_order?: string[];
+  regions?: Record<string, unknown>;
+  corridors?: Record<string, { label?: string }>;
+}
+
+interface WorkerEnv {
+  ASSETS?: { fetch: (input: Request | string | URL) => Promise<Response> };
+  REBUILD_WEBHOOK_URL?: string;
+}
+
+function esc(value: unknown): string {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -27,7 +51,7 @@ function esc(value) {
     .replace(/"/g, "&quot;");
 }
 
-function validUrl(url) {
+function validUrl(url: unknown): string {
   const text = String(url ?? "").trim();
   if (!text || text.length > 500 || /[\u0000-\u0020]/.test(text)) return "";
   try {
@@ -38,11 +62,11 @@ function validUrl(url) {
   }
 }
 
-function mdCell(value) {
+function mdCell(value: unknown): string {
   return String(value ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 }
 
-function renderAiMarkdown(bundle, categoriesDoc) {
+function renderAiMarkdown(bundle: BundleShape, categoriesDoc: CategoriesShape): string {
   const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
   const categories = categoriesDoc.categories ?? {};
   const categoryOrder = Array.isArray(categoriesDoc.category_order)
@@ -79,16 +103,14 @@ function renderAiMarkdown(bundle, categoriesDoc) {
     "| --- | --- | --- | --- | --- | --- |",
   );
   for (const item of resources) {
-    const corridors = Array.isArray(item.corridors) && item.corridors.length
-      ? item.corridors.join(", ")
-      : item.corridor;
+    const corridors = Array.isArray(item.corridors) && item.corridors.length ? item.corridors.join(", ") : item.corridor;
     const row = [item.id, item.name, item.city, corridors, item.category, item.url].map(mdCell);
     lines.push(`| ${row.join(" | ")} |`);
   }
   return `${lines.join("\n")}\n`;
 }
 
-function renderHtml(bundle, categoriesDoc, origin) {
+function renderHtml(bundle: BundleShape, categoriesDoc: CategoriesShape, origin: string): string {
   const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
   const corridorCounts = bundle.counts?.corridor ?? {};
   const corridorRows = Object.entries(categoriesDoc.corridors ?? {})
@@ -108,17 +130,7 @@ function renderHtml(bundle, categoriesDoc, origin) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resourcus Directory Hub | Colorado Startup Resources</title>
-<style>
-:root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
-main{max-width:56rem;margin:0 auto;padding:2rem 1rem}
-.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}
-.kpis{display:flex;gap:1rem;flex-wrap:wrap}
-.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}
-.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}
-.meta{color:var(--dim);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <main>
@@ -147,23 +159,77 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;bo
 }
 
 export function createWorkerApp(
-  bundle = distResources,
-  categoriesDoc = distCategories,
+  bundle: BundleShape = distResources as unknown as BundleShape,
+  categoriesDoc: CategoriesShape = distCategories as unknown as CategoriesShape,
 ) {
   const resources = bundle.resources ?? [];
   const handlers = createHandlers(resources);
   const aiMarkdown = renderAiMarkdown(bundle, categoriesDoc);
 
   return {
-    async fetch(request) {
+    async fetch(request: Request, env?: WorkerEnv): Promise<Response> {
       const url = new URL(request.url);
       if (request.method === "OPTIONS") {
         return new Response(null, { status: 204, headers: CORS_HEADERS });
       }
+      if (url.pathname === "/mcp" || url.pathname === "/mcp/") {
+        if (request.method === "DELETE") {
+          return new Response(null, { status: 204, headers: CORS_HEADERS });
+        }
+        if (request.method === "GET") {
+          const accept = request.headers.get("accept") ?? "";
+          if (accept.includes("text/event-stream")) {
+            return new Response("Method Not Allowed", {
+              status: 405,
+              headers: { Allow: "POST, GET, DELETE, OPTIONS", "Content-Type": "text/plain; charset=utf-8", ...CORS_HEADERS },
+            });
+          }
+          return new Response(
+            JSON.stringify({
+              name: SERVER_INFO.name,
+              title: SERVER_INFO.title,
+              transport: "streamable-http",
+              mcp: `${url.origin}/mcp`,
+              instructions: INSTRUCTIONS,
+              readOnly: true,
+            }),
+            { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
+          );
+        }
+        if (request.method === "POST") {
+          const sessionContext: RpcSessionContext = {
+            protocolVersion: negotiateProtocolVersion(request.headers.get("mcp-protocol-version")),
+          };
+          const out = handleRpcRaw(await request.text(), handlers, sessionContext);
+          if (out === null) return new Response(null, { status: 202, headers: CORS_HEADERS });
+          return new Response(out, {
+            headers: {
+              "Content-Type": "application/json; charset=utf-8",
+              "MCP-Protocol-Version": sessionContext.protocolVersion,
+              ...CORS_HEADERS,
+            },
+          });
+        }
+      }
+
+      if (env?.ASSETS && typeof env.ASSETS.fetch === "function") {
+        const assetRes = await env.ASSETS.fetch(request);
+        const headers = new Headers(assetRes.headers);
+        if (!headers.has("Content-Security-Policy")) headers.set("Content-Security-Policy", STRICT_CSP);
+        if (!headers.has("X-Content-Type-Options")) headers.set("X-Content-Type-Options", "nosniff");
+        return new Response(assetRes.body, { status: assetRes.status, statusText: assetRes.statusText, headers });
+      }
+
       if (url.pathname === "/" && request.method === "GET") {
         return new Response(renderHtml(bundle, categoriesDoc, url.origin), {
-          headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options": "nosniff" },
+          headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": STRICT_CSP, "X-Content-Type-Options": "nosniff" },
         });
+      }
+      if (url.pathname === "/styles.css" && request.method === "GET") {
+        return new Response(
+          ":root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:56rem;margin:0 auto;padding:2rem 1rem}.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}.kpis{display:flex;gap:1rem;flex-wrap:wrap}.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}.meta{color:var(--dim);font-size:.9rem}\n",
+          { headers: { "Content-Type": "text/css; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
+        );
       }
       if (url.pathname === "/resources.json" && request.method === "GET") {
         return new Response(JSON.stringify(bundle, null, 2), {
@@ -180,41 +246,10 @@ export function createWorkerApp(
           headers: { "Content-Type": "text/markdown; charset=utf-8", ...CORS_HEADERS },
         });
       }
-      if (url.pathname === "/mcp") {
-        if (request.method === "GET") {
-          const accept = request.headers.get("accept") ?? "";
-          if (accept.includes("text/event-stream")) {
-            return new Response("Method Not Allowed", {
-              status: 405,
-              headers: { Allow: "POST, OPTIONS", "Content-Type": "text/plain; charset=utf-8", ...CORS_HEADERS },
-            });
-          }
-          return new Response(
-            JSON.stringify({
-              name: SERVER_INFO.name,
-              title: SERVER_INFO.title,
-              transport: "streamable-http",
-              mcp: `${url.origin}/mcp`,
-              instructions: INSTRUCTIONS,
-              readOnly: true,
-            }),
-            { headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS } },
-          );
-        }
-        if (request.method === "POST") {
-          const out = handleRpcRaw(await request.text(), handlers);
-          if (out === null) {
-            return new Response(null, { status: 202, headers: CORS_HEADERS });
-          }
-          return new Response(out, {
-            headers: { "Content-Type": "application/json; charset=utf-8", ...CORS_HEADERS },
-          });
-        }
-      }
       return new Response("Not Found", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
     },
 
-    async scheduled(event, env, ctx) {
+    async scheduled(event?: { cron?: string }, env?: WorkerEnv, ctx?: { waitUntil?: (p: Promise<unknown>) => void }): Promise<void> {
       const validated = typeof env?.REBUILD_WEBHOOK_URL === "string" ? validUrl(env.REBUILD_WEBHOOK_URL) : "";
       const target = validated || DIRECTORY_HOME_URL;
       const safeTarget = target === DIRECTORY_HOME_URL ? DIRECTORY_HOME_URL : "rebuild-webhook";

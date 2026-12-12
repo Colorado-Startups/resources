@@ -40,10 +40,10 @@ flowchart LR
 ## ✅ Before a pull request
 
 ```bash
-python3 -I tools/checks.py --self-test
-python3 -I tools/checks.py
-python3 -I scripts/build_bundle.py --check
-python3 -I scripts/test_resources.py
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/build_bundle.ts --check
+node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
 ```
 
 ## 🛡️ Review lens

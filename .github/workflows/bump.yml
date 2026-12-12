@@ -1,0 +1,27 @@
+name: bump-engine
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  verify-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377acc1a508b2f # v6.3.0
+        with:
+          node-version: "24"
+      - run: |
+          node --input-type=module - <<'JS'
+          import fs from "node:fs";
+          const lock = JSON.parse(fs.readFileSync("product.lock", "utf8"));
+          if (!/^[a-f0-9]{40}$/.test(lock.ref)) throw new Error("product.lock ref must be a 40-char SHA");
+          console.log("Verified engine pin:", lock.engine, lock.ref);
+          JS
