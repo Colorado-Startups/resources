@@ -214,6 +214,9 @@ export function createWorkerApp(
         }
       }
 
+      if (url.pathname === "/favicon.ico" && (request.method === "GET" || request.method === "HEAD")) {
+        return new Response(null, { status: 204 });
+      }
       if (env?.ASSETS && typeof env.ASSETS.fetch === "function") {
         const assetRes = await env.ASSETS.fetch(request);
         const headers = new Headers(assetRes.headers);
@@ -232,9 +235,6 @@ export function createWorkerApp(
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#001970"/><path d="M9 9h9.5c3.2 0 5.5 1.9 5.5 5 0 2.3-1.2 4-3.3 4.7L24 23h-4.4l-2.9-3.9H13V23H9V9zm4 3.4v3.8h5c1.3 0 2.1-.7 2.1-1.9 0-1.2-.8-1.9-2.1-1.9h-5z" fill="#FFD100"/></svg>\n',
           { headers: { "Content-Type": "image/svg+xml; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
         );
-      }
-      if (url.pathname === "/favicon.ico" && request.method === "GET") {
-        return new Response(null, { status: 204 });
       }
       if (url.pathname === "/styles.css" && request.method === "GET") {
         return new Response(

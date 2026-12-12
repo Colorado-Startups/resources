@@ -156,6 +156,14 @@ test("worker rejects malformed JSON-RPC, strips unsafe HTML hrefs, and runs sche
   assert.equal(assetRes.status, 200);
   assert.match(assetRes.headers.get("content-security-policy") ?? "", /default-src 'self'/);
   assert.equal(assetRes.headers.get("x-content-type-options"), "nosniff");
+  const assetIco = await assetApp.fetch(new Request("https://resources.example.com/favicon.ico"), {
+    ASSETS: {
+      async fetch() {
+        return new Response("Not Found", { status: 404 });
+      },
+    },
+  });
+  assert.equal(assetIco.status, 204);
 
   // scheduled() waitUntil and secret-token log redaction
   let waited = false;
