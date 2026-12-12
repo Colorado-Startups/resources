@@ -7,15 +7,15 @@
 
 | Metric | Count |
 | --- | ---: |
-| Migrated resources | 606 |
-| Active resources | 501 |
+| Migrated resources | 616 |
+| Active resources | 511 |
 | In review | 79 |
 | Retired records kept for history | 26 |
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
 | Colorado regions | 14 |
 | Colorado Startups corridors | 6 plus elsewhere and statewide |
-| Runtime dependencies | 0 npm packages |
+| Runtime dependencies | 0 npm packages (pure Node.js 24+ TypeScript) |
 
 ## 🏔️ Locked corridor lineup
 
@@ -36,40 +36,40 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["606 YAML records<br>data/resources"] --> B["Python validator<br>schema + safety gates"]
+  A["616 YAML records<br>data/resources"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 categories + 4 stages + 14 regions + 6 corridors"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
-  B --> D["dist/categories.json<br>taxonomy counts"]
+  B --> D["dist/public/<br>Cloudflare Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
-  C --> R["Resourcus MCP<br>read-only AI agent"]
-  R --> X["7 AI apps"]
-  S["sources.yaml<br>weekly public sources"] --> H["harvest.mjs<br>candidate proposals"]
+  C --> R["Resourcus MCP<br>Streamable HTTP /mcp"]
+  R --> X["Approved AI desktop clients"]
+  S["sources.yaml<br>weekly public sources"] --> H["harvest.ts<br>candidate proposals"]
   H --> PR["Human-reviewed pull request"]
-  C --> L["check_links.mjs<br>fail-open freshness report"]
-  L --> I["Weekly freshness issue"]
+  C --> L["check_links.ts<br>fail-open freshness report"]
+  L --> I["Board #21 freshness issue"]
 ```
 
-## 🧭 Category and stage map
+## Category and stage map
 
 | Category | Resources | Primary founder question |
 | --- | ---: | --- |
 | Service providers | 178 | Who can help execute? |
-| Communities and spaces | 120 | Where can founders gather? |
+| Communities and spaces | 121 | Where can founders gather? |
 | Funding | 115 | Where can capital fit? |
 | Events | 54 | What can founders attend? |
-| Programs | 41 | Which structured program fits? |
+| Programs | 42 | Which structured program fits? |
+| Economic development | 34 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
-| Economic development | 28 | Which public or nonprofit group helps? |
+| Universities and research | 21 | Where can research become a company? |
 | Media | 20 | Who covers the ecosystem? |
-| Universities and research | 19 | Where can research become a company? |
 | Job sources | 2 | Where can startup talent connect? |
 
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
-| Idea | 135 | Explore, learn and validate |
-| Launch | 284 | Build, form and enter the market |
+| Idea | 137 | Explore, learn and validate |
+| Launch | 287 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
-| Support | 70 | Ongoing cross-stage support |
+| Support | 75 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 
@@ -244,16 +244,16 @@ Global `~/.copilot/mcp-config.json` uses `mcpServers`:
 | `by_region` | Resources in one of the 14 Colorado regions or one of the 6 Colorado Startups corridors |
 | `resource_details` | One complete public record |
 
-## 💻 Offline stdio runner
+## Offline stdio runner
 
 | Step | Command |
 | ---: | --- |
-| 1 | `python3 -I scripts/build_bundle.py` |
-| 2 | `node mcp/stdio-server.mjs` |
+| 1 | `node scripts/build_bundle.ts` |
+| 2 | `node mcp/stdio-server.ts` |
 
-The runner reads `dist/resources.json` and exposes the same five tools without npm packages.
+The runner reads `dist/resources.json` and exposes the five Resourcus MCP tools with zero npm dependencies.
 
-## 🛡️ Safety gates
+## Safety gates
 
 | Gate | Rule |
 | --- | --- |
@@ -263,40 +263,42 @@ The runner reads `dist/resources.json` and exposes the same five tools without n
 | Contact hygiene | No email addresses or personal contact data enter git |
 | Text style | Zero em dashes and zero en dashes |
 | Secrets | Full-history gitleaks scan in CI |
-| Dependencies | Python 3 standard library and Node.js 20 standard library only |
+| Dependencies | Pure Node.js 24+ TypeScript standard library only (zero Python, zero npm packages) |
 
-## 🔁 Weekly freshness loop
+## Weekly freshness loop
 
 | Step | Automation | Output |
 | --- | --- | --- |
 | 1 | Build bundle | validated public corpus |
 | 2 | Check links | dead, redirected and unreachable URL report |
 | 3 | Harvest sources | review-only candidate YAML proposals |
-| 4 | Open freshness issue | maintainer queue |
+| 4 | Open freshness issue | Board #21 triage queue with `freshness` label |
 | 5 | Human review | corrected resource records |
 
-## 🧪 Local verification
+## Local verification
 
 ```bash
-python3 -I tools/checks.py --self-test
-python3 -I tools/checks.py
-python3 -I scripts/build_bundle.py --check
-python3 -I scripts/test_resources.py
-node scripts/check_links.mjs --dry-run --limit 5
-node scripts/harvest.mjs --dry-run
+node tools/checks.ts --self-test
+node tools/checks.ts
+node scripts/build_bundle.ts --check
+node scripts/build_bundle.ts
+node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
+node scripts/check_links.ts --dry-run --limit 5
+node scripts/harvest.ts --dry-run
 ```
 
-## 🗂️ Delivery board
+## Delivery board
 
 | Board | Status |
 | --- | --- |
 | [Colorado Startups Project Board #21](https://github.com/orgs/Colorado-Startups/projects/21) | Delivery tracker |
 
-## 📜 Credit and license
+## Credit and license
 
 | Item | Terms |
 | --- | --- |
 | Data | CC BY 4.0. See `LICENSES/CC-BY-4.0.txt`. Credit Colorado Startups and link `https://coloradostartups.org/data/`. |
+| Engine modules | Apache 2.0 from `Colorado-Startups/resourzeus`. See `LICENSES/Apache-2.0.txt` and `NOTICE`. |
 | Code | `CC0-1.0 OR 0BSD`. See `LICENSE` and `LICENSES/0BSD.txt`. |
 | Everything else | CC0 1.0. See `LICENSE`. |
 | AI agent | Resourcus is an AI agent run by Colorado Startups. |
