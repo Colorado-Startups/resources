@@ -16,8 +16,14 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.match(html, /Resourcus Directory Hub/);
+  assert.match(html, /name="description"/);
+  assert.match(html, /rel="icon"/);
   assert.match(html, /href="\/styles\.css"/);
   assert.ok(!html.includes("\u2014") && !html.includes(" \u2013 "));
+  const icoRes = await app.fetch(new Request("https://resources.example.com/favicon.ico"));
+  assert.equal(icoRes.status, 204);
+  const svgRes = await app.fetch(new Request("https://resources.example.com/favicon.svg"));
+  assert.equal(svgRes.status, 200);
   const cssRes = await app.fetch(new Request("https://resources.example.com/styles.css"));
   assert.equal(cssRes.status, 200);
   assert.match(await cssRes.text(), /#001970/);
@@ -150,6 +156,14 @@ test("worker rejects malformed JSON-RPC, strips unsafe HTML hrefs, and runs sche
   assert.equal(assetRes.status, 200);
   assert.match(assetRes.headers.get("content-security-policy") ?? "", /default-src 'self'/);
   assert.equal(assetRes.headers.get("x-content-type-options"), "nosniff");
+  const assetIco = await assetApp.fetch(new Request("https://resources.example.com/favicon.ico"), {
+    ASSETS: {
+      async fetch() {
+        return new Response("Not Found", { status: 404 });
+      },
+    },
+  });
+  assert.equal(assetIco.status, 204);
 
   // scheduled() waitUntil and secret-token log redaction
   let waited = false;
