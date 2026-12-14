@@ -1,0 +1,15 @@
+id: centennial-airport
+name: Centennial Airport
+url: https://centennialairport.com
+stage: launch
+substage: develop
+city: Centennial
+type: government
+description: The busiest general aviation airport in the nation in 2023, home to more than 125 aviation businesses in the south Denver metro.
+tags:
+  - aerospace
+  - aviation
+source: cs
+status: active
+last_checked: "2026-12-09"
+added: "2026-12-09"

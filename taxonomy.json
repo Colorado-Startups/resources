@@ -353,6 +353,9 @@
         ],
         "lone tree": [
           "aero-plateau"
+        ],
+        "watkins": [
+          "aero-plateau"
         ]
       },
       "cities": [
@@ -369,7 +372,8 @@
         "Commerce City",
         "Lakewood",
         "Littleton",
-        "Lone Tree"
+        "Lone Tree",
+        "Watkins"
       ]
     },
     "boulder-valley": {

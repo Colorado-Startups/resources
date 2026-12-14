@@ -96,7 +96,7 @@ export const REQUIRED_FIELDS = [
   "last_checked",
 ] as const;
 
-export const OPTIONAL_FIELDS = ["added"] as const;
+export const OPTIONAL_FIELDS = ["added", "address", "lat", "lon", "geo_source"] as const;
 
 export const ALLOWED_TYPES = new Set([
   "accelerator",
@@ -152,6 +152,10 @@ export interface ResourceRecord {
   status: "active" | "review" | "dead";
   last_checked: string;
   added?: string;
+  address?: string;
+  lat?: number;
+  lon?: number;
+  geo_source?: string;
 }
 
 export interface EnrichedResource extends ResourceRecord {
@@ -195,6 +199,9 @@ function unquoteYaml(raw: string, where: string): string {
   return s;
 }
 
+const NUMERIC_GEO_KEYS = new Set(["lat", "lon"]);
+const SIGNED_FLOAT_RE = /^-?\d+(?:\.\d+)?$/;
+
 export function parseResourceYaml(text: string, sourcePath = "<input>"): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   let currentListKey: string | null = null;
@@ -220,6 +227,9 @@ export function parseResourceYaml(text: string, sourcePath = "<input>"): Record<
       } else if (val.startsWith("[") && val.endsWith("]")) {
         const inner = val.slice(1, -1).trim();
         out[key] = inner ? inner.split(",").map((part) => unquoteYaml(part, where)) : [];
+        currentListKey = null;
+      } else if (NUMERIC_GEO_KEYS.has(key) && SIGNED_FLOAT_RE.test(val)) {
+        out[key] = Number.parseFloat(val);
         currentListKey = null;
       } else {
         out[key] = unquoteYaml(val, where);
@@ -253,6 +263,10 @@ export function serializeResourceYaml(record: Record<string, unknown>): string {
     `last_checked: ${JSON.stringify(String(record.last_checked ?? ""))}`,
   ];
   if (record.added) lines.push(`added: ${JSON.stringify(String(record.added))}`);
+  if (record.address) lines.push(`address: ${JSON.stringify(String(record.address))}`);
+  if (typeof record.lat === "number") lines.push(`lat: ${record.lat}`);
+  if (typeof record.lon === "number") lines.push(`lon: ${record.lon}`);
+  if (record.geo_source) lines.push(`geo_source: ${JSON.stringify(String(record.geo_source))}`);
   return `${lines.join("\n")}\n`;
 }
 
@@ -450,6 +464,30 @@ export function validateRecord(record: Record<string, unknown>, filePath: string
     if (typeof val === "string" && val) {
       if (!DATE_RE.test(val)) errors.push(`${key} must use YYYY-MM-DD`);
       else if (!isRealCalendarDate(val)) errors.push(`${key} must be a real calendar date`);
+    }
+  }
+  if ("address" in record) {
+    if (typeof record.address !== "string" || !record.address.trim() || record.address.length > 200) {
+      errors.push("address must be a non-empty string up to 200 characters");
+    }
+  }
+  if (("lat" in record) !== ("lon" in record)) {
+    errors.push("lat and lon must appear together");
+  }
+  if ("lat" in record && "lon" in record) {
+    const lat = record.lat;
+    const lon = record.lon;
+    if (typeof lat !== "number" || !Number.isFinite(lat) || lat < -90 || lat > 90) {
+      errors.push("lat must be a number from -90 through 90");
+    }
+    if (typeof lon !== "number" || !Number.isFinite(lon) || lon < -180 || lon > 180) {
+      errors.push("lon must be a number from -180 through 180");
+    }
+  }
+  if ("geo_source" in record) {
+    const gs = typeof record.geo_source === "string" ? record.geo_source : "";
+    if (!gs || !/^https:\/\/[^\s]+$/.test(gs) || !isPublicHttpUrl(gs)) {
+      errors.push("geo_source must be a public https URL");
     }
   }
 

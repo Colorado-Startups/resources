@@ -16,6 +16,7 @@ import {
   EXPECTED_REGIONS,
   parseResourceYaml,
   ResourceFormatError,
+  validateRecord,
   type TaxonomyDoc,
 } from "./resource_lib.ts";
 import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
@@ -128,5 +129,59 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.deepEqual(parseHarvestArgs(["--dry-run", "--limit", "5"]), { dryRun: true, limit: 5 });
     assert.equal(parseHarvestArgs(["--bogus"]), null);
     assert.ok(validateSources([{ id: "a", name: "A", url: "http://insecure.example", discovery: "links" }]).length > 0);
+  });
+
+  it("parses and validates optional additive geo fields (address, lat, lon, geo_source)", () => {
+    const parsed = parseResourceYaml(
+      [
+        "id: example-resource",
+        'name: "Example Resource"',
+        'url: "https://example.com/"',
+        "stage: idea",
+        "substage: educate",
+        'city: "Boulder"',
+        "type: community",
+        'description: "Helpful Boulder community meetup for founders."',
+        "tags:",
+        "  - community",
+        "source: cs",
+        "status: active",
+        'last_checked: "2026-12-10"',
+        'address: "100 Example St, Boulder, Colorado 80302"',
+        "lat: 40.015",
+        "lon: -105.2705",
+        'geo_source: "https://example.com/contact/"',
+        "",
+      ].join("\n"),
+      "idea/example-resource.yaml",
+    );
+    assert.equal(parsed.lat, 40.015);
+    assert.equal(parsed.lon, -105.2705);
+    assert.deepEqual(validateRecord(parsed, "idea/example-resource.yaml", taxonomy).errors, []);
+
+    const badLat = { ...parsed, lat: 95 };
+    assert.ok(validateRecord(badLat, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("lat must be")));
+
+    const unpaired = { ...parsed };
+    delete unpaired.lon;
+    assert.ok(validateRecord(unpaired, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("lat and lon")));
+
+    const httpSource = { ...parsed, geo_source: "http://example.com/contact/" };
+    assert.ok(validateRecord(httpSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
+
+    const spaceSource = { ...parsed, geo_source: "https://example.com/contact us" };
+    assert.ok(validateRecord(spaceSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
+  });
+
+  it("uses relative feed URLs in dist/public for GitHub Pages subpath hosting", () => {
+    assert.equal(buildDirectory({ write: true }), 0);
+    const html = fs.readFileSync(path.join(ROOT, "dist", "public", "index.html"), "utf8");
+    const appJs = fs.readFileSync(path.join(ROOT, "dist", "public", "app.js"), "utf8");
+    for (const feed of ["resources.json", "categories.json", "atlas.json", "resources-ai.md"]) {
+      assert.equal(html.includes(`"/${feed}"`), false, `unexpected root-relative /${feed} in index.html`);
+      assert.ok(html.includes(`"${feed}"`), `missing relative ${feed} in index.html`);
+    }
+    assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
+    assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
   });
 });

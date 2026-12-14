@@ -1,0 +1,15 @@
+id: fort-lewis-college
+name: Fort Lewis College
+url: https://www.fortlewis.edu
+stage: idea
+substage: educate
+city: Durango
+type: university
+description: Durango's public liberal arts college, with about 3,500 students. Home to the Colorado Center for AI at Fort Lewis College.
+tags:
+  - university
+  - education
+source: cs
+status: active
+last_checked: "2026-12-09"
+added: "2026-12-09"
