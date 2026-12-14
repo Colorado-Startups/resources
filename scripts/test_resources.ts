@@ -16,6 +16,7 @@ import {
   EXPECTED_REGIONS,
   parseResourceYaml,
   ResourceFormatError,
+  validateRecord,
   type TaxonomyDoc,
 } from "./resource_lib.ts";
 import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
@@ -128,5 +129,44 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.deepEqual(parseHarvestArgs(["--dry-run", "--limit", "5"]), { dryRun: true, limit: 5 });
     assert.equal(parseHarvestArgs(["--bogus"]), null);
     assert.ok(validateSources([{ id: "a", name: "A", url: "http://insecure.example", discovery: "links" }]).length > 0);
+  });
+
+  it("parses and validates optional additive geo fields (address, lat, lon, geo_source)", () => {
+    const parsed = parseResourceYaml(
+      [
+        "id: example-resource",
+        'name: "Example Resource"',
+        'url: "https://example.com/"',
+        "stage: idea",
+        "substage: educate",
+        'city: "Boulder"',
+        "type: community",
+        'description: "Helpful Boulder community meetup for founders."',
+        "tags:",
+        "  - community",
+        "source: cs",
+        "status: active",
+        'last_checked: "2026-12-10"',
+        'address: "100 Example St, Boulder, Colorado 80302"',
+        "lat: 40.015",
+        "lon: -105.2705",
+        'geo_source: "https://example.com/contact/"',
+        "",
+      ].join("\n"),
+      "idea/example-resource.yaml",
+    );
+    assert.equal(parsed.lat, 40.015);
+    assert.equal(parsed.lon, -105.2705);
+    assert.deepEqual(validateRecord(parsed, "idea/example-resource.yaml", taxonomy).errors, []);
+
+    const badLat = { ...parsed, lat: 95 };
+    assert.ok(validateRecord(badLat, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("lat must be")));
+
+    const unpaired = { ...parsed };
+    delete unpaired.lon;
+    assert.ok(validateRecord(unpaired, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("lat and lon")));
+
+    const httpSource = { ...parsed, geo_source: "http://example.com/contact/" };
+    assert.ok(validateRecord(httpSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
   });
 });

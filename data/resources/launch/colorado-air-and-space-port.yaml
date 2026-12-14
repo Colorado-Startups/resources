@@ -1,0 +1,15 @@
+id: colorado-air-and-space-port
+name: Colorado Air and Space Port
+url: https://www.coloradoairandspaceport.com
+stage: launch
+substage: develop
+city: Watkins
+type: government
+description: Colorado's first FAA-licensed commercial spaceport, in Watkins on the I-70 corridor. Supports horizontal launch and landing operations.
+tags:
+  - aerospace
+  - spaceport
+source: cs
+status: active
+last_checked: "2026-12-09"
+added: "2026-12-09"

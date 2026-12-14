@@ -1,0 +1,15 @@
+id: gates-biomanufacturing-facility
+name: Gates Biomanufacturing Facility
+url: https://www.gatesbiomanufacturing.com
+stage: launch
+substage: service-providers
+city: Aurora
+type: tool
+description: A good manufacturing practice facility on the CU Anschutz campus that manufactures cell and gene therapies for early clinical trials.
+tags:
+  - life-sciences
+  - manufacturing
+source: cs
+status: active
+last_checked: "2026-12-09"
+added: "2026-12-09"

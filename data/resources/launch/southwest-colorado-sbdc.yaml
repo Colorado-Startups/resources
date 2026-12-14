@@ -1,0 +1,15 @@
+id: southwest-colorado-sbdc
+name: Southwest Colorado SBDC
+url: https://www.coloradosbdc.org/centers/southwest-colorado-sbdc
+stage: launch
+substage: develop
+city: Durango
+type: nonprofit
+description: Free business consulting and training for founders in Southwest Colorado, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-09"
+added: "2026-12-09"

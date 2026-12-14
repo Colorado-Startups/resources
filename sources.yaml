@@ -66,8 +66,8 @@ sources:
     kind: incubator
     url: https://fitzsimonsinnovation.com/
     discovery: page
-  - id: cu-anschutz-innovations
-    name: CU Anschutz Innovations
+  - id: cu-innovations
+    name: CU Innovations
     kind: university
     url: https://www.cuanschutz.edu/innovations
     discovery: page

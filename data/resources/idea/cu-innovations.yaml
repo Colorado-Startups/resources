@@ -1,0 +1,18 @@
+id: cu-innovations
+name: CU Innovations
+url: https://www.cuanschutz.edu/innovations
+stage: idea
+substage: educate
+city: Aurora
+type: university
+description: "Technology transfer, patent licensing, faculty venture creation, and clinical commercialization gateway at the University of Colorado Anschutz Medical Campus in Aurora."
+tags:
+  - university
+  - life-sciences
+  - biotech
+  - genome-basin
+  - tech-transfer
+source: cs
+status: active
+last_checked: "2026-12-10"
+added: "2026-12-09"
