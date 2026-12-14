@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "8181 East Tufts Ave. #600, Denver, Colorado 80237-2521"
+lat: 39.633544
+lon: -104.893498
+geo_source: "https://www.plantemoran.com/get-to-know/offices"

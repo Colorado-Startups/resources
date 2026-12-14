@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "2197 S. University Blvd. Denver, Colorado 80208"
+lat: 39.676722
+lon: -104.959465
+geo_source: "https://www.du.edu/admission-aid/undergraduate/visit"

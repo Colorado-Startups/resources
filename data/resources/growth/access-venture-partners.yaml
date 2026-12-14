@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "3001 brighton blvd, Denver, Colorado 80216"
+lat: 39.765461
+lon: -104.985131
+geo_source: "https://accessvp.com/"

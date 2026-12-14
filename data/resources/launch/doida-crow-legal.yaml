@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "7979 E. Tufts Avenue Suite 1750 Denver, Colorado 80237"
+lat: 39.631104
+lon: -104.897934
+geo_source: "https://www.doidacrow.com/"

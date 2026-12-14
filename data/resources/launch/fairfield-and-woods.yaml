@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1801 California Street, Suite 2600, Denver, Colorado 80202"
+lat: 39.747146
+lon: -104.989783
+geo_source: "https://www.fwlaw.com/contact"

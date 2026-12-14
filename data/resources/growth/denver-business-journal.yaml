@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-08"
+address: "1660 Lincoln Street, Suite 1700, Denver, Colorado 80264"
+lat: 39.742645
+lon: -104.98604
+geo_source: "https://www.bizjournals.com/denver/about-us"

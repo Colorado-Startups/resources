@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: review
 last_checked: "2026-10-18"
+address: "1250 14th Street Suite 150 Denver, Colorado 80202"
+lat: 39.746961
+lon: -104.999451
+geo_source: "https://www.smartfutureslab.com/"

@@ -12,3 +12,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "205 Detroit Street, Suite 200, Denver, Colorado 80206"
+lat: 39.719517
+lon: -104.954699
+geo_source: "https://www.altiragroup.com/"

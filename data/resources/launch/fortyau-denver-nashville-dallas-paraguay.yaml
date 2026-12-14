@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "3513 Brighton Blvd, Suite 495 Denver, Colorado 80216"
+lat: 39.770502
+lon: -104.978717
+geo_source: "https://fortyau.com/about/"

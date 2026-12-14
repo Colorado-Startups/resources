@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-13"
 added: "2026-12-09"
+address: "12635 East Montview Blvd, Suite 380, Aurora, Colorado 80045"
+lat: 39.747481
+lon: -104.839448
+geo_source: "https://gatesbiomanufacturing.com/"

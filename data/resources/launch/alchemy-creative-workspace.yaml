@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "66 South Logan Street, Denver, Colorado 80209"
+lat: 39.71535
+lon: -104.982572
+geo_source: "https://www.alchemycw.com/"

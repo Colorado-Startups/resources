@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-09"
 added: "2026-12-09"
+address: "1000 Rim Drive, Durango, Colorado 81301"
+lat: 37.275008
+lon: -107.872072
+geo_source: "https://www.fortlewis.edu/"

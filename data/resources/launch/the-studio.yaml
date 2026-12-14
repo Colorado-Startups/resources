@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "4571 Broadway, Boulder, Colorado 80304"
+lat: 40.057666
+lon: -105.282203
+geo_source: "https://thestudioboulder.com/"

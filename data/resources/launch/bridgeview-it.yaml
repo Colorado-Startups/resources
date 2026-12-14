@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "575 N Logan Street, Denver, Colorado 80203"
+lat: 39.725223
+lon: -104.982434
+geo_source: "https://www.bridgeviewit.com/"

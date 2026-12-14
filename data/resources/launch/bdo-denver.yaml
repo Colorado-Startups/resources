@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "303 E. 17th Avenue Suite 600, Denver, Colorado 80203"
+lat: 39.743328
+lon: -104.983491
+geo_source: "https://www.bdo.com/locations/bdo-denver-office"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1801 Wewatta Street, 11th Floor, Denver, Colorado 80202"
+lat: 39.753275
+lon: -105.002579
+geo_source: "https://serendipitylabs.com/office-space/"

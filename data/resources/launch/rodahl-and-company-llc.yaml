@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "2038 Vermont Dr., Fort Collins, Colorado 80525-5755"
+lat: 40.543263
+lon: -105.040604
+geo_source: "https://www.rodahlcpa.com/"

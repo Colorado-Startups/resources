@@ -13,3 +13,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1011 Walnut St, Suite 400, Boulder, Colorado 80302"
+lat: 40.016458
+lon: -105.281958
+geo_source: "https://vision-ridge.com/"

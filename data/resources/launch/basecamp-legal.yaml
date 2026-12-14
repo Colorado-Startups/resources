@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "3900 E. Mexico Ave, Suite 300, Denver, Colorado 80210"
+lat: 39.685628
+lon: -104.941748
+geo_source: "https://basecamplegal.com/"

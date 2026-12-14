@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1035 Pearl Street, Boulder, Colorado 80302-5130"
+lat: 40.017506
+lon: -105.282148
+geo_source: "https://www.ripzie.com/"

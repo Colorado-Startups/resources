@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1281 E. Magnolia Street, Suite 1040, Fort Collins, Colorado 80524"
+lat: 40.583283
+lon: -105.052857
+geo_source: "https://nerdymind.com/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1821 30th St, Ste A, Boulder, Colorado 80301"
+lat: 40.018672
+lon: -105.253827
+geo_source: "https://www.zayo.com/about/"
