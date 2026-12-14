@@ -282,7 +282,7 @@ function renderStaticHtml(bundle: { count: number; active_count: number; counts:
   </section>
   <section class="card">
     <h2>Open Data Feeds &amp; Filter</h2>
-    <p><a class="btn" href="/resources.json">resources.json</a> <a href="/categories.json">categories.json</a> <a href="/atlas.json">atlas.json</a> <a href="/resources-ai.md">resources-ai.md</a></p>
+    <p><a class="btn" href="resources.json">resources.json</a> <a href="categories.json">categories.json</a> <a href="atlas.json">atlas.json</a> <a href="resources-ai.md">resources-ai.md</a></p>
     <input id="q" type="search" placeholder="Filter active Colorado resources..." aria-label="Filter active Colorado resources" />
     <ul id="results" class="list"></ul>
   </section>
@@ -344,7 +344,7 @@ function renderStaticAppJs(): string {
   const list=document.getElementById("results");
   const input=document.getElementById("q");
   if(!list)return;
-  const res=await fetch("/resources.json");
+  const res=await fetch("resources.json");
   const data=await res.json();
   const active=(data.resources||[]).filter((r)=>r.status==="active");
   function render(query){

@@ -1,6 +1,6 @@
 id: colorado-air-and-space-port
 name: Colorado Air and Space Port
-url: https://www.coloradoairandspaceport.com
+url: https://adamscountyco.gov/our-county/casp/
 stage: launch
 substage: develop
 city: Watkins
@@ -11,5 +11,5 @@ tags:
   - spaceport
 source: cs
 status: active
-last_checked: "2026-12-09"
+last_checked: "2026-12-13"
 added: "2026-12-09"

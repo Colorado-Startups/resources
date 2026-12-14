@@ -168,5 +168,20 @@ describe("Colorado Startup Resources corpus and safety", () => {
 
     const httpSource = { ...parsed, geo_source: "http://example.com/contact/" };
     assert.ok(validateRecord(httpSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
+
+    const spaceSource = { ...parsed, geo_source: "https://example.com/contact us" };
+    assert.ok(validateRecord(spaceSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
+  });
+
+  it("uses relative feed URLs in dist/public for GitHub Pages subpath hosting", () => {
+    assert.equal(buildDirectory({ write: true }), 0);
+    const html = fs.readFileSync(path.join(ROOT, "dist", "public", "index.html"), "utf8");
+    const appJs = fs.readFileSync(path.join(ROOT, "dist", "public", "app.js"), "utf8");
+    for (const feed of ["resources.json", "categories.json", "atlas.json", "resources-ai.md"]) {
+      assert.equal(html.includes(`"/${feed}"`), false, `unexpected root-relative /${feed} in index.html`);
+      assert.ok(html.includes(`"${feed}"`), `missing relative ${feed} in index.html`);
+    }
+    assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
+    assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
   });
 });

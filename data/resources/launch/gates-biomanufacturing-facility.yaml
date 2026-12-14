@@ -1,6 +1,6 @@
 id: gates-biomanufacturing-facility
 name: Gates Biomanufacturing Facility
-url: https://www.gatesbiomanufacturing.com
+url: https://gatesbiomanufacturing.com/
 stage: launch
 substage: service-providers
 city: Aurora
@@ -11,5 +11,5 @@ tags:
   - manufacturing
 source: cs
 status: active
-last_checked: "2026-12-09"
+last_checked: "2026-12-13"
 added: "2026-12-09"

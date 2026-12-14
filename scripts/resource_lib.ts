@@ -486,7 +486,7 @@ export function validateRecord(record: Record<string, unknown>, filePath: string
   }
   if ("geo_source" in record) {
     const gs = typeof record.geo_source === "string" ? record.geo_source : "";
-    if (!gs || !gs.startsWith("https://") || !isPublicHttpUrl(gs)) {
+    if (!gs || !/^https:\/\/[^\s]+$/.test(gs) || !isPublicHttpUrl(gs)) {
       errors.push("geo_source must be a public https URL");
     }
   }

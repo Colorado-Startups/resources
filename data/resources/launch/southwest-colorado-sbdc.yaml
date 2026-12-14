@@ -1,6 +1,6 @@
 id: southwest-colorado-sbdc
 name: Southwest Colorado SBDC
-url: https://www.coloradosbdc.org/centers/southwest-colorado-sbdc
+url: https://sbdc.colorado.gov/southwest
 stage: launch
 substage: develop
 city: Durango
@@ -11,5 +11,5 @@ tags:
   - advising
 source: cs
 status: active
-last_checked: "2026-12-09"
+last_checked: "2026-12-13"
 added: "2026-12-09"
