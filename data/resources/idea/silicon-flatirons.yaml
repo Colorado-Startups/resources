@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "401 UCB, 2450 Kittredge Loop DR, Boulder, Colorado 80309"
+lat: 40.003295
+lon: -105.263451
+geo_source: "https://siliconflatirons.org/"

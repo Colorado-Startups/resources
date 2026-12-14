@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "3333 Regis Boulevard, Denver, Colorado 80221-1099"
+lat: 39.787582
+lon: -105.031618
+geo_source: "https://www.regis.edu/"

@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-13"
 added: "2026-12-09"
+address: "5200 Front Range Parkway, Watkins, Colorado 80137"
+lat: 39.7897
+lon: -104.550185
+geo_source: "https://adamscountyco.gov/our-county/casp/"

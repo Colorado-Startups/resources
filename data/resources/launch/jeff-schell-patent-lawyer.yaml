@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "2128 W 32nd Avenue, Suite 200, Denver, Colorado 80211"
+lat: 39.76196
+lon: -105.012546
+geo_source: "https://schellip.com/"

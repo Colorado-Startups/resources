@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "3000 Lawrence St, Denver, Colorado 80205"
+lat: 39.761613
+lon: -104.979525
+geo_source: "https://enterprisecoworking.com/"

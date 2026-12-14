@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1415 Park Avenue W, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://www.thriveworkplace.com/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "100 Garfield St, Suite 305, Denver, Colorado 80206"
+lat: 39.717867
+lon: -104.943685
+geo_source: "https://www.trailheadcap.com/"

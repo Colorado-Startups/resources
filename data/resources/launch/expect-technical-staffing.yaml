@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "232 N Broadway, Unit 9 Denver, Colorado 80203"
+lat: 39.719901
+lon: -104.987407
+geo_source: "https://expectllc.com/"

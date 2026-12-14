@@ -15,3 +15,7 @@ source: cs
 status: active
 last_checked: "2026-12-10"
 added: "2026-12-09"
+address: "2251 N Revere St, Aurora, Colorado 80045"
+lat: 39.762041
+lon: -104.841991
+geo_source: "https://fitzsimonsinnovation.com/"

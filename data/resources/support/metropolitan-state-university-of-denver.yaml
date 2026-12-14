@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "799 Lawrence Way, Denver, Colorado 80204"
+lat: 39.742019
+lon: -105.00778
+geo_source: "https://www.msudenver.edu/visit/"

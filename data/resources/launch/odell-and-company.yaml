@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "736 Whalers Way, F-101, Fort Collins, Colorado 80525"
+lat: 40.525619
+lon: -105.064903
+geo_source: "https://odellandco.com/"

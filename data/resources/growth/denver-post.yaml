@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-08"
+address: "5990 Washington St., Denver, Colorado 80216"
+lat: 39.805294
+lon: -104.978018
+geo_source: "https://www.denverpost.com/contact-us/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "700 14th St, Denver, Colorado 80202"
+lat: 39.743333
+lon: -104.994703
+geo_source: "https://ethdenver.com/"

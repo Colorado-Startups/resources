@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-09"
 added: "2026-12-09"
+address: "7565 South Peoria Street, Unit D9, Englewood, Colorado 80112"
+lat: 39.580919
+lon: -104.845523
+geo_source: "https://www.centennialairport.com/"

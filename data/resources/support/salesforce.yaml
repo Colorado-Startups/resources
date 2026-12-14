@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1225 17th St Suite 500, Denver, Colorado 80202"
+lat: 39.749687
+lon: -104.995521
+geo_source: "https://www.salesforce.com/company/locations/?bc=DB"

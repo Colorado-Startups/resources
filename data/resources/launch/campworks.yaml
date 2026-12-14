@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "5398 Manhattan Circle, Boulder, Colorado 80303"
+lat: 39.985782
+lon: -105.227408
+geo_source: "https://www.campworks.co/"

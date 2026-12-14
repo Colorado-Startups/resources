@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "777 Pearl Street, Suite 211, Boulder, Colorado 80302"
+lat: 40.016786
+lon: -105.285598
+geo_source: "https://www.1011vc.com/"

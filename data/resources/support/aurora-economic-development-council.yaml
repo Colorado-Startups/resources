@@ -16,3 +16,7 @@ status: active
 last_checked: "2026-12-10"
 
 added: "2026-12-10"
+address: "12510 E Iliff Ave, Ste 115, Aurora, Colorado 80014"
+lat: 39.674847
+lon: -104.842322
+geo_source: "https://auroraedc.com/"

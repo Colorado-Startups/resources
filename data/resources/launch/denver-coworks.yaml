@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1710 S Broadway, Denver, Colorado 80210"
+lat: 39.685546
+lon: -104.987461
+geo_source: "https://denvercoworks.org/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "555 17th Street, Suite 3200, Denver, Colorado 80202"
+lat: 39.745189
+lon: -104.989641
+geo_source: "https://www.hollandhart.com/locations"

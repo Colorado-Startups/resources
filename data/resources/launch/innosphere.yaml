@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: review
 last_checked: "2026-10-08"
+address: "320 East Vine Drive, Suite 101, Fort Collins, Colorado 80524"
+lat: 40.596189
+lon: -105.073147
+geo_source: "https://innosphere.org/"

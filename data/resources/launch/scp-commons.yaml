@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1785 E Cheyenne Mountain Blvd, Colorado Springs, Colorado 80906"
+lat: 38.794303
+lon: -104.801064
+geo_source: "https://scphotel.com/locations/"

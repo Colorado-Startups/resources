@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "675 15th Street, Suite 2900, Denver, Colorado 80202"
+lat: 39.744105
+lon: -104.993114
+geo_source: "https://www.bhfs.com/office/denver/"

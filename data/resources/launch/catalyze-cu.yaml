@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1111 Regent Drive, Boulder, Colorado 80309"
+lat: 40.003791
+lon: -105.26741
+geo_source: "https://www.colorado.edu/catalyzecu/"

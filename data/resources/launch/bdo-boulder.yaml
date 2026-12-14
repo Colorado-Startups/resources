@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "4999 Pearl East Circle Suite 300, Boulder, Colorado 80301"
+lat: 40.021204
+lon: -105.237186
+geo_source: "https://www.bdo.com/locations/bdo-boulder-office"

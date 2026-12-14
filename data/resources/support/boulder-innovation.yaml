@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1777 Broadway, Boulder, Colorado 80302"
+lat: 40.015558
+lon: -105.279297
+geo_source: "https://bouldercolorado.gov/government/departments/innovation-technology"

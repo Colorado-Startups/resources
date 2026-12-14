@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1445 Market Street, Denver, Colorado 80202"
+lat: 39.748457
+lon: -105.000203
+geo_source: "https://denverchamber.org/contact-us/"

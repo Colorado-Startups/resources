@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: review
 last_checked: "2026-10-08"
+address: "1201 Larimer Street, Denver, Colorado 80204"
+lat: 39.74594
+lon: -105.002598
+geo_source: "https://www.cudenver.edu/"

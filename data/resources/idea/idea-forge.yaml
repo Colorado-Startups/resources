@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "2445 Kittredge Loop Drive, Boulder, Colorado 80309"
+lat: 40.002001
+lon: -105.263249
+geo_source: "https://www.colorado.edu/ideaforge/facilities/makerspace"
