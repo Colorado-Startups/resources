@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { buildDirectory, duplicateDomains, duplicateUrls, loadJson, loadResources, resourceFiles, ROOT, TAXONOMY_PATH } from "./build_bundle.ts";
+import { buildDirectory, duplicateDomains, duplicateUrls, loadJson, loadResources, resourceFiles, ROOT, TAXONOMY_PATH, unannotatedDuplicateDomains } from "./build_bundle.ts";
 import {
   canonicalDomain,
   corridorsFor,
@@ -183,5 +183,15 @@ describe("Colorado Startup Resources corpus and safety", () => {
     }
     assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
     assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
+  });
+
+  it("resolves review triage (>= 90% active) and leaves zero unannotated duplicate-domain warnings", () => {
+    const nonDead = records.filter((r) => r.status !== "dead");
+    const reviewCount = records.filter((r) => r.status === "review").length;
+    assert.equal(reviewCount, 0, `expected 0 review records after triage, found ${reviewCount}`);
+    const activeCount = records.filter((r) => r.status === "active").length;
+    assert.ok(activeCount / records.length >= 0.9, `expected >= 90% active coverage, got ${activeCount}/${records.length}`);
+    assert.deepEqual(duplicateUrls(nonDead), {});
+    assert.deepEqual(unannotatedDuplicateDomains(nonDead, taxonomy), {});
   });
 });

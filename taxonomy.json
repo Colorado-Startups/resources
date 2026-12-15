@@ -542,5 +542,30 @@
         "various"
       ]
     }
+  },
+  "shared_domain_hosts": {
+    "bdo.com": "BDO US regional offices and ACM practice share one corporate domain",
+    "biz.colostate.edu": "CSU College of Business operates multiple distinct entrepreneurship centers and degree programs",
+    "builtincolorado.com": "Built In Colorado directory hosts ecosystem portal and company profiles",
+    "businessden.com": "BusinessDen publishes main newsroom and dedicated startups beat index",
+    "colorado.edu": "CU Boulder hosts independent campus labs, venture funds, law clinics, and competitions",
+    "f6s.com": "F6S hosts separate Colorado accelerator and community fund application pages",
+    "fortlewis.edu": "Fort Lewis College campus listing and Katz School of Business entrepreneurship hub",
+    "galvanize.com": "Galvanize organization and Boulder coworking campus listing",
+    "gan.co": "Global Accelerator Network platform and GAN Ventures fund",
+    "goscape.org": "Southwest Colorado Accelerator Program for Entrepreneurs (SCAPE), accelerator, and fund",
+    "hklaw.com": "Holland & Knight Denver office and partner practice page",
+    "innosphere.org": "Innosphere Ventures main incubator, SAGE Advisors mentoring, and newsroom",
+    "meetup.com": "Independent Colorado founder and developer meetup chapters hosted on Meetup",
+    "mergelane.com": "MergeLane accelerator flagship and Quick Pitch program",
+    "paired.co": "Paired Colorado tech talent platform and Colorado startup jobs board",
+    "rockiesventureclub.org": "Rockies Venture Club angel network and HyperAccelerator program",
+    "sbdc.colorado.gov": "Colorado SBDC statewide hub and five distinct regional advising centers",
+    "siliconflatirons.org": "Silicon Flatirons center and Startup Summer student entrepreneurship program",
+    "springtimeventures.com": "SpringTime Ventures seed fund and VC Minute founder podcast",
+    "startupcolorado.org": "Startup Colorado portal, blog, event calendar, and rural funding database",
+    "techstars.com": "Techstars Boulder accelerator, Startup Weekend, Techstars Ventures, and alumni programs",
+    "ventureattractor.org": "EPIIC Venture Attractor at UCCS and Scale to $1M regional program",
+    "watson.is": "Watson Institute university campus program and Semester Accelerator"
   }
 }

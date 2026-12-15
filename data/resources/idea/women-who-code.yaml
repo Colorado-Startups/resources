@@ -1,11 +1,11 @@
 id: women-who-code
-name: Women Who Code
-url: https://www.meetup.com/Women-Who-Code-Boulder-Denver/
+name: "Women Who Code"
+url: "https://www.meetup.com/Women-Who-Code-Boulder-Denver/"
 stage: idea
 substage: validate
 city: statewide
 type: community
-description: Meetup for people who build products in Boulder and Denver.
+description: "Meetup for people who build products in Boulder and Denver."
 tags:
   - product
   - meetup
@@ -13,4 +13,4 @@ tags:
   - denver
 source: canvas-2026
 status: dead
-last_checked: "2026-11-02"
+last_checked: "2026-12-15"

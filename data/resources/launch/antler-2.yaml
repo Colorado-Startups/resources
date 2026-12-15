@@ -1,14 +1,14 @@
 id: antler-2
 name: Antler
-url: http://antler.co/colorado
+url: "https://us.antler.co/"
 stage: launch
 substage: investors
 city: Boulder
 type: investor
-description: Boulder seed-stage venture capital firm.
+description: "Boulder seed-stage venture capital firm."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-15"

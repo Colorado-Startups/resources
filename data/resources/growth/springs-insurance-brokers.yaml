@@ -1,16 +1,16 @@
 id: springs-insurance-brokers
-name: Springs Insurance Brokers
-url: http://www.mellingerinsurance.com/
+name: "Springs Insurance Brokers"
+url: "https://www.springsinsurancebrokers.com/"
 stage: growth
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: service-provider
-description: Business insurance provider in Colorado Springs. Listed in the Ecosystem Canvas for founders at the growth stage.
+description: "Business insurance provider in Colorado Springs. Listed in the Ecosystem Canvas for founders at the growth stage."
 tags:
   - insurance
 source: canvas-2026
-status: review
-last_checked: "2026-10-08"
+status: active
+last_checked: "2026-12-15"
 address: "7222 Commerce Center Dr, Colorado Springs, Colorado 80919"
 lat: 38.935564
 lon: -104.81529

@@ -1,13 +1,13 @@
 id: the-articulate
-name: The Articulate
-url: https://www.thearticulateco.com/
+name: "The Articulate"
+url: "https://www.thearticulateco.com/"
 stage: launch
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: coworking
-description: Coworking space in Fort Collins.
+description: "Coworking space in Fort Collins."
 tags:
   - coworking
 source: canvas-2026
 status: dead
-last_checked: "2026-11-02"
+last_checked: "2026-12-15"

@@ -1,17 +1,17 @@
 id: meritage-funds
-name: Meritage Funds
-url: https://meritagefunds.com/
+name: "Meritage Funds"
+url: "https://www.meritage.vc/"
 stage: growth
 substage: investors
 city: Denver
 type: investor
-description: Venture capital firm for Series A rounds in Denver. Listed in the Ecosystem Canvas for founders at the growth stage.
+description: "Venture capital firm for Series A rounds in Denver. Listed in the Ecosystem Canvas for founders at the growth stage."
 tags:
   - venture-capital
   - series-a
 source: canvas-2026
-status: review
-last_checked: "2026-10-08"
+status: active
+last_checked: "2026-12-15"
 address: "501 S Cherry St, Suite 550, Denver, Colorado 80246"
 lat: 39.707368
 lon: -104.933473

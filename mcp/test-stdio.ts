@@ -127,15 +127,15 @@ test("JSON-RPC batch, notification-only batch, primitive/empty batch error seman
   assert.equal((emptyBatch[0].error as { code: number }).code, -32600);
 });
 
-test("by_category and by_region exclude non-active review records and search returns attributed hits", async () => {
+test("by_category and by_region exclude non-active records and search returns attributed hits", async () => {
   const bundle = JSON.parse(fs.readFileSync(bundlePath, "utf8")) as { resources: Array<{ status: string; category: string; region: string }> };
   const corpus = bundle.resources;
-  const rev = corpus.find((item) => item.status === "review")!;
-  const activeInCat = corpus.filter((item) => item.category === rev.category && item.status === "active").length;
-  const activeInReg = corpus.filter((item) => item.region === rev.region && item.status === "active").length;
+  const nonActive = corpus.find((item) => item.status === "review") ?? corpus.find((item) => item.status !== "active")!;
+  const activeInCat = corpus.filter((item) => item.category === nonActive.category && item.status === "active").length;
+  const activeInReg = corpus.filter((item) => item.region === nonActive.region && item.status === "active").length;
   const replies = await session([
-    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "by_category", arguments: { category: rev.category, limit: 25 } } },
-    { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "by_region", arguments: { region: rev.region, limit: 25 } } },
+    { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "by_category", arguments: { category: nonActive.category, limit: 25 } } },
+    { jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "by_region", arguments: { region: nonActive.region, limit: 25 } } },
     { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_resources", arguments: { query: "accelerator", limit: 3 } } },
   ]);
   const byCat = JSON.parse((replies[0].result as { content: Array<{ text: string }> }).content[0].text) as { count: number; resources: Array<{ status: string }> };
