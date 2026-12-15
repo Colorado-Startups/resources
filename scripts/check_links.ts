@@ -36,6 +36,15 @@ function hostOf(value: string): string {
   }
 }
 
+export type LinkState = "ok" | "redirected" | "blocked" | "dead";
+
+export function classifyStatus(status: number): LinkState {
+  if (status >= 300 && status < 400) return "redirected";
+  if (status === 403 || status === 429) return "blocked";
+  if (status >= 400) return "dead";
+  return "ok";
+}
+
 async function probe(item: BundleItem, timeoutMs = 9000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -47,7 +56,7 @@ async function probe(item: BundleItem, timeoutMs = 9000) {
       headers: { "user-agent": "Resourcus link health check; Colorado Startups" },
     });
     let method: "HEAD" | "GET" = "HEAD";
-    if ([405, 403, 501].includes(response.status)) {
+    if ([401, 403, 404, 405, 501].includes(response.status)) {
       response = await fetch(item.url, {
         method: "GET",
         redirect: "manual",
@@ -59,9 +68,7 @@ async function probe(item: BundleItem, timeoutMs = 9000) {
     const location = response.headers.get("location") ?? "";
     const redirected = response.status >= 300 && response.status < 400;
     const resolved = redirected && location ? new URL(location, item.url).toString() : "";
-    let state: "ok" | "redirected" | "dead" = "ok";
-    if (redirected) state = "redirected";
-    if (response.status >= 400) state = "dead";
+    const state = classifyStatus(response.status);
     const crossHost = Boolean(resolved && hostOf(resolved) !== hostOf(item.url));
     return {
       id: item.id,
@@ -117,7 +124,7 @@ async function main(): Promise<void> {
     return;
   }
   const results = await mapLimit(live, 8, probe);
-  const counts = { ok: 0, redirected: 0, dead: 0, unreachable: 0 };
+  const counts = { ok: 0, redirected: 0, blocked: 0, dead: 0, unreachable: 0 };
   for (const r of results) counts[r.state] += 1;
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(
@@ -125,7 +132,9 @@ async function main(): Promise<void> {
     `${JSON.stringify({ schema: "colorado-startups.resources.link-health/v1", generated_at: new Date().toISOString(), fail_open: true, checked: results.length, counts, results }, null, 2)}\n`,
     "utf8",
   );
-  console.log(`link check: checked=${results.length} ok=${counts.ok} redirected=${counts.redirected} dead=${counts.dead} unreachable=${counts.unreachable}`);
+  console.log(`link check: checked=${results.length} ok=${counts.ok} redirected=${counts.redirected} blocked=${counts.blocked} dead=${counts.dead} unreachable=${counts.unreachable}`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}
