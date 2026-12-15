@@ -8,9 +8,9 @@
 | Metric | Count |
 | --- | ---: |
 | Cataloged resources | 621 |
-| Active resources | 566 (`91.1%`) |
+| Active resources | 561 (`90.3%`) |
 | In review | 0 |
-| Retired records kept for history | 55 |
+| Retired records kept for history | 60 |
 | Documented shared-domain hosts | 23 (`0` unannotated warnings) |
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
@@ -37,7 +37,7 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["621 YAML records<br>data/resources (566 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  A["621 YAML records<br>data/resources (561 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 23 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
