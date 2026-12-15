@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "735 E Pikes Peak Ave, Colorado Springs, Colorado 80903"
+lat: 38.833451
+lon: -104.8117
+geo_source: "https://pikespeakmakerspace.org/"

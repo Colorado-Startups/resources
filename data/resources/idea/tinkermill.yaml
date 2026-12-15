@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "1840 Delaware Pl, Longmont, Colorado 80501"
+lat: 40.155231
+lon: -105.122357
+geo_source: "https://www.tinkermill.org/"

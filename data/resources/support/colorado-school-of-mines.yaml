@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1500 Illinois St, Golden, Colorado 80401"
+lat: 39.751138
+lon: -105.222282
+geo_source: "https://www.mines.edu/"

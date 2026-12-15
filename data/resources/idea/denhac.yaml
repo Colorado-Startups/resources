@@ -12,3 +12,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "700 Kalamath St, Denver, Colorado 80204"
+lat: 39.727376
+lon: -105.000117
+geo_source: "https://www.meetup.com/denhac-hackerspace/"

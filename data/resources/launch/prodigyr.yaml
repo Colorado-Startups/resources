@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "950 S Cherry St, Denver, Colorado 80246"
+lat: 39.699293
+lon: -104.934024
+geo_source: "https://www.prodigyr.com/"

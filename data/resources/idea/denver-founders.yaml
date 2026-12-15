@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "3960 High St, Denver, Colorado 80205"
+lat: 39.772276
+lon: -104.964629
+geo_source: "https://www.meetup.com/Denver-Founders-Network/"

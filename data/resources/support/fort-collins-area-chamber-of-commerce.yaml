@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "225 S Meldrum St, Fort Collins, Colorado 80521"
+lat: 40.585246
+lon: -105.082579
+geo_source: "https://fortcollinschamber.com/"

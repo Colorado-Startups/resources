@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-11-02"
+address: "161 S Pearl St, Denver, Colorado 80209"
+lat: 39.713636
+lon: -104.980462
+geo_source: "https://brewerdigital.com/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-08"
+address: "8090 Freemantle Dr, Colorado Springs, Colorado 80920"
+lat: 38.948854
+lon: -104.756197
+geo_source: "https://nogravity.io/"

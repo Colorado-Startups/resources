@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "415 N Tejon St, Colorado Springs, Colorado 80903"
+lat: 38.839776
+lon: -104.823118
+geo_source: "https://epicentral.org/"

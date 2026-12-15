@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "717 E Colfax Ave, Denver, Colorado 80203"
+lat: 39.74007
+lon: -104.978511
+geo_source: "https://www.meetup.com/Agile-Denver2/"

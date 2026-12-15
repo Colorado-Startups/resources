@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "3412 Blake St, Denver, Colorado 80205"
+lat: 39.767462
+lon: -104.977206
+geo_source: "https://www.meetup.com/ProductTank-Denver/"
