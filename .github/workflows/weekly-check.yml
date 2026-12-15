@@ -70,6 +70,7 @@ jobs:
             "| --- | ---: |",
             `| Checked URLs | ${links.checked || 0} |`,
             `| Redirected | ${counts.redirected || 0} |`,
+            `| Bot-blocked (403/429) | ${counts.blocked || 0} |`,
             `| Dead | ${counts.dead || 0} |`,
             `| Unreachable | ${counts.unreachable || 0} |`,
             `| Harvest candidates | ${proposals.length} |`,

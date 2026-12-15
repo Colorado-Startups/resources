@@ -20,6 +20,7 @@ import {
   type TaxonomyDoc,
 } from "./resource_lib.ts";
 import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
+import { classifyStatus } from "./check_links.ts";
 
 describe("Colorado Startup Resources corpus and safety", () => {
   const taxonomy = loadJson<TaxonomyDoc>(TAXONOMY_PATH);
@@ -193,5 +194,15 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(activeCount / records.length >= 0.9, `expected >= 90% active coverage, got ${activeCount}/${records.length}`);
     assert.deepEqual(duplicateUrls(nonDead), {});
     assert.deepEqual(unannotatedDuplicateDomains(nonDead, taxonomy), {});
+  });
+
+  it("classifies HTTP 403/429 bot-blocks separately from dead 4xx/5xx responses", () => {
+    assert.equal(classifyStatus(200), "ok");
+    assert.equal(classifyStatus(301), "redirected");
+    assert.equal(classifyStatus(308), "redirected");
+    assert.equal(classifyStatus(403), "blocked");
+    assert.equal(classifyStatus(429), "blocked");
+    assert.equal(classifyStatus(404), "dead");
+    assert.equal(classifyStatus(500), "dead");
   });
 });

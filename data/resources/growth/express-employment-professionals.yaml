@@ -1,6 +1,6 @@
 id: express-employment-professionals
 name: Express Employment Professionals
-url: https://www.expresspros.com/ColoradoSpringsCO/Job-Seekers/Types-of-Jobs/Default.aspx
+url: https://www.expresspros.com/ColoradoSpringsCO
 stage: growth
 substage: service-providers
 city: Colorado Springs
@@ -10,4 +10,4 @@ tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-15"
