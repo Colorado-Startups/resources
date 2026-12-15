@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "14 E Cache La Poudre St, Colorado Springs, Colorado 80903"
+lat: 38.846564
+lon: -104.822774
+geo_source: "https://www.coloradocollege.edu/"

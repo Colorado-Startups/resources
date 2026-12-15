@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-12-15"
+address: "1700 Lincoln St, 46th Floor, Denver, Colorado 80203"
+lat: 39.743336
+lon: -104.986041
+geo_source: "https://www.booyah.com/"

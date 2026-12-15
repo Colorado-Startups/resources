@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "102 S Tejon St, Colorado Springs, Colorado 80903"
+lat: 38.832332
+lon: -104.82366
+geo_source: "https://coloradospringschamberedc.com/"

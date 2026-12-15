@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "2440 Pearl St, Boulder, Colorado 80302"
+lat: 40.02113
+lon: -105.263885
+geo_source: "https://boulderchamber.com/"

@@ -11,3 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-10-18"
+address: "1515 Walnut St, Boulder, Colorado 80302"
+lat: 40.017792
+lon: -105.275471
+geo_source: "https://www.meetup.com/NoCoStartUp/"
