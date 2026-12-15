@@ -1,13 +1,13 @@
 id: red27-consulting
-name: Red27 Consulting
-url: https://red27.net/
+name: "Red27 Consulting"
+url: "https://candland.net/services/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: Software development firm in Denver. Listed in the Ecosystem Canvas for founders at the launch stage.
+description: "Software development firm in Denver. Listed in the Ecosystem Canvas for founders at the launch stage."
 tags:
   - software
 source: canvas-2026
-status: review
-last_checked: "2026-10-08"
+status: active
+last_checked: "2026-12-15"

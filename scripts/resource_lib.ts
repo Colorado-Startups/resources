@@ -174,6 +174,7 @@ export interface TaxonomyDoc {
   stages: Record<string, { label: string; substages: Record<string, string> }>;
   regions: Record<string, { label: string; cities: string[]; corridor: string; city_corridors?: Record<string, string[]> }>;
   corridors: Record<string, { label: string; domain?: string | null; geography?: string }>;
+  shared_domain_hosts?: Record<string, string>;
 }
 
 function unquoteYaml(raw: string, where: string): string {

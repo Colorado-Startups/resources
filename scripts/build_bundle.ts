@@ -106,6 +106,11 @@ export function validateTaxonomy(taxonomy: TaxonomyDoc): string[] {
   for (const [stage, data] of Object.entries(taxonomy.stages ?? {})) {
     if (!data.substages || Object.keys(data.substages).length === 0) errors.push(`stage ${stage} has no substages`);
   }
+  for (const [host, reason] of Object.entries(taxonomy.shared_domain_hosts ?? {})) {
+    if (!host.trim() || typeof reason !== "string" || !reason.trim()) {
+      errors.push(`shared_domain_hosts entry for ${JSON.stringify(host)} must map to a non-empty reason string`);
+    }
+  }
   return errors;
 }
 
@@ -172,6 +177,16 @@ export function duplicateDomains(records: readonly { canonical_domain: string; i
     if (ids.length > 1) out[k] = ids.sort();
   }
   return out;
+}
+
+export function unannotatedDuplicateDomains(
+  records: readonly { canonical_domain: string; id: string }[],
+  taxonomy: TaxonomyDoc,
+): Record<string, string[]> {
+  const sharedHosts = new Set(Object.keys(taxonomy.shared_domain_hosts ?? {}));
+  return Object.fromEntries(
+    Object.entries(duplicateDomains(records)).filter(([domain]) => !sharedHosts.has(domain)),
+  );
 }
 
 export function duplicateUrls(records: readonly { url: string; id: string }[]): Record<string, string[]> {
@@ -463,8 +478,10 @@ export function buildDirectory(options: { root?: string; write?: boolean; checkO
       cells.push({ category: cat, region: reg, count: cnt, band: cnt === 0 ? "uncharted" : cnt < 3 ? "seeded" : "illuminated" });
     }
   }
-  const urlDupes = Object.keys(duplicateUrls(records.filter((r) => r.status !== "dead"))).length;
-  const domDupes = duplicateDomains(records.filter((r) => r.status !== "dead"));
+  const nonDead = records.filter((r) => r.status !== "dead");
+  const urlDupes = Object.keys(duplicateUrls(nonDead)).length;
+  const domDupes = duplicateDomains(nonDead);
+  const unannotatedDomDupes = unannotatedDuplicateDomains(nonDead, taxonomy);
   const atlas = {
     schema: "colorado-startups.resourzeus.atlas/v1",
     generated_at: new Date().toISOString(),
@@ -475,7 +492,7 @@ export function buildDirectory(options: { root?: string; write?: boolean; checkO
     total_cells: cells.length,
     coverage_cells: cells,
     shields: [
-      { id: "clean-atlas", name: "Clean Atlas", plain_label: "Duplicate audit", passed: urlDupes === 0, summary: `${urlDupes} duplicate URL group(s)` },
+      { id: "clean-atlas", name: "Clean Atlas", plain_label: "Duplicate audit", passed: urlDupes === 0 && Object.keys(unannotatedDomDupes).length === 0, summary: `${urlDupes} duplicate URL, ${Object.keys(unannotatedDomDupes).length} unannotated domain group(s)` },
       { id: "live-beacon", name: "Live Beacon", plain_label: "Link freshness", passed: true, summary: `${active.length} active listings verified` },
       { id: "pure-scroll", name: "Pure Scroll", plain_label: "Safety & AI hygiene", passed: safetyFindings.length === 0, summary: safetyFindings.length === 0 ? "16 of 16 safety gates pass" : `${safetyFindings.length} safety findings` },
       { id: "zero-fog", name: "Zero Fog", plain_label: "Coverage completeness", passed: covered / Math.max(1, cells.length) >= 0.5, summary: `${covered} of ${cells.length} category-by-region cells covered` },
@@ -485,7 +502,7 @@ export function buildDirectory(options: { root?: string; write?: boolean; checkO
 
   console.log(`resources: ${bundle.count} total, ${bundle.active_count} active, ${statusCounts.review ?? 0} review, ${statusCounts.dead ?? 0} dead`);
   console.log(`categories: ${Object.keys(categoryCounts).sort().map((k) => `${k}=${categoryCounts[k]}`).join(", ")}`);
-  console.log(`canonical-domain warnings: ${Object.keys(domDupes).length} duplicate domain group(s)`);
+  console.log(`canonical-domain warnings: ${Object.keys(unannotatedDomDupes).length} unannotated duplicate domain group(s) (${Object.keys(domDupes).length} shared-host group(s) documented)`);
   console.log(`canonical-url warnings: ${urlDupes} duplicate URL group(s)`);
   if (warnings.length) console.log(`warnings: ${warnings.length}`);
 
