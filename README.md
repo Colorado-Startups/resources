@@ -7,10 +7,11 @@
 
 | Metric | Count |
 | --- | ---: |
-| Migrated resources | 616 |
-| Active resources | 511 |
-| In review | 79 |
-| Retired records kept for history | 26 |
+| Cataloged resources | 621 |
+| Active resources | 566 (`91.1%`) |
+| In review | 0 |
+| Retired records kept for history | 55 |
+| Documented shared-domain hosts | 23 (`0` unannotated warnings) |
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
 | Colorado regions | 14 |
@@ -36,13 +37,14 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["616 YAML records<br>data/resources"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
-  T["taxonomy.json<br>10 categories + 4 stages + 14 regions + 6 corridors"] --> B
+  A["621 YAML records<br>data/resources (566 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 23 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
   C --> R["Resourcus MCP<br>Streamable HTTP /mcp"]
   R --> X["Approved AI desktop clients"]
+  C --> W["7 Colorado Startups Sites<br/>coloradostartups.org + 6 .co hubs"]
   S["sources.yaml<br>weekly public sources"] --> H["harvest.ts<br>candidate proposals"]
   H --> PR["Human-reviewed pull request"]
   C --> L["check_links.ts<br>fail-open freshness report"]
@@ -53,21 +55,21 @@ flowchart LR
 
 | Category | Resources | Primary founder question |
 | --- | ---: | --- |
-| Service providers | 178 | Who can help execute? |
+| Service providers | 179 | Who can help execute? |
 | Communities and spaces | 121 | Where can founders gather? |
 | Funding | 115 | Where can capital fit? |
 | Events | 54 | What can founders attend? |
 | Programs | 42 | Which structured program fits? |
-| Economic development | 34 | Which public or nonprofit group helps? |
+| Economic development | 37 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
-| Universities and research | 21 | Where can research become a company? |
+| Universities and research | 22 | Where can research become a company? |
 | Media | 20 | Who covers the ecosystem? |
 | Job sources | 2 | Where can startup talent connect? |
 
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
-| Idea | 137 | Explore, learn and validate |
-| Launch | 287 | Build, form and enter the market |
+| Idea | 139 | Explore, learn and validate |
+| Launch | 290 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
 | Support | 75 | Ongoing cross-stage support |
 
