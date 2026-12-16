@@ -16,6 +16,8 @@ flowchart LR
 
 | Topic | Rule |
 | --- | --- |
+| Agent | Devin is the Autonomous Agentic Adaptive Developer: owns routine code, comment, testing and refactoring decisions; escalates only unresolved vision, product, billing, major security/privacy, passkey or irreversible decisions |
+| Work tracking | Project cards on Board `#21` are session-sized mini-plans for features, improvements and substantial refactors (outcome, scope, dependencies, testable acceptance); Issues are bounded bugs, errors and quick fixes; consolidate duplicates, keep defects canonical in Issues, delete only confirmed-obsolete items |
 | Public data only | No contact data, secrets, account records or application drafts |
 | Resource facts | Use first-party public pages for additions and factual changes |
 | Freshness | Update `source` and `last_checked` with every factual change |
