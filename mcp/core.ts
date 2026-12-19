@@ -34,7 +34,8 @@ export const CORRIDOR_SLUGS = [
   "fusion-canyon",
   "genome-basin",
   "aero-plateau",
-  "therma-mesa",
+  "therma-caldera",
+  "helios-mesa",
   "elsewhere",
   "statewide",
 ] as const;

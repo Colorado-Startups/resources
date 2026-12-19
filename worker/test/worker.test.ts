@@ -34,7 +34,7 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.ok(data.count > 500);
   assert.ok(data.counts.corridor["genome-basin"] >= 3);
   assert.ok(data.counts.corridor["aero-plateau"] >= 7);
-  assert.ok(data.counts.corridor["therma-mesa"] >= 5);
+  assert.ok(data.counts.corridor["therma-caldera"] >= 5);
 
   const mdRes = await app.fetch(new Request("https://resources.example.com/resources-ai.md"));
   assert.equal(mdRes.status, 200);
@@ -57,7 +57,7 @@ test("worker handles Streamable HTTP /mcp queries for all newly populated corrid
   assert.equal(disc.status, 200);
   assert.equal(((await disc.json()) as { name: string }).name, "resourcus");
 
-  for (const corridor of ["genome-basin", "aero-plateau", "therma-mesa"]) {
+  for (const corridor of ["genome-basin", "aero-plateau", "therma-caldera"]) {
     const rpc = await app.fetch(
       new Request("https://resources.example.com/mcp", {
         method: "POST",

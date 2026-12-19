@@ -72,7 +72,8 @@ export const EXPECTED_NAMED_CORRIDORS: Record<string, readonly [string, string, 
   "fusion-canyon": ["Fusion Canyon", "fusioncanyon.co", "Fort Collins, Loveland, Windsor"],
   "genome-basin": ["Genome Basin", "genomebasin.co", "Fitzsimons / CU Anschutz west toward central Denver"],
   "aero-plateau": ["Aero Plateau", "aeroplateau.co", "DIA / CASP through Aurora to Centennial Airport"],
-  "therma-mesa": ["Therma Mesa", "thermamesa.co", "Durango / Southwest Colorado"],
+  "therma-caldera": ["Therma Caldera", "thermacaldera.co", "Durango / Southwest Colorado"],
+  "helios-mesa": ["Helios Mesa", "heliosmesa.co", "Grand Junction / Fruita / Palisade"],
 };
 
 export const EXPECTED_CORRIDORS = new Set<string>([

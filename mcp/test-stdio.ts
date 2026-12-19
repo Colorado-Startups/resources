@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const serverPath = path.join(root, "mcp", "stdio-server.ts");
 const bundlePath = path.join(root, "dist", "resources.json");
-const NAMED_CORRIDOR_SLUGS = ["photon-mountain", "space-peak", "fusion-canyon", "genome-basin", "aero-plateau", "therma-mesa"];
+const NAMED_CORRIDOR_SLUGS = ["photon-mountain", "space-peak", "fusion-canyon", "genome-basin", "aero-plateau", "therma-caldera", "helios-mesa"];
 const REGION_SLUGS = [
   "denver-metro", "boulder-valley", "northern-colorado", "pikes-peak", "western-slope",
   "central-mountains", "southwest-colorado", "san-luis-valley", "southeast-colorado",
