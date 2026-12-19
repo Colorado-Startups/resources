@@ -321,15 +321,21 @@
       "geography": "DIA / CASP through Aurora to Centennial Airport",
       "summary": "DIA and CASP through Aurora to Centennial Airport."
     },
-    "therma-mesa": {
-      "label": "Therma Mesa",
-      "domain": "thermamesa.co",
+    "therma-caldera": {
+      "label": "Therma Caldera",
+      "domain": "thermacaldera.co",
       "geography": "Durango / Southwest Colorado",
       "summary": "Durango and Southwest Colorado."
     },
+    "helios-mesa": {
+      "label": "Helios Mesa",
+      "domain": "heliosmesa.co",
+      "geography": "Grand Junction / Fruita / Palisade",
+      "summary": "Grand Junction, Fruita, Palisade, and the Western Slope."
+    },
     "elsewhere": {
       "label": "Elsewhere in Colorado",
-      "summary": "Colorado communities outside the six named corridors."
+      "summary": "Colorado communities outside the seven named corridors."
     },
     "statewide": {
       "label": "Statewide",
@@ -416,7 +422,7 @@
     },
     "western-slope": {
       "label": "Western Slope",
-      "corridor": "elsewhere",
+      "corridor": "helios-mesa",
       "cities": [
         "Grand Junction",
         "Fruita",
@@ -445,7 +451,7 @@
     },
     "southwest-colorado": {
       "label": "Southwest Colorado",
-      "corridor": "therma-mesa",
+      "corridor": "therma-caldera",
       "cities": [
         "Durango",
         "Cortez",

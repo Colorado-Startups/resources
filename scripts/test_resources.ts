@@ -61,16 +61,17 @@ describe("Colorado Startup Resources corpus and safety", () => {
     }
   });
 
-  it("keeps all 14 regions intact including Aurora dual-corridor and Durango therma-mesa", () => {
+  it("keeps all 14 regions intact including Aurora dual-corridor, Durango therma-caldera, and Western Slope helios-mesa", () => {
     assert.deepEqual(new Set(Object.keys(taxonomy.regions)), EXPECTED_REGIONS);
-    assert.equal(taxonomy.regions["southwest-colorado"]?.corridor, "therma-mesa");
+    assert.equal(taxonomy.regions["southwest-colorado"]?.corridor, "therma-caldera");
+    assert.equal(taxonomy.regions["western-slope"]?.corridor, "helios-mesa");
     assert.ok(taxonomy.regions["southwest-colorado"]?.cities.includes("Durango"));
     assert.ok(taxonomy.regions["denver-metro"]?.cities.includes("Aurora"));
     assert.deepEqual(corridorsFor({ city: "Aurora" }, "denver-metro", taxonomy), ["genome-basin", "aero-plateau"]);
 
     const durango = records.filter((r) => r.city === "Durango");
     assert.ok(durango.length > 0);
-    assert.ok(durango.every((r) => r.corridor === "therma-mesa"));
+    assert.ok(durango.every((r) => r.corridor === "therma-caldera"));
   });
 
   it("catches prompt injection and embedded URLs while allowing clean prose", () => {

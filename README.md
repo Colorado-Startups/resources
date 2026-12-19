@@ -27,11 +27,12 @@
 | Fusion Canyon | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
 | Genome Basin | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
 | Aero Plateau | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-| Therma Mesa | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| Therma Caldera | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
+| Helios Mesa | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
 | Elsewhere in Colorado | `elsewhere` | none | Colorado communities outside the six named corridors |
 | Statewide | `statewide` | none | statewide or online resources |
 
-The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-mesa`.
+The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-caldera`. Western Slope maps to `helios-mesa`.
 
 ## 🗺️ Architecture
 
