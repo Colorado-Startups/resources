@@ -14,6 +14,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
-lat: 39.0928
-lon: -108.5458
+address: "2591 Legacy Way, Grand Junction, Colorado 81503"
+lat: 39.041833
+lon: -108.571909
 geo_source: "https://sbdc.colorado.gov/mesa"
