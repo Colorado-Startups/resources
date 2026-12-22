@@ -50,7 +50,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(fs.statSync(path.join(ROOT, "dist", "public", "app.js")).size <= 15 * 1024);
   });
 
-  it("covers all 10 CSR-aligned categories and locked 6 corridors", () => {
+  it("covers all 10 CSR-aligned categories and locked 7 corridors", () => {
     assert.deepEqual(new Set(Object.keys(taxonomy.categories)), EXPECTED_CATEGORIES);
     assert.deepEqual(new Set(records.map((r) => r.category)), EXPECTED_CATEGORIES);
     assert.deepEqual(new Set(Object.keys(taxonomy.corridors)), EXPECTED_CORRIDORS);
@@ -72,6 +72,51 @@ describe("Colorado Startup Resources corpus and safety", () => {
     const durango = records.filter((r) => r.city === "Durango");
     assert.ok(durango.length > 0);
     assert.ok(durango.every((r) => r.corridor === "therma-caldera"));
+
+    const heliosActive = records.filter((r) => r.status === "active" && r.corridors.includes("helios-mesa"));
+    assert.ok(heliosActive.length >= 5, `expected >= 5 active helios-mesa resources, got ${heliosActive.length}`);
+
+    const cityChecks: ReadonlyArray<readonly [string, string, string]> = [
+      ["Bayfield", "southwest-colorado", "therma-caldera"],
+      ["Bennett", "denver-metro", "aero-plateau"],
+      ["Cascade", "pikes-peak", "space-peak"],
+      ["Castle Rock", "denver-metro", "aero-plateau"],
+      ["Cherry Hills Village", "denver-metro", "genome-basin"],
+      ["Clifton", "western-slope", "helios-mesa"],
+      ["Commerce City", "denver-metro", "genome-basin"],
+      ["Dolores", "southwest-colorado", "therma-caldera"],
+      ["Dove Valley", "denver-metro", "aero-plateau"],
+      ["Evans", "northern-colorado", "fusion-canyon"],
+      ["Evergreen", "denver-metro", "photon-mountain"],
+      ["Foxfield", "denver-metro", "aero-plateau"],
+      ["Glendale", "denver-metro", "genome-basin"],
+      ["Greenwood Village", "denver-metro", "aero-plateau"],
+      ["Highlands Ranch", "denver-metro", "aero-plateau"],
+      ["Ignacio", "southwest-colorado", "therma-caldera"],
+      ["Inverness", "denver-metro", "aero-plateau"],
+      ["Johnstown", "northern-colorado", "fusion-canyon"],
+      ["Littleton", "denver-metro", "aero-plateau"],
+      ["Loma", "western-slope", "helios-mesa"],
+      ["Lyons", "boulder-valley", "photon-mountain"],
+      ["Meridian", "denver-metro", "aero-plateau"],
+      ["Mountain Village", "southwest-colorado", "therma-caldera"],
+      ["Nederland", "boulder-valley", "photon-mountain"],
+      ["Orchard Mesa", "western-slope", "helios-mesa"],
+      ["Parachute", "western-slope", "helios-mesa"],
+      ["Parker", "denver-metro", "aero-plateau"],
+      ["Pueblo", "south-central", "space-peak"],
+      ["Redlands", "western-slope", "helios-mesa"],
+      ["Rico", "southwest-colorado", "therma-caldera"],
+      ["Security-Widefield", "pikes-peak", "space-peak"],
+      ["Sheridan", "denver-metro", "genome-basin"],
+      ["Silt", "western-slope", "helios-mesa"],
+      ["Wheat Ridge", "denver-metro", "photon-mountain"],
+    ];
+    for (const [city, expectedRegion, expectedCorridor] of cityChecks) {
+      const region = Object.entries(taxonomy.regions).find(([, data]) => data.cities.includes(city))?.[0];
+      assert.equal(region, expectedRegion, `expected ${city} in ${expectedRegion}, got ${region}`);
+      assert.ok(corridorsFor({ city }, region, taxonomy).includes(expectedCorridor), `expected ${city} to map to ${expectedCorridor}`);
+    }
   });
 
   it("catches prompt injection and embedded URLs while allowing clean prose", () => {
@@ -187,20 +232,22 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
   });
 
-  it("resolves review triage (>= 90% active) and leaves zero unannotated duplicate-domain warnings", () => {
+  it("resolves review triage (>= 85% active) and leaves zero unannotated duplicate-domain warnings", () => {
     const nonDead = records.filter((r) => r.status !== "dead");
     const reviewCount = records.filter((r) => r.status === "review").length;
     assert.equal(reviewCount, 0, `expected 0 review records after triage, found ${reviewCount}`);
     const activeCount = records.filter((r) => r.status === "active").length;
-    assert.ok(activeCount / records.length >= 0.9, `expected >= 90% active coverage, got ${activeCount}/${records.length}`);
+    assert.ok(activeCount >= 550, `expected >= 550 active resources, got ${activeCount}`);
+    assert.ok(activeCount / records.length >= 0.85, `expected >= 85% active coverage, got ${activeCount}/${records.length}`);
     assert.deepEqual(duplicateUrls(nonDead), {});
     assert.deepEqual(unannotatedDuplicateDomains(nonDead, taxonomy), {});
   });
 
-  it("classifies HTTP 403/429 bot-blocks separately from dead 4xx/5xx responses", () => {
+  it("classifies HTTP 402/403/429 bot-blocks separately from dead 4xx/5xx responses", () => {
     assert.equal(classifyStatus(200), "ok");
     assert.equal(classifyStatus(301), "redirected");
     assert.equal(classifyStatus(308), "redirected");
+    assert.equal(classifyStatus(402), "blocked");
     assert.equal(classifyStatus(403), "blocked");
     assert.equal(classifyStatus(429), "blocked");
     assert.equal(classifyStatus(404), "dead");

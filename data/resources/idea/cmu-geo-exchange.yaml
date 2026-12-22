@@ -1,0 +1,20 @@
+id: cmu-geo-exchange
+name: Colorado Mesa University Geo-Exchange Thermal Energy Network
+url: "https://www.coloradomesa.edu/sustainability/initiatives/geo-grid.html"
+stage: idea
+substage: educate
+city: Grand Junction
+type: university
+description: "Campus-scale geo-exchange loop at Colorado Mesa University in Grand Junction exchanging heating and cooling across major campus buildings via underground borehole fields."
+tags:
+  - university
+  - geothermal
+  - clean-energy
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.0806
+lon: -108.5553
+geo_source: "https://www.coloradomesa.edu/sustainability/initiatives/geo-grid.html"

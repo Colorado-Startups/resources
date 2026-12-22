@@ -1,0 +1,19 @@
+id: cu-anschutz-medical-campus
+name: CU Anschutz Medical Campus
+url: "https://www.cuanschutz.edu/"
+stage: idea
+substage: educate
+city: Aurora
+type: university
+description: "Academic health sciences campus in Aurora anchored alongside Fitzsimons Innovation Community, advancing medical education, clinical care and biomedical discovery."
+tags:
+  - university
+  - life-sciences
+  - healthcare
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.748208
+lon: -104.839703
+geo_source: "https://www.cuanschutz.edu/"

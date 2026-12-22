@@ -7,15 +7,15 @@
 
 | Metric | Count |
 | --- | ---: |
-| Cataloged resources | 621 |
-| Active resources | 561 (`90.3%`) |
+| Cataloged resources | 629 |
+| Active resources | 556 (`88.4%`) |
 | In review | 0 |
-| Retired records kept for history | 60 |
-| Documented shared-domain hosts | 23 (`0` unannotated warnings) |
+| Retired records kept for history | 73 |
+| Documented shared-domain hosts | 25 (`0` unannotated warnings) |
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
 | Colorado regions | 14 |
-| Colorado Startups corridors | 6 plus elsewhere and statewide |
+| Colorado Startups corridors | 7 plus elsewhere and statewide |
 | Runtime dependencies | 0 npm packages (pure Node.js 24+ TypeScript) |
 
 ## 🏔️ Locked corridor lineup
@@ -29,7 +29,7 @@
 | Aero Plateau | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
 | Therma Caldera | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
 | Helios Mesa | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
-| Elsewhere in Colorado | `elsewhere` | none | Colorado communities outside the six named corridors |
+| Elsewhere in Colorado | `elsewhere` | none | Colorado communities outside the seven named corridors |
 | Statewide | `statewide` | none | statewide or online resources |
 
 The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-caldera`. Western Slope maps to `helios-mesa`.
@@ -38,14 +38,14 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["621 YAML records<br>data/resources (561 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
-  T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 23 shared hosts"] --> B
+  A["629 YAML records<br>data/resources (556 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 25 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
   C --> R["Resourcus MCP<br>Streamable HTTP /mcp"]
   R --> X["Approved AI desktop clients"]
-  C --> W["7 Colorado Startups Sites<br/>coloradostartups.org + 6 .co hubs"]
+  C --> W["8 Colorado Startups Sites<br/>coloradostartups.org + 7 .co hubs"]
   S["sources.yaml<br>weekly public sources"] --> H["harvest.ts<br>candidate proposals"]
   H --> PR["Human-reviewed pull request"]
   C --> L["check_links.ts<br>fail-open freshness report"]
@@ -58,21 +58,21 @@ flowchart LR
 | --- | ---: | --- |
 | Service providers | 179 | Who can help execute? |
 | Communities and spaces | 121 | Where can founders gather? |
-| Funding | 115 | Where can capital fit? |
+| Funding | 116 | Where can capital fit? |
 | Events | 54 | What can founders attend? |
 | Programs | 42 | Which structured program fits? |
-| Economic development | 37 | Which public or nonprofit group helps? |
+| Economic development | 40 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
-| Universities and research | 22 | Where can research become a company? |
+| Universities and research | 26 | Where can research become a company? |
 | Media | 20 | Who covers the ecosystem? |
 | Job sources | 2 | Where can startup talent connect? |
 
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
-| Idea | 139 | Explore, learn and validate |
-| Launch | 290 | Build, form and enter the market |
+| Idea | 143 | Explore, learn and validate |
+| Launch | 291 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
-| Support | 75 | Ongoing cross-stage support |
+| Support | 78 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 
@@ -244,7 +244,7 @@ Global `~/.copilot/mcp-config.json` uses `mcpServers`:
 | `search_resources` | Matching resources with category, stage, region and status |
 | `founder_path` | A short stage-aware sequence of next resources |
 | `by_category` | Resources in one of the 10 CSR-aligned categories |
-| `by_region` | Resources in one of the 14 Colorado regions or one of the 6 Colorado Startups corridors |
+| `by_region` | Resources in one of the 14 Colorado regions or one of the 7 Colorado Startups corridors |
 | `resource_details` | One complete public record |
 
 ## Offline stdio runner

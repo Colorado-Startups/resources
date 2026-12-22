@@ -1,0 +1,19 @@
+id: colorado-mesa-university
+name: Colorado Mesa University
+url: "https://www.coloradomesa.edu/"
+stage: idea
+substage: educate
+city: Grand Junction
+type: university
+description: "Regional public university in Grand Junction serving the Western Slope across engineering, cybersecurity, business and energy programs."
+tags:
+  - university
+  - energy
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.0806
+lon: -108.5553
+geo_source: "https://www.coloradomesa.edu/"

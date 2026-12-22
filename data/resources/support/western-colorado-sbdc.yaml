@@ -1,0 +1,19 @@
+id: western-colorado-sbdc
+name: Western Colorado SBDC
+url: "https://sbdc.colorado.gov/mesa"
+stage: support
+substage: organizations
+city: Grand Junction
+type: government
+description: "No-cost business consulting, capital readiness coaching and founder training in Mesa County and Western Colorado as part of the Colorado SBDC network."
+tags:
+  - economic-development
+  - advising
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.0928
+lon: -108.5458
+geo_source: "https://sbdc.colorado.gov/mesa"

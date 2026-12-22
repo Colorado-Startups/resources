@@ -43,7 +43,7 @@ Resourcus is an AI agent run by Colorado Startups. It is read-only, public and k
 | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
 | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
 | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
-| `elsewhere` | none | Colorado communities outside the six named corridors |
+| `elsewhere` | none | Colorado communities outside the seven named corridors |
 | `statewide` | none | statewide or online resources |
 
 The 14 region keys are `denver-metro`, `boulder-valley`, `northern-colorado`, `pikes-peak`, `western-slope`, `central-mountains`, `southwest-colorado`, `san-luis-valley`, `southeast-colorado`, `eastern-plains`, `northwest-colorado`, `south-central`, `front-range` and `statewide`. `by_region` accepts any of these region keys or any corridor key in its `region` input. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-caldera`. Western Slope maps to `helios-mesa`.

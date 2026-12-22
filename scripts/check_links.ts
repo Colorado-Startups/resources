@@ -40,7 +40,7 @@ export type LinkState = "ok" | "redirected" | "blocked" | "dead";
 
 export function classifyStatus(status: number): LinkState {
   if (status >= 300 && status < 400) return "redirected";
-  if (status === 403 || status === 429) return "blocked";
+  if (status === 402 || status === 403 || status === 429) return "blocked";
   if (status >= 400) return "dead";
   return "ok";
 }

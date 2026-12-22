@@ -3,7 +3,7 @@ name: Telluride Venture Accelerator
 url: https://tellurideventurenetwork.com/
 stage: launch
 substage: investors
-city: statewide
+city: Telluride
 type: investor
 description: A Southwest Colorado network for entrepreneurs. It helps new and growing businesses. It has accelerator bootcamps, mentors, capital funds, a demo day and coworking.
 tags:
@@ -11,4 +11,7 @@ tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+lat: 37.9375
+lon: -107.8123
+geo_source: "https://tellurideventurenetwork.com/"
