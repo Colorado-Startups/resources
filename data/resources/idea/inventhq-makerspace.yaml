@@ -1,0 +1,16 @@
+id: inventhq-makerspace
+name: "inventHQ Makerspace"
+url: "https://www.broomfield.org/2749/inventHQ-Makerspace"
+stage: idea
+substage: validate
+city: Broomfield
+type: community
+description: "Public makerspace operated by the City and County of Broomfield offering prototyping equipment, workshops and hands-on tools for builders and founders."
+tags:
+  - makerspace
+  - prototyping
+  - community
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

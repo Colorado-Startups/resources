@@ -1,0 +1,16 @@
+id: the-annex-sterling
+name: "The Annex"
+url: "https://theannex.proximity.app/"
+stage: launch
+substage: develop
+city: Sterling
+type: coworking
+description: "Coworking community in Sterling, Colorado built with Logan County partners to support Eastern Plains founders and remote workers."
+tags:
+  - coworking
+  - rural
+  - eastern-plains
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

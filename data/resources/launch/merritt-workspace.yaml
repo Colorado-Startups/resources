@@ -1,0 +1,15 @@
+id: merritt-workspace
+name: "Merritt Workspace"
+url: "https://www.merrittworkspace.net/"
+stage: launch
+substage: develop
+city: Denver
+type: coworking
+description: "Coworking space and private offices in a restored historic church near Sloan Lake in Denver serving founders, freelancers and small teams."
+tags:
+  - coworking
+  - offices
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

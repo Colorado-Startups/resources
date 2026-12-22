@@ -1,0 +1,15 @@
+id: venture-x-denver-south
+name: "Venture X Denver South"
+url: "https://venturex.com/locations/usa/co/denver-south/"
+stage: launch
+substage: develop
+city: Denver
+type: coworking
+description: "Flexible coworking, private office and meeting room hub serving startups and small businesses in South Denver, Colorado."
+tags:
+  - coworking
+  - offices
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,17 @@
+id: evo3-workspace
+name: "EVO3 Workspace"
+url: "https://www.evo3workspace.com/"
+stage: launch
+substage: develop
+city: Frisco
+type: coworking
+description: "Coworking and meeting space in Frisco, Colorado offering 24-hour desk access, private offices and meeting rooms for Summit County founders."
+tags:
+  - coworking
+  - offices
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "620 E. Main Street, Frisco, Colorado 80443"

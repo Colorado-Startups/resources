@@ -1,0 +1,16 @@
+id: confluence-small-business-collective
+name: "Confluence Small Business Collective"
+url: "https://www.confluencesbc.com/"
+stage: launch
+substage: develop
+city: Lafayette
+type: coworking
+description: "Lafayette, Colorado coworking space, private offices and workshop venue designed for independent small businesses and early-stage founders."
+tags:
+  - coworking
+  - offices
+  - community
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,16 @@
+id: emergent-campus
+name: "Emergent Campus"
+url: "https://www.emergentcampus.org/"
+stage: launch
+substage: develop
+city: Florence
+type: incubator
+description: "Rural innovation and workforce nonprofit with operating campuses in Florence and Trinidad, Colorado (and a planned Pueblo office), offering incubation, training, offices and event space."
+tags:
+  - incubator
+  - workforce
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

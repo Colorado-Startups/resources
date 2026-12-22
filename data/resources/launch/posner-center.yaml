@@ -1,0 +1,16 @@
+id: posner-center
+name: "Posner Center for International Development"
+url: "https://posnercenter.org/"
+stage: launch
+substage: develop
+city: Denver
+type: coworking
+description: "Collaborative Denver workspace housing nonprofits and social ventures working on global development, agriculture, education and community resilience."
+tags:
+  - coworking
+  - social-impact
+  - community
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

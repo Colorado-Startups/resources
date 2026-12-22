@@ -1,0 +1,16 @@
+id: rural-startup-days
+name: "Rural Startup Days"
+url: "https://ruralstartupdays.com/"
+stage: support
+substage: organizations
+city: statewide
+type: event
+description: "Regional gathering connecting rural Colorado founders, investors and ecosystem builders for programming, peer networking and local startup showcases."
+tags:
+  - events
+  - rural
+  - networking
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
