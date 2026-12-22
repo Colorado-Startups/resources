@@ -5,7 +5,7 @@ stage: support
 substage: organizations
 city: Alamosa
 type: government
-description: "Regional Colorado Small Business Development Center hosted by Adams State University School of Business serving Alamosa, Conejos, Costilla, Mineral, Rio Grande, and Saguache counties."
+description: "Regional Colorado Small Business Development Center hosted by Adams State School of Business serving Alamosa, Conejos, Costilla, Mineral, Rio Grande, and Saguache counties."
 tags:
   - economic-development
   - sbdc

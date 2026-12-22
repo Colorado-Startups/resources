@@ -7,8 +7,8 @@
 
 | Metric | Count |
 | --- | ---: |
-| Cataloged resources | 668 |
-| Active resources | 595 (`89.1%`) |
+| Cataloged resources | 667 |
+| Active resources | 594 (`89.1%`) |
 | In review | 0 |
 | Retired records kept for history | 73 |
 | Documented shared-domain hosts | 25 (`0` unannotated warnings) |
@@ -38,7 +38,7 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["668 YAML records<br>data/resources (595 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  A["667 YAML records<br>data/resources (594 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 25 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
@@ -63,7 +63,7 @@ flowchart LR
 | Programs | 42 | Which structured program fits? |
 | Economic development | 75 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
-| Universities and research | 27 | Where can research become a company? |
+| Universities and research | 26 | Where can research become a company? |
 | Media | 20 | Who covers the ecosystem? |
 | Job sources | 2 | Where can startup talent connect? |
 
@@ -72,7 +72,7 @@ flowchart LR
 | Idea | 143 | Explore, learn and validate |
 | Launch | 295 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
-| Support | 113 | Ongoing cross-stage support |
+| Support | 112 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 

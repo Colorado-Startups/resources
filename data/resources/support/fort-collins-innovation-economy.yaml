@@ -1,6 +1,6 @@
 id: fort-collins-innovation-economy
 name: Fort Collins Innovation Economy
-url: https://www.fcgov.com/business/innovation-economy
+url: "https://www.fortcollins.gov/Business"
 stage: support
 substage: organizations
 city: Fort Collins
@@ -10,4 +10,4 @@ tags:
   - economic-development
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
