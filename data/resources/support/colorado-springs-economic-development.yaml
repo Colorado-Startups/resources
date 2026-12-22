@@ -1,0 +1,15 @@
+id: colorado-springs-economic-development
+name: "Colorado Springs Economic Development"
+url: "https://coloradosprings.gov/economic-development"
+stage: support
+substage: organizations
+city: "Colorado Springs"
+type: government
+description: "City of Colorado Springs economic development division offering incentives, site selection support, and business resources for growing companies in the Pikes Peak region."
+tags:
+  - economic-development
+  - pikes-peak
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

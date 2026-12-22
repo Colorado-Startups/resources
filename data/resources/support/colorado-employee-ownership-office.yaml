@@ -1,0 +1,16 @@
+id: colorado-employee-ownership-office
+name: "Colorado Employee Ownership Office"
+url: "https://oedit.colorado.gov/colorado-employee-ownership-office"
+stage: support
+substage: organizations
+city: statewide
+type: government
+description: "Colorado Office of Economic Development and International Trade office providing education, technical assistance, and grants for businesses transitioning to employee ownership models."
+tags:
+  - economic-development
+  - employee-ownership
+  - advising
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

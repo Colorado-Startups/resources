@@ -1,0 +1,15 @@
+id: loveland-economic-development
+name: "Loveland Economic Development"
+url: "https://lovelandeconomicdevelopment.org/"
+stage: support
+substage: organizations
+city: Loveland
+type: government
+description: "City of Loveland economic development office supporting business attraction, retention, expansion, and site selection in Northern Colorado."
+tags:
+  - economic-development
+  - northern-colorado
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

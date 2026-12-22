@@ -1,0 +1,16 @@
+id: colorado-global-business-development
+name: "Colorado Global Business Development"
+url: "https://oedit.colorado.gov/global-business-development"
+stage: support
+substage: organizations
+city: statewide
+type: government
+description: "International trade and business expansion division of the Colorado Office of Economic Development and International Trade helping Colorado companies export and recruiting global firms."
+tags:
+  - economic-development
+  - international-trade
+  - export
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

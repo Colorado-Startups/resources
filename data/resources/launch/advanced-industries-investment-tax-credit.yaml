@@ -1,0 +1,17 @@
+id: advanced-industries-investment-tax-credit
+name: "Advanced Industry Investment Tax Credit"
+url: "https://oedit.colorado.gov/advanced-industries-investment-tax-credit"
+stage: launch
+substage: investors
+city: statewide
+type: government
+description: "Colorado Office of Economic Development and International Trade tax credit program encouraging qualified early-stage investment in eligible Colorado advanced industry businesses."
+tags:
+  - economic-development
+  - tax-credit
+  - investors
+  - advanced-industries
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

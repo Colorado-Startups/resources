@@ -7,8 +7,8 @@
 
 | Metric | Count |
 | --- | ---: |
-| Cataloged resources | 629 |
-| Active resources | 556 (`88.4%`) |
+| Cataloged resources | 667 |
+| Active resources | 594 (`89.1%`) |
 | In review | 0 |
 | Retired records kept for history | 73 |
 | Documented shared-domain hosts | 25 (`0` unannotated warnings) |
@@ -38,7 +38,7 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["629 YAML records<br>data/resources (556 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  A["667 YAML records<br>data/resources (594 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 25 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
@@ -58,10 +58,10 @@ flowchart LR
 | --- | ---: | --- |
 | Service providers | 179 | Who can help execute? |
 | Communities and spaces | 121 | Where can founders gather? |
-| Funding | 116 | Where can capital fit? |
+| Funding | 119 | Where can capital fit? |
 | Events | 54 | What can founders attend? |
 | Programs | 42 | Which structured program fits? |
-| Economic development | 40 | Which public or nonprofit group helps? |
+| Economic development | 75 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
 | Universities and research | 26 | Where can research become a company? |
 | Media | 20 | Who covers the ecosystem? |
@@ -70,9 +70,9 @@ flowchart LR
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
 | Idea | 143 | Explore, learn and validate |
-| Launch | 291 | Build, form and enter the market |
+| Launch | 295 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
-| Support | 78 | Ongoing cross-stage support |
+| Support | 112 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 

@@ -1,0 +1,19 @@
+id: san-luis-valley-sbdc
+name: "San Luis Valley SBDC"
+url: "https://sbdc.colorado.gov/sanluisvalley"
+stage: support
+substage: organizations
+city: Alamosa
+type: government
+description: "Regional Colorado Small Business Development Center hosted by Adams State School of Business serving Alamosa, Conejos, Costilla, Mineral, Rio Grande, and Saguache counties."
+tags:
+  - economic-development
+  - sbdc
+  - advising
+  - rural
+source: colorado-sbdc-network
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "208 Edgemont Blvd., Alamosa, Colorado 81101"
+geo_source: "https://sbdc.colorado.gov/center-locations"

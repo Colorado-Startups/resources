@@ -1,0 +1,18 @@
+id: central-mountain-sbdc
+name: "Central Mountain SBDC"
+url: "https://sbdc.colorado.gov/centralmountain"
+stage: support
+substage: organizations
+city: Salida
+type: government
+description: "Regional Colorado Small Business Development Center hosted by Chaffee County serving Chaffee, Lake, and Park counties with confidential business advising and training."
+tags:
+  - economic-development
+  - sbdc
+  - advising
+source: colorado-sbdc-network
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "123 G Street, Suite 107, Salida, Colorado 81201"
+geo_source: "https://sbdc.colorado.gov/center-locations"

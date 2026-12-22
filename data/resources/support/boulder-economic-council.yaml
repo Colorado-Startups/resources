@@ -1,0 +1,17 @@
+id: boulder-economic-council
+name: "Boulder Economic Council"
+url: "https://bouldereconomiccouncil.org/"
+stage: support
+substage: organizations
+city: Boulder
+type: nonprofit
+description: "Economic development arm of the Boulder Chamber producing market profiles, innovation reports, and business growth support for Boulder and Boulder County."
+tags:
+  - economic-development
+  - boulder-valley
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "2440 Pearl St., Boulder, Colorado 80302"
+geo_source: "https://bouldereconomiccouncil.org/"

@@ -1,0 +1,15 @@
+id: arvada-economic-development-association
+name: "Arvada Economic Development Association"
+url: "https://arvadaeconomicdevelopment.org/"
+stage: support
+substage: organizations
+city: Arvada
+type: government
+description: "City economic development organization assisting businesses looking to start, relocate, or expand in Arvada with site data, permitting guidance, and local programs."
+tags:
+  - economic-development
+  - denver-metro
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

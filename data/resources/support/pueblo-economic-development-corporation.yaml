@@ -1,0 +1,18 @@
+id: pueblo-economic-development-corporation
+name: "Pueblo Economic Development Corporation"
+url: "https://www.pedco.org/"
+stage: support
+substage: organizations
+city: Pueblo
+type: nonprofit
+description: "Economic development corporation serving as a primary point of contact for business incentives, industrial properties, and relocation in Pueblo, Colorado."
+tags:
+  - economic-development
+  - incentives
+  - south-central
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "301 N Main St, Suite 200, Pueblo, Colorado 81003"
+geo_source: "https://www.pedco.org/contact/"

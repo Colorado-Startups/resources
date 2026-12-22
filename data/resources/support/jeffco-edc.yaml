@@ -1,0 +1,18 @@
+id: jeffco-edc
+name: "Jeffco Economic Development Corporation and Chamber of Commerce"
+url: "https://jeffcoedc.org/"
+stage: support
+substage: organizations
+city: Golden
+type: nonprofit
+description: "Combined economic development corporation and chamber of commerce supporting industry clusters, business retention, and expansion across Jefferson County."
+tags:
+  - economic-development
+  - chamber
+  - denver-metro
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "1667 Cole Blvd. Suite 400, Golden, Colorado 80401"
+geo_source: "https://jeffcoedc.org/"

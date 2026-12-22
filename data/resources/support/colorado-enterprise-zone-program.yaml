@@ -1,0 +1,16 @@
+id: colorado-enterprise-zone-program
+name: "Colorado Enterprise Zone Program"
+url: "https://oedit.colorado.gov/enterprise-zone-program"
+stage: support
+substage: organizations
+city: statewide
+type: government
+description: "Colorado Office of Economic Development and International Trade program offering state income tax credits to encourage private investment and job creation in economically distressed areas."
+tags:
+  - economic-development
+  - tax-credit
+  - incentives
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

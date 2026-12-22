@@ -1,0 +1,15 @@
+id: douglas-county-economic-development
+name: "Douglas County Economic Development"
+url: "https://www.douglasco.gov/planning/economic-development/"
+stage: support
+substage: organizations
+city: "Castle Rock"
+type: government
+description: "Douglas County economic development office supporting primary employers, commercial growth, and community business partners south of Denver."
+tags:
+  - economic-development
+  - denver-metro
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,16 @@
+id: colorado-creative-industries
+name: "Colorado Creative Industries"
+url: "https://oedit.colorado.gov/colorado-creative-industries"
+stage: support
+substage: organizations
+city: statewide
+type: government
+description: "Colorado state arts and creative economy division within the Colorado Office of Economic Development and International Trade offering grants, programs, and creative district support."
+tags:
+  - economic-development
+  - creative-industries
+  - grants
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
