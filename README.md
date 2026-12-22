@@ -7,11 +7,11 @@
 
 | Metric | Count |
 | --- | ---: |
-| Cataloged resources | 667 |
-| Active resources | 594 (`89.1%`) |
+| Cataloged resources | 702 |
+| Active resources | 629 (`89.6%`) |
 | In review | 0 |
 | Retired records kept for history | 73 |
-| Documented shared-domain hosts | 25 (`0` unannotated warnings) |
+| Documented shared-domain hosts | 28 (`0` unannotated warnings) |
 | CSR-aligned categories | 10 |
 | Ecosystem Canvas stages | 4 |
 | Colorado regions | 14 |
@@ -38,8 +38,8 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 
 ```mermaid
 flowchart LR
-  A["667 YAML records<br>data/resources (594 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
-  T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 25 shared hosts"] --> B
+  A["702 YAML records<br>data/resources (629 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
+  T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 28 shared hosts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
@@ -57,22 +57,22 @@ flowchart LR
 | Category | Resources | Primary founder question |
 | --- | ---: | --- |
 | Service providers | 179 | Who can help execute? |
-| Communities and spaces | 121 | Where can founders gather? |
+| Communities and spaces | 144 | Where can founders gather? |
 | Funding | 119 | Where can capital fit? |
-| Events | 54 | What can founders attend? |
-| Programs | 42 | Which structured program fits? |
-| Economic development | 75 | Which public or nonprofit group helps? |
+| Events | 58 | What can founders attend? |
+| Programs | 47 | Which structured program fits? |
+| Economic development | 76 | Which public or nonprofit group helps? |
 | Workforce development | 29 | Where can people build skills? |
 | Universities and research | 26 | Where can research become a company? |
-| Media | 20 | Who covers the ecosystem? |
+| Media | 22 | Who covers the ecosystem? |
 | Job sources | 2 | Where can startup talent connect? |
 
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
-| Idea | 143 | Explore, learn and validate |
-| Launch | 295 | Build, form and enter the market |
+| Idea | 147 | Explore, learn and validate |
+| Launch | 319 | Build, form and enter the market |
 | Growth | 117 | Scale customers, team and capital |
-| Support | 112 | Ongoing cross-stage support |
+| Support | 119 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 
