@@ -3,7 +3,7 @@ name: SCAPE Invest
 url: https://www.goscape.org/invest
 stage: launch
 substage: investors
-city: statewide
+city: Durango
 type: investor
 description: The investment arm of SCAPE, the Southwest Colorado Accelerator Program for Entrepreneurs in Durango. It funds the companies that go through its accelerator.
 tags:
@@ -11,4 +11,7 @@ tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+lat: 37.276
+lon: -107.876
+geo_source: "https://www.goscape.org/invest"

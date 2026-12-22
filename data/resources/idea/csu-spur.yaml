@@ -1,0 +1,21 @@
+id: csu-spur
+name: CSU Spur
+url: "https://csuspur.org/"
+stage: idea
+substage: educate
+city: Denver
+type: university
+description: "Free public research and innovation campus in Denver focused on food, water and health sciences."
+tags:
+  - university
+  - research
+  - food
+  - water
+  - health
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.788035
+lon: -104.968464
+geo_source: "https://csuspur.org/"

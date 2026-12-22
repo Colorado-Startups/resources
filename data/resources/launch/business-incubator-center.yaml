@@ -1,0 +1,20 @@
+id: business-incubator-center
+name: Business Incubator Center
+url: "https://gjincubator.org/"
+stage: launch
+substage: develop
+city: Grand Junction
+type: incubator
+description: "Grand Junction entrepreneurship hub supporting Mesa County startups with incubation workspace, advising, workshops and access to the Business Loan Fund of Mesa County."
+tags:
+  - incubator
+  - advising
+  - loans
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+lat: 39.0928
+lon: -108.5458
+geo_source: "https://gjincubator.org/"

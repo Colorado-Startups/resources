@@ -60,7 +60,7 @@ test("initialize echoes 2026-07-28 down to 2024-11-05, defaults unknown, and sup
   assert.equal(disc.cacheScope, "public");
 });
 
-test("tools/list exposes all 5 Resourcus tools with 6 corridors and 14 regions", async () => {
+test("tools/list exposes all 5 Resourcus tools with 7 corridors and 14 regions", async () => {
   const replies = await session([{ jsonrpc: "2.0", id: 1, method: "tools/list" }]);
   const tools = (replies[0].result as { tools: Array<{ name: string; inputSchema: { properties: { region?: { enum: string[] }; corridor?: { enum: string[] } } } }> }).tools;
   assert.deepEqual(tools.map((t) => t.name).sort(), ["by_category", "by_region", "founder_path", "resource_details", "search_resources"]);
@@ -72,7 +72,7 @@ test("tools/list exposes all 5 Resourcus tools with 6 corridors and 14 regions",
   for (const slug of REGION_SLUGS) assert.ok(byRegion.inputSchema.properties.region?.enum.includes(slug));
 });
 
-test("by_region accepts each of the six corridors and fourteen regions", async () => {
+test("by_region accepts each of the seven corridors and fourteen regions", async () => {
   const corridorReplies = await session(
     NAMED_CORRIDOR_SLUGS.map((slug, index) => ({
       jsonrpc: "2.0", id: index + 1, method: "tools/call", params: { name: "by_region", arguments: { region: slug, limit: 25 } },

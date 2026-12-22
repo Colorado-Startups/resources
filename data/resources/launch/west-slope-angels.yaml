@@ -3,7 +3,7 @@ name: West Slope Angels
 url: https://www.westslopeangels.com/
 stage: launch
 substage: investors
-city: statewide
+city: Grand Junction
 type: investor
 description: An angel network. It organizes angel investment in rural Colorado companies. It focuses on the West Slope. It offers founders mentors, connections and investor events.
 tags:
@@ -11,4 +11,7 @@ tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+lat: 39.0639
+lon: -108.5506
+geo_source: "https://www.westslopeangels.com/"

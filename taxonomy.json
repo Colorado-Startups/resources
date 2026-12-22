@@ -362,6 +362,48 @@
         ],
         "watkins": [
           "aero-plateau"
+        ],
+        "greenwood village": [
+          "aero-plateau"
+        ],
+        "parker": [
+          "aero-plateau"
+        ],
+        "littleton": [
+          "aero-plateau"
+        ],
+        "highlands ranch": [
+          "aero-plateau"
+        ],
+        "castle rock": [
+          "aero-plateau"
+        ],
+        "bennett": [
+          "aero-plateau"
+        ],
+        "foxfield": [
+          "aero-plateau"
+        ],
+        "dove valley": [
+          "aero-plateau"
+        ],
+        "inverness": [
+          "aero-plateau"
+        ],
+        "meridian": [
+          "aero-plateau"
+        ],
+        "glendale": [
+          "genome-basin"
+        ],
+        "cherry hills village": [
+          "genome-basin"
+        ],
+        "sheridan": [
+          "genome-basin"
+        ],
+        "commerce city": [
+          "genome-basin"
         ]
       },
       "cities": [
@@ -379,7 +421,21 @@
         "Lakewood",
         "Littleton",
         "Lone Tree",
-        "Watkins"
+        "Watkins",
+        "Greenwood Village",
+        "Parker",
+        "Highlands Ranch",
+        "Castle Rock",
+        "Bennett",
+        "Foxfield",
+        "Dove Valley",
+        "Inverness",
+        "Meridian",
+        "Glendale",
+        "Cherry Hills Village",
+        "Sheridan",
+        "Wheat Ridge",
+        "Evergreen"
       ]
     },
     "boulder-valley": {
@@ -392,7 +448,9 @@
         "Louisville",
         "Erie",
         "Superior",
-        "Niwot"
+        "Niwot",
+        "Lyons",
+        "Nederland"
       ]
     },
     "northern-colorado": {
@@ -406,7 +464,9 @@
         "Berthoud",
         "Estes Park",
         "Wellington",
-        "Timnath"
+        "Timnath",
+        "Johnstown",
+        "Evans"
       ]
     },
     "pikes-peak": {
@@ -417,7 +477,9 @@
         "Fountain",
         "Manitou Springs",
         "Monument",
-        "Woodland Park"
+        "Woodland Park",
+        "Security-Widefield",
+        "Cascade"
       ]
     },
     "western-slope": {
@@ -431,7 +493,13 @@
         "Delta",
         "Glenwood Springs",
         "Rifle",
-        "Carbondale"
+        "Carbondale",
+        "Clifton",
+        "Orchard Mesa",
+        "Redlands",
+        "Loma",
+        "Parachute",
+        "Silt"
       ]
     },
     "central-mountains": {
@@ -460,7 +528,12 @@
         "Ridgway",
         "Ouray",
         "Silverton",
-        "Mancos"
+        "Mancos",
+        "Bayfield",
+        "Ignacio",
+        "Dolores",
+        "Mountain Village",
+        "Rico"
       ]
     },
     "san-luis-valley": {
@@ -520,6 +593,11 @@
     "south-central": {
       "label": "South Central Colorado",
       "corridor": "elsewhere",
+      "city_corridors": {
+        "pueblo": [
+          "space-peak"
+        ]
+      },
       "cities": [
         "Pueblo",
         "Canon City",
@@ -555,6 +633,8 @@
     "builtincolorado.com": "Built In Colorado directory hosts ecosystem portal and company profiles",
     "businessden.com": "BusinessDen publishes main newsroom and dedicated startups beat index",
     "colorado.edu": "CU Boulder hosts independent campus labs, venture funds, law clinics, and competitions",
+    "coloradomesa.edu": "Colorado Mesa University campus listing and Geo-Exchange Thermal Energy Network initiative",
+    "cuanschutz.edu": "CU Anschutz Medical Campus and CU Innovations technology transfer office",
     "f6s.com": "F6S hosts separate Colorado accelerator and community fund application pages",
     "fortlewis.edu": "Fort Lewis College campus listing and Katz School of Business entrepreneurship hub",
     "galvanize.com": "Galvanize organization and Boulder coworking campus listing",
@@ -566,7 +646,7 @@
     "mergelane.com": "MergeLane accelerator flagship and Quick Pitch program",
     "paired.co": "Paired Colorado tech talent platform and Colorado startup jobs board",
     "rockiesventureclub.org": "Rockies Venture Club angel network and HyperAccelerator program",
-    "sbdc.colorado.gov": "Colorado SBDC statewide hub and five distinct regional advising centers",
+    "sbdc.colorado.gov": "Colorado SBDC statewide hub and regional advising centers",
     "siliconflatirons.org": "Silicon Flatirons center and Startup Summer student entrepreneurship program",
     "springtimeventures.com": "SpringTime Ventures seed fund and VC Minute founder podcast",
     "startupcolorado.org": "Startup Colorado portal, blog, event calendar, and rural funding database",

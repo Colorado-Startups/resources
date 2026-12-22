@@ -1,0 +1,17 @@
+id: grand-junction-area-chamber-of-commerce
+name: Grand Junction Area Chamber of Commerce
+url: "https://gjchamber.org/"
+stage: support
+substage: organizations
+city: Grand Junction
+type: nonprofit
+description: "Regional chamber of commerce in Grand Junction supporting local businesses, founders, workforce initiatives and economic growth across Mesa County."
+tags:
+  - economic-development
+  - networking
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://gjchamber.org/"
