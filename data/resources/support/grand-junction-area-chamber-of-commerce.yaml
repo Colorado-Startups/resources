@@ -1,0 +1,17 @@
+id: grand-junction-area-chamber-of-commerce
+name: Grand Junction Area Chamber of Commerce
+url: https://gjchamber.org/
+stage: support
+substage: organizations
+city: Grand Junction
+type: nonprofit
+description: Regional chamber of commerce supporting business advocacy, networking, and economic vitality across Grand Junction and Mesa County in Western Colorado.
+tags:
+  - economic-development
+  - community
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "360 Grand Ave, Grand Junction, Colorado 81501"
+geo_source: "https://gjchamber.org/"

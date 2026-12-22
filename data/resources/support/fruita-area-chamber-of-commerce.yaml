@@ -1,0 +1,17 @@
+id: fruita-area-chamber-of-commerce
+name: Fruita Area Chamber of Commerce
+url: https://www.fruitachamber.org/
+stage: support
+substage: organizations
+city: Fruita
+type: nonprofit
+description: Chamber of commerce connecting local businesses, entrepreneurs, and community partners in Fruita and the Grand Valley of Western Colorado.
+tags:
+  - economic-development
+  - community
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "432 E Aspen Ave, Fruita, Colorado 81521"
+geo_source: "https://www.fruitachamber.org/"

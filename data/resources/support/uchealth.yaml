@@ -1,0 +1,16 @@
+id: uchealth
+name: UCHealth
+url: https://www.uchealth.org/
+stage: support
+substage: organizations
+city: Aurora
+type: nonprofit
+description: Academic health system anchored at the Anschutz Medical Campus in Aurora partnering on clinical innovation, research trials, and digital health across Colorado.
+tags:
+  - nonprofit
+  - health
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.uchealth.org/"

@@ -1,0 +1,16 @@
+id: north-metro-sbdc
+name: North Metro Denver SBDC
+url: https://northmetrosbdc.com/
+stage: launch
+substage: develop
+city: Westminster
+type: nonprofit
+description: No-cost business consulting and training for founders and small businesses across the north Denver metro region, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://northmetrosbdc.com/"

@@ -1,0 +1,16 @@
+id: southern-colorado-sbdc
+name: Southern Colorado SBDC
+url: https://sbdc.colorado.gov/southern
+stage: launch
+substage: develop
+city: Pueblo
+type: nonprofit
+description: Free confidential business consulting and training for founders in Pueblo and Southern Colorado, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://sbdc.colorado.gov/southern"

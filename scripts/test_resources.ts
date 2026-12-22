@@ -50,7 +50,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(fs.statSync(path.join(ROOT, "dist", "public", "app.js")).size <= 15 * 1024);
   });
 
-  it("covers all 10 CSR-aligned categories and locked 6 corridors", () => {
+  it("covers all 10 CSR-aligned categories and locked 7 corridors", () => {
     assert.deepEqual(new Set(Object.keys(taxonomy.categories)), EXPECTED_CATEGORIES);
     assert.deepEqual(new Set(records.map((r) => r.category)), EXPECTED_CATEGORIES);
     assert.deepEqual(new Set(Object.keys(taxonomy.corridors)), EXPECTED_CORRIDORS);
@@ -72,6 +72,17 @@ describe("Colorado Startup Resources corpus and safety", () => {
     const durango = records.filter((r) => r.city === "Durango");
     assert.ok(durango.length > 0);
     assert.ok(durango.every((r) => r.corridor === "therma-caldera"));
+
+    const heliosActive = records.filter((r) => r.status === "active" && r.corridors.includes("helios-mesa"));
+    assert.ok(heliosActive.length >= 5, `expected >= 5 active helios-mesa resources, got ${heliosActive.length}`);
+
+    assert.deepEqual(corridorsFor({ city: "Greenwood Village" }, "denver-metro", taxonomy), ["aero-plateau"]);
+    assert.deepEqual(corridorsFor({ city: "Glendale" }, "denver-metro", taxonomy), ["genome-basin"]);
+    assert.deepEqual(corridorsFor({ city: "Clifton" }, "western-slope", taxonomy), ["helios-mesa"]);
+    assert.deepEqual(corridorsFor({ city: "Bayfield" }, "southwest-colorado", taxonomy), ["therma-caldera"]);
+    assert.deepEqual(corridorsFor({ city: "Johnstown" }, "northern-colorado", taxonomy), ["fusion-canyon"]);
+    assert.deepEqual(corridorsFor({ city: "Security-Widefield" }, "pikes-peak", taxonomy), ["space-peak"]);
+    assert.deepEqual(corridorsFor({ city: "Lyons" }, "boulder-valley", taxonomy), ["photon-mountain"]);
   });
 
   it("catches prompt injection and embedded URLs while allowing clean prose", () => {

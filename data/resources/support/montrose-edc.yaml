@@ -1,0 +1,16 @@
+id: montrose-edc
+name: Montrose Economic Development Corporation
+url: https://www.montroseedc.org/
+stage: support
+substage: organizations
+city: Montrose
+type: nonprofit
+description: Local economic development organization supporting business growth, relocation, and workforce partnerships in Montrose County on the Western Slope of Colorado.
+tags:
+  - economic-development
+  - nonprofit
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.montroseedc.org/"

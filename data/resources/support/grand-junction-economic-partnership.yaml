@@ -1,0 +1,19 @@
+id: grand-junction-economic-partnership
+name: Grand Junction Economic Partnership
+url: https://www.gjep.org/
+stage: support
+substage: organizations
+city: Grand Junction
+type: nonprofit
+description: Economic development organization supporting business attraction, expansion, and retention across Grand Junction, Fruita, Palisade, and Mesa County in Western Colorado.
+tags:
+  - economic-development
+  - nonprofit
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "122 N 6th St, Grand Junction, Colorado 81501"
+lat: 39.0672
+lon: -108.5664
+geo_source: "https://www.gjep.org/"

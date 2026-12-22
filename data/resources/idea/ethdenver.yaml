@@ -1,6 +1,6 @@
 id: ethdenver
 name: ETHDenver
-url: https://www.ethdenver.com/
+url: https://ethdenver.com/
 stage: idea
 substage: validate
 city: Denver
@@ -10,7 +10,7 @@ tags:
   - hackathon
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
 address: "700 14th St, Denver, Colorado 80202"
 lat: 39.743333
 lon: -104.994703

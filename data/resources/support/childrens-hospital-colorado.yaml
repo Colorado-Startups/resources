@@ -1,0 +1,16 @@
+id: childrens-hospital-colorado
+name: Children's Hospital Colorado
+url: https://www.childrenscolorado.org/
+stage: support
+substage: organizations
+city: Aurora
+type: nonprofit
+description: Nonprofit pediatric academic medical center in Aurora advancing pediatric medical research, clinical trials, and health innovation across Colorado.
+tags:
+  - nonprofit
+  - health
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.childrenscolorado.org/"

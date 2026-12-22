@@ -1,0 +1,16 @@
+id: west-central-sbdc
+name: West Central SBDC
+url: https://sbdc.colorado.gov/westcentral
+stage: launch
+substage: develop
+city: Montrose
+type: nonprofit
+description: No-cost business consulting and training for entrepreneurs across Montrose, Delta, Gunnison, Hinsdale, Ouray, and San Miguel counties, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://sbdc.colorado.gov/westcentral"

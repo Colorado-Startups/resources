@@ -1,0 +1,17 @@
+id: csu-spur
+name: CSU Spur
+url: https://csuspur.org/
+stage: idea
+substage: educate
+city: Denver
+type: university
+description: Free public educational and research campus at the National Western Center in Denver focused on food, water, and health innovation in Colorado.
+tags:
+  - university
+  - education
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "4777 National Western Dr, Denver, Colorado 80216"
+geo_source: "https://csuspur.org/"

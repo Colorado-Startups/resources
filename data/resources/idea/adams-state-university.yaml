@@ -1,0 +1,16 @@
+id: adams-state-university
+name: Adams State University
+url: https://www.adams.edu/
+stage: idea
+substage: educate
+city: Alamosa
+type: university
+description: Public regional university in Alamosa serving the San Luis Valley of Colorado with business, science, and educator preparation programs.
+tags:
+  - university
+  - education
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.adams.edu/"

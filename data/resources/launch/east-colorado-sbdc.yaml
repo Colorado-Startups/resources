@@ -1,0 +1,16 @@
+id: east-colorado-sbdc
+name: East Colorado SBDC
+url: https://sbdc.colorado.gov/east
+stage: launch
+substage: develop
+city: Greeley
+type: nonprofit
+description: Free confidential business advising and workshops for entrepreneurs in Greeley, Weld County, and Eastern Colorado, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://sbdc.colorado.gov/east"

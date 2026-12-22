@@ -1,0 +1,16 @@
+id: la-plata-county-eda
+name: La Plata Economic Development Alliance
+url: https://yeslpc.com/
+stage: support
+substage: organizations
+city: Durango
+type: nonprofit
+description: Economic development alliance supporting business retention, expansion, and workforce growth across Durango and La Plata County in Southwest Colorado.
+tags:
+  - economic-development
+  - nonprofit
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://yeslpc.com/"

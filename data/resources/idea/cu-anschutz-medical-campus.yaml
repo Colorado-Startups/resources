@@ -1,0 +1,16 @@
+id: cu-anschutz-medical-campus
+name: CU Anschutz Medical Campus
+url: https://www.cuanschutz.edu/
+stage: idea
+substage: educate
+city: Aurora
+type: university
+description: Health sciences research and academic medical campus in Aurora driving life sciences research, clinical trials, and biomedical innovation across Colorado.
+tags:
+  - university
+  - education
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.cuanschutz.edu/"

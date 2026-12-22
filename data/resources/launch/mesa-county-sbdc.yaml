@@ -1,0 +1,19 @@
+id: mesa-county-sbdc
+name: Mesa County SBDC
+url: https://sbdc.colorado.gov/mesa
+stage: launch
+substage: develop
+city: Grand Junction
+type: nonprofit
+description: Free confidential business consulting and training for Mesa County founders hosted by the Business Incubator Center, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "2591 Legacy Way, Grand Junction, Colorado 81503"
+lat: 39.0928
+lon: -108.5458
+geo_source: "https://sbdc.colorado.gov/mesa"

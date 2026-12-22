@@ -1,0 +1,16 @@
+id: national-jewish-health
+name: National Jewish Health
+url: https://www.nationaljewish.org/home
+stage: support
+substage: organizations
+city: Denver
+type: nonprofit
+description: Academic research hospital in Denver specializing in respiratory, cardiac, and immune research and clinical innovation in Colorado.
+tags:
+  - nonprofit
+  - health
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://www.nationaljewish.org/home"

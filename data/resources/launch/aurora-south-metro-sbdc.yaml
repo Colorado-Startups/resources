@@ -1,0 +1,16 @@
+id: aurora-south-metro-sbdc
+name: Aurora-South Metro SBDC
+url: https://sbdc.colorado.gov/aurorasouthmetro
+stage: launch
+substage: develop
+city: Aurora
+type: nonprofit
+description: Free confidential business consulting and training for entrepreneurs in Aurora and South Metro Colorado, part of the Colorado SBDC network.
+tags:
+  - nonprofit
+  - advising
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+geo_source: "https://sbdc.colorado.gov/aurorasouthmetro"
