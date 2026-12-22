@@ -10,4 +10,8 @@ tags:
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "18475 W Colfax Ave, Suite 132, Golden, Colorado 80401"
+lat: 39.721473
+lon: -105.197631
+geo_source: "https://www.goldenstartupnetwork.org/golden-startup-coffee"

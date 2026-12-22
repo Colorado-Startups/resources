@@ -1,11 +1,11 @@
 id: durango-chamber-of-commerce
-name: Durango Chamber of Commerce
-url: https://durangobusiness.org/
+name: "Durango Chamber of Commerce"
+url: "https://durangobusiness.org/"
 stage: support
 substage: organizations
 city: Durango
 type: nonprofit
-description: Business association and founder leadership network connecting startups, remote teams, tourism tech builders, and rural enterprises across Durango and La Plata County.
+description: "Business association and founder leadership network connecting startups, remote teams, tourism tech builders, and rural enterprises across Durango and La Plata County."
 tags:
   - chamber
   - networking
@@ -13,6 +13,9 @@ tags:
   - therma-caldera
 source: cs
 status: active
-last_checked: "2026-12-10"
-
+last_checked: "2026-12-22"
 added: "2026-12-10"
+address: "2301 Main Ave, Durango, Colorado 81301"
+lat: 37.288513
+lon: -107.875812
+geo_source: "https://durangobusiness.org/"

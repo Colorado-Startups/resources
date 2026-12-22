@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "100 Third St, Castle Rock, Colorado 80104"
+lat: 39.372228
+lon: -104.862621
+geo_source: "https://www.douglasco.gov/planning/economic-development/"

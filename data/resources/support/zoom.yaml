@@ -10,4 +10,8 @@ tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "7601 Technology Way, Suite 300, Denver, Colorado 80237"
+lat: 39.631466
+lon: -104.901081
+geo_source: "https://randcc.com/projects/zoom/"

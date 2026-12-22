@@ -1,13 +1,17 @@
 id: buck
 name: Buck
-url: https://www.ajg.com/us/services/benefits-and-hr-consulting/
+url: "https://www.ajg.com/us/services/benefits-and-hr-consulting/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: Human resources and hiring services in Denver.
+description: "Human resources and hiring services in Denver."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "4582 S. Ulster Street, Suite 600, Denver, Colorado 80237"
+lat: 39.632169
+lon: -104.898017
+geo_source: "https://locations.ajg.com/us/co/denver/4582-s-ulster-st"

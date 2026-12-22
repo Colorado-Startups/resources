@@ -1,11 +1,11 @@
 id: radial-development-group-loveland-boulder-denver-baltimore
-name: Radial Development Group (Loveland, Boulder, Denver, Baltimore)
-url: https://radialdevgroup.com/
+name: "Radial Development Group (Loveland, Boulder, Denver, Baltimore)"
+url: "https://radialdevgroup.com/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Loveland
 type: service-provider
-description: A Loveland software firm. It builds MVP apps. It also offers advising, design and research for startups.
+description: "A Loveland software firm. It builds MVP apps. It also offers advising, design and research for startups."
 tags:
   - software
   - loveland
@@ -13,4 +13,8 @@ tags:
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "413 N Railroad Ave, Loveland, Colorado 80537"
+lat: 40.395658
+lon: -105.076694
+geo_source: "https://radialdevgroup.com/"

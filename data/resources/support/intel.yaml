@@ -1,13 +1,17 @@
 id: intel
 name: Intel
-url: https://www.intel.com/
+url: "https://www.intel.com/"
 stage: support
 substage: organizations
-city: Fort Collins
+city: "Fort Collins"
 type: other
-description: Processors, AI accelerators and networking chips. It also has developer software. Consumers and businesses use them. It has an office in Fort Collins.
+description: "Processors, AI accelerators and networking chips. It also has developer software. Consumers and businesses use them. It has an office in Fort Collins."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "4701 Technology Parkway, Fort Collins, Colorado 80528"
+lat: 40.523006
+lon: -105.019479
+geo_source: "https://www.crexi.com/properties/1230626/colorado-4701-4721-technology-parkway"

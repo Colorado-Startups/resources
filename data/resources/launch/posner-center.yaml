@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1031 33rd Street, Denver, Colorado 80205"
+lat: 39.763344
+lon: -104.974519
+geo_source: "https://posnercenter.org/"

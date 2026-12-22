@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "10660 E Colfax Ave, Suite B, Aurora, Colorado 80010"
+lat: 39.740152
+lon: -104.863931
+geo_source: "https://www.cedsfinance.org/"

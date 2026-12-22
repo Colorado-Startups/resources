@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "2590 Walnut St, Denver, Colorado 80205"
+lat: 39.759082
+lon: -104.986311
+geo_source: "https://www.sistah.biz/"

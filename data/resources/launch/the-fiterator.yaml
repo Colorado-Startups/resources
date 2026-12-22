@@ -3,11 +3,15 @@ name: "The Fiterator"
 url: "https://www.f6s.com/uprampfiterator"
 stage: launch
 substage: develop
-city: Boulder
+city: Louisville
 type: accelerator
 description: "Mentorship-driven accelerator program in Boulder. Listed in the Ecosystem Canvas for founders at the launch stage."
 tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "858 Coal Creek Circle, Louisville, Colorado 80027"
+lat: 39.95802
+lon: -105.157428
+geo_source: "https://www.cablelabs.com/"

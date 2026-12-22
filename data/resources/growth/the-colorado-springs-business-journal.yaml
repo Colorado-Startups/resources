@@ -1,13 +1,17 @@
 id: the-colorado-springs-business-journal
-name: The Colorado Springs Business Journal
-url: https://www.csbj.com/
+name: "The Colorado Springs Business Journal"
+url: "https://www.csbj.com/"
 stage: growth
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: media
-description: A regional news outlet. It is in Colorado Springs.
+description: "A regional news outlet. It is in Colorado Springs."
 tags:
   - news
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "31 E Platte Avenue, Colorado Springs, Colorado 80903"
+lat: 38.838089
+lon: -104.824724
+geo_source: "https://www.csbj.com/"

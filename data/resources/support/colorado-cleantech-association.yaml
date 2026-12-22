@@ -1,13 +1,17 @@
 id: colorado-cleantech-association
-name: Colorado Cleantech Association
-url: https://www.coloradocleantech.com/
+name: "Colorado Cleantech Association"
+url: "https://www.coloradocleantech.com/"
 stage: support
 substage: organizations
-city: statewide
+city: Lakewood
 type: nonprofit
-description: A Colorado network that brings together entrepreneurs, large operators and investors. Researchers and policymakers join as well. The goal is to turn clean, resilient and advanced energy ideas into commercial products.
+description: "A Colorado network that brings together entrepreneurs, large operators and investors. Researchers and policymakers join as well. The goal is to turn clean, resilient and advanced energy ideas into commercial products."
 tags:
   - industry
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1607 Cole Blvd, Building 16, Lakewood, Colorado 80401"
+lat: 39.740005
+lon: -105.153943
+geo_source: "https://www.coloradocleantech.com/"

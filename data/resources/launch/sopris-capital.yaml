@@ -14,3 +14,7 @@ source: caruso-ventures
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "409 Aspen Airport Business Center, Suite B, Aspen, Colorado 81611"
+lat: 39.218959
+lon: -106.859968
+geo_source: "https://sopriscapital.com/"

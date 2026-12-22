@@ -3,7 +3,7 @@ name: "Alt Space Coworking"
 url: "https://www.altspacecowork.com/"
 stage: launch
 substage: develop
-city: Grand Junction
+city: "Grand Junction"
 type: coworking
 description: "Western Slope coworking network with locations including Grand Junction and Telluride, hosting private offices, pitch nights and community events."
 tags:
@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "750 Main Street, Grand Junction, Colorado 81501"
+lat: 39.067376
+lon: -108.560192
+geo_source: "https://www.altspacecowork.com/"

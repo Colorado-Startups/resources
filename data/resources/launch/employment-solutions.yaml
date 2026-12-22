@@ -1,13 +1,17 @@
 id: employment-solutions
-name: Employment Solutions
-url: https://employmentsolutions.com/
+name: "Employment Solutions"
+url: "https://employmentsolutions.com/"
 stage: launch
 substage: service-providers
-city: Fort Collins
+city: Johnstown
 type: service-provider
-description: A locally owned staffing firm. It connects job seekers with jobs and businesses with workers.
+description: "A locally owned staffing firm. It connects job seekers with jobs and businesses with workers."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "4750 Larimer Pkwy, Suite 201, Johnstown, Colorado 80534"
+lat: 40.405359
+lon: -104.973883
+geo_source: "https://employmentsolutions.com/contact-us/"

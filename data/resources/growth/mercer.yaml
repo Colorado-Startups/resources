@@ -1,13 +1,17 @@
 id: mercer
 name: Mercer
-url: https://www.mercer.com/
+url: "https://www.mercer.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A consulting firm. It advises on health and benefits, retirement, investment and the workforce. It serves employers, plan sponsors and insurers.
+description: "A consulting firm. It advises on health and benefits, retirement, investment and the workforce. It serves employers, plan sponsors and insurers."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1900 Lawrence Street, Suite 1900, Denver, Colorado 80202"
+lat: 39.751338
+lon: -104.992823
+geo_source: "https://www.mercer.com/about/contact/office-locations/"

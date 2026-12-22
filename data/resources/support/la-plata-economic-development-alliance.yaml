@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "2301 Main Ave, Durango, Colorado 81301"
+lat: 37.288513
+lon: -107.875812
+geo_source: "https://yeslpc.com/contact-us/"

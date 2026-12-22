@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1241 East Routt Ave, Pueblo, Colorado 81004"
+lat: 38.245238
+lon: -104.616208
+geo_source: "https://nwsoco.org/what-we-do/community-lending/business-loans.html"

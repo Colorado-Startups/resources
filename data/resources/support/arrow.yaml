@@ -1,13 +1,17 @@
 id: arrow
 name: Arrow
-url: https://www.arrow.com/
+url: "https://www.arrow.com/"
 stage: support
 substage: organizations
 city: Centennial
 type: other
-description: Large company with an office in Centennial.
+description: "Large company with an office in Centennial."
 tags:
   - corporate
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "9151 East Panorama Circle, Centennial, Colorado 80112"
+lat: 39.580059
+lon: -104.882005
+geo_source: "https://investor.arrow.com/news/press-release-details/2011/Arrow-Electronics-Locates-Global-Headquarters-in-Colorado/default.aspx"

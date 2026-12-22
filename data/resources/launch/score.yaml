@@ -1,13 +1,17 @@
 id: score
 name: SCORE
-url: https://www.score.org/find-location?state=CO
+url: "https://www.score.org/find-location?state=CO"
 stage: launch
 substage: develop
 city: Denver
 type: incubator
-description: SCORE's national small business mentoring network. Its Colorado chapters serve Metro Denver and Northern Colorado. More chapters serve Southern Colorado and the Western Slope.
+description: "SCORE's national small business mentoring network. Its Colorado chapters serve Metro Denver and Northern Colorado. More chapters serve Southern Colorado and the Western Slope."
 tags:
   - incubator
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "721 19th Street, Room 426, Denver, Colorado 80202"
+lat: 39.748181
+lon: -104.988729
+geo_source: "https://www.score.org/co/denver-wy/"

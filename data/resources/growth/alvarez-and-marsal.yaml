@@ -1,13 +1,17 @@
 id: alvarez-and-marsal
-name: Alvarez & Marsal
-url: https://www.alvarezandmarsal.com/
+name: "Alvarez & Marsal"
+url: "https://www.alvarezandmarsal.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A management consulting firm in Denver.
+description: "A management consulting firm in Denver."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "4643 S. Ulster Street, Suite 400, Denver, Colorado 80237"
+lat: 39.630868
+lon: -104.896526
+geo_source: "https://www.alvarezandmarsal.com/global-locations/united-states"

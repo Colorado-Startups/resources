@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "5603 Yukon Street, Unit A, Arvada, Colorado 80002"
+lat: 39.799135
+lon: -105.082633
+geo_source: "https://arvadaeconomicdevelopment.org/about/"

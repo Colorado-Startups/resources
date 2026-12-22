@@ -1,14 +1,18 @@
 id: rockies-venture-fund
-name: Rockies Venture Fund
-url: http://rockiesventurefund.com/
+name: "Rockies Venture Fund"
+url: "http://rockiesventurefund.com/"
 stage: launch
 substage: investors
-city: statewide
+city: Denver
 type: investor
-description: An early-stage venture investor rooted in the Rocky Mountain startup community. It backs fast-growing companies in emerging technology, healthcare and life sciences. It also invests in consumer goods and cleantech.
+description: "An early-stage venture investor rooted in the Rocky Mountain startup community. It backs fast-growing companies in emerging technology, healthcare and life sciences. It also invests in consumer goods and cleantech."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1415 Park Avenue West, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://rockiesventurefund.com/"

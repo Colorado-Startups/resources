@@ -1,13 +1,17 @@
 id: the-colorado-sun
-name: The Colorado Sun
-url: https://coloradosun.com/category/news/business/
+name: "The Colorado Sun"
+url: "https://coloradosun.com/category/news/business/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Denver
 type: media
-description: A nonprofit news outlet. It reports on business, the environment and housing. It covers all of Colorado.
+description: "A nonprofit news outlet. It reports on business, the environment and housing. It covers all of Colorado."
 tags:
   - news
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2101 Arapahoe St, Denver, Colorado 80205"
+lat: 39.752609
+lon: -104.989629
+geo_source: "https://coloradosun.com/about-us/"

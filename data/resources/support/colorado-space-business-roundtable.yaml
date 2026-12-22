@@ -1,11 +1,11 @@
 id: colorado-space-business-roundtable
-name: Colorado Space Business Roundtable
-url: https://coloradosbr.org/events/
+name: "Colorado Space Business Roundtable"
+url: "https://coloradosbr.org/events/"
 stage: support
 substage: organizations
-city: Centennial
+city: Aurora
 type: nonprofit
-description: Statewide aerospace supplier, startup, and defense industry alliance hosting regional briefings, workforce forums, and supply-chain networking near Centennial Airport.
+description: "Statewide aerospace supplier, startup, and defense industry alliance hosting regional briefings, workforce forums, and supply-chain networking near Centennial Airport."
 tags:
   - aerospace
   - space
@@ -13,6 +13,9 @@ tags:
   - aero-plateau
 source: cs
 status: active
-last_checked: "2026-12-10"
-
+last_checked: "2026-12-22"
 added: "2026-12-10"
+address: "2851 S Parker Road, Suite 1210, Aurora, Colorado 80014"
+lat: 39.664869
+lon: -104.85971
+geo_source: "https://coloradosbr.org/"

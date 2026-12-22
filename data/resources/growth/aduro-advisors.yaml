@@ -14,3 +14,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "2420 17th St, Suite 240, Denver, Colorado 80202"
+lat: 39.758391
+lon: -105.00706
+geo_source: "https://opengovco.com/business/20171663417"

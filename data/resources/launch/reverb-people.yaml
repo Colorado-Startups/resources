@@ -1,13 +1,17 @@
 id: reverb-people
-name: Reverb People
-url: https://reverbpeople.com/
+name: "Reverb People"
+url: "https://reverbpeople.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: An HR consulting firm in Denver. It offers fractional HR, leadership development and coaching. It serves startups and growing companies.
+description: "An HR consulting firm in Denver. It offers fractional HR, leadership development and coaching. It serves startups and growing companies."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1500 N Grant St, Ste R, Denver, Colorado 80203"
+lat: 39.740102
+lon: -104.983509
+geo_source: "https://coloradononprofits.org/member-resources/professional-services-directory/reverb/"

@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "5675 South Academy Boulevard, Colorado Springs, Colorado 80906"
+lat: 38.765381
+lon: -104.784796
+geo_source: "https://www.pikespeak.edu/"

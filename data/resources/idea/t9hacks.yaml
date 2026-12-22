@@ -1,13 +1,17 @@
 id: t9hacks
 name: T9Hacks
-url: https://t9hacks.org/
+url: "https://t9hacks.org/"
 stage: idea
 substage: validate
 city: Boulder
 type: event
-description: A free hackathon for women, non-binary and other underrepresented college students. It is for students in engineering and tech.
+description: "A free hackathon for women, non-binary and other underrepresented college students. It is for students in engineering and tech."
 tags:
   - hackathon
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1125 18th St, Boulder, Colorado 80309"
+lat: 40.007554
+lon: -105.269918
+geo_source: "https://www.colorado.edu/atlas/"

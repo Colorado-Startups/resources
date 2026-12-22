@@ -1,13 +1,17 @@
 id: microsoft
 name: Microsoft
-url: https://www.microsoft.com/
+url: "https://www.microsoft.com/"
 stage: support
 substage: organizations
 city: Denver
 type: other
-description: Windows, Azure cloud, security tools and Xbox. The products are for consumers, businesses, schools and developers. The company has an office in Denver.
+description: "Windows, Azure cloud, security tools and Xbox. The products are for consumers, businesses, schools and developers. The company has an office in Denver."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "7595 Technology Way, Suite 400, Denver, Colorado 80237"
+lat: 39.631451
+lon: -104.901082
+geo_source: "https://www.clearlyrated.com/b2b-software/co-usa/denver-co/microsoft-denver-co"

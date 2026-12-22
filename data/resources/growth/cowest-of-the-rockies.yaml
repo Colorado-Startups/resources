@@ -1,13 +1,17 @@
 id: cowest-of-the-rockies
-name: CoWest of the Rockies
-url: http://www.cowestoftherockies.com/
+name: "CoWest of the Rockies"
+url: "http://www.cowestoftherockies.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A Denver insurance broker. It finds coverage for businesses. It finds workers' compensation and surety bonds. It finds cyber, liability and trucking.
+description: "A Denver insurance broker. It finds coverage for businesses. It finds workers' compensation and surety bonds. It finds cyber, liability and trucking."
 tags:
   - insurance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3290 S. Holly Street, Denver, Colorado 80222"
+lat: 39.656593
+lon: -104.922875
+geo_source: "https://www.cowest.com/denver-locations"

@@ -1,13 +1,17 @@
 id: google
 name: Google
-url: https://www.google.com/
+url: "https://www.google.com/"
 stage: support
 substage: organizations
 city: Boulder
 type: other
-description: Search engine and apps such as Gmail, plus advertising and business tools, with an office in Boulder.
+description: "Search engine and apps such as Gmail, plus advertising and business tools, with an office in Boulder."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2930 Pearl Street, Boulder, Colorado 80301"
+lat: 40.022943
+lon: -105.254898
+geo_source: "https://about.google/company-info/locations/"

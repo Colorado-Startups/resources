@@ -1,13 +1,17 @@
 id: manna-tree
-name: Manna Tree
-url: https://www.mannatreepartners.com/
+name: "Manna Tree"
+url: "https://www.mannatreepartners.com/"
 stage: growth
 substage: investors
-city: statewide
+city: Denver
 type: investor
-description: An investment firm with a Denver office. It backs consumer health and wellness companies. Its companies modernize the everyday products people use to live longer, healthier lives.
+description: "An investment firm with a Denver office. It backs consumer health and wellness companies. Its companies modernize the everyday products people use to live longer, healthier lives."
 tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1801 Wewatta Street, 11th Floor, Denver, Colorado 80202"
+lat: 39.753275
+lon: -105.002579
+geo_source: "https://www.mannatreepartners.com/"

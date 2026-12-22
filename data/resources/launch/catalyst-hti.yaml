@@ -1,13 +1,17 @@
 id: catalyst-hti
-name: Catalyst HTI
-url: http://catalysthealthtech.com/
+name: "Catalyst HTI"
+url: "http://catalysthealthtech.com/"
 stage: launch
 substage: develop
 city: Denver
 type: incubator
-description: A workspace in Denver's RiNo district. It offers offices, coworking, conference rooms and event space. Startups work alongside larger companies there.
+description: "A workspace in Denver's RiNo district. It offers offices, coworking, conference rooms and event space. Startups work alongside larger companies there."
 tags:
   - incubator
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "3513 Brighton Blvd, Denver, Colorado 80216"
+lat: 39.770502
+lon: -104.978717
+geo_source: "https://rinoartdistrict.org/"

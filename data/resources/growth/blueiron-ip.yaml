@@ -3,7 +3,7 @@ name: "BlueIron IP"
 url: "https://blueironip.com/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Loveland
 type: service-provider
 description: "Non-dilutive patent-collateralized lender and fractional chief intellectual property officer practice serving Colorado technology startups."
 tags:
@@ -14,3 +14,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "201 East 4th St. #106, Loveland, Colorado 80537"
+lat: 40.395524
+lon: -105.074463
+geo_source: "https://blueironip.com/"

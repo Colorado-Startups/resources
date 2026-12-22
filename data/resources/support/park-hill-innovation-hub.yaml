@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "4965 48th Ave, Denver, Colorado 80216"
+lat: 39.783493
+lon: -104.929758
+geo_source: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Economic-Development-Opportunity/Business-Support/Build-Your-Business/Park-Hill-Innovation-Hub"

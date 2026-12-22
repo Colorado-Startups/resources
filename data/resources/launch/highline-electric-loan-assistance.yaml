@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1300 S Interocean, Holyoke, Colorado 80734"
+lat: 40.581093
+lon: -102.302235
+geo_source: "https://www.hea.coop/LoanAssistance"

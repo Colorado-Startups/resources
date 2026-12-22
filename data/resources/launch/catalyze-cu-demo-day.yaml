@@ -1,14 +1,18 @@
 id: catalyze-cu-demo-day
-name: Catalyze CU Demo Day
-url: https://www.colorado.edu/engineering/2019/08/27/catalyze-cu-demo-day-2019-showcases-startups
+name: "Catalyze CU Demo Day"
+url: "https://www.colorado.edu/engineering/2019/08/27/catalyze-cu-demo-day-2019-showcases-startups"
 stage: launch
 substage: develop
 city: Boulder
 type: event
-description: Pitch event or demo day in Boulder.
+description: "Pitch event or demo day in Boulder."
 tags:
   - pitch
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "1595 Pleasant St, Boulder, Colorado 80309"
+lat: 40.00999
+lon: -105.272764
+geo_source: "https://calendar.colorado.edu/event/catalyze_cu_demo_day"

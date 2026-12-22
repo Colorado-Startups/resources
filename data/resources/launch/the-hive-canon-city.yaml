@@ -3,7 +3,7 @@ name: "The Hive"
 url: "https://www.thehivecanoncity.com/"
 stage: launch
 substage: develop
-city: Canon City
+city: "Canon City"
 type: coworking
 description: "Downtown coworking workspace in Canon City, Colorado supporting rural founders, freelancers and small businesses in Fremont County."
 tags:
@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "729 Main Street, Canon City, Colorado 81212"
+lat: 38.442009
+lon: -105.237756
+geo_source: "https://www.thehivecanoncity.com/"

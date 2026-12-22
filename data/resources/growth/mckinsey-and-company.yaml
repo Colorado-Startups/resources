@@ -1,13 +1,17 @@
 id: mckinsey-and-company
-name: McKinsey & Company
-url: https://www.mckinsey.com/
+name: "McKinsey & Company"
+url: "https://www.mckinsey.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A management consulting firm in Denver.
+description: "A management consulting firm in Denver."
 tags:
   - consulting
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "1800 Larimer Street, Suite 2200, Denver, Colorado 80202"
+lat: 39.751085
+lon: -104.99492
+geo_source: "https://www.mckinsey.com/us/denver"

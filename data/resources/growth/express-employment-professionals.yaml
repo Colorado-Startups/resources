@@ -1,13 +1,17 @@
 id: express-employment-professionals
-name: Express Employment Professionals
-url: https://www.expresspros.com/ColoradoSpringsCO
+name: "Express Employment Professionals"
+url: "https://www.expresspros.com/ColoradoSpringsCO"
 stage: growth
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: service-provider
-description: A staffing agency in Colorado Springs. It places job seekers in temporary and full-time office, light industrial and skilled trade roles.
+description: "A staffing agency in Colorado Springs. It places job seekers in temporary and full-time office, light industrial and skilled trade roles."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1234 East Woodmen Road, Suite 110, Colorado Springs, Colorado 80916"
+lat: 38.93324
+lon: -104.802376
+geo_source: "https://www.expresspros.com/ColoradoSpringsCO/"

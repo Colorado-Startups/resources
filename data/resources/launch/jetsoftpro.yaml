@@ -1,13 +1,17 @@
 id: jetsoftpro
 name: JetSoftPro
-url: https://jetsoftpro.com/
+url: "https://jetsoftpro.com/"
 stage: launch
 substage: service-providers
-city: Denver
+city: Westminster
 type: service-provider
-description: A software engineering firm. It builds new products, modernizes platforms and automates workflows. Its clients are enterprises, small businesses and startups.
+description: "A software engineering firm. It builds new products, modernizes platforms and automates workflows. Its clients are enterprises, small businesses and startups."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2831 W. 114th Ct, Westminster, Colorado 80234"
+lat: 39.903894
+lon: -105.022277
+geo_source: "https://jetsoftpro.com/contact-us"

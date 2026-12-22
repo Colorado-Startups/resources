@@ -10,4 +10,8 @@ tags:
   - banking
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1200 17th Street, 16th Floor, Denver, Colorado 80202"
+lat: 39.749459
+lon: -104.995438
+geo_source: "https://innovation.firstcitizens.com/locations/us/colorado/denver"

@@ -15,4 +15,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "4430 South Adams County Parkway, Brighton, Colorado 80601"
+lat: 39.923988
+lon: -104.816653
 geo_source: "https://chooseadams.org/contact-us/"

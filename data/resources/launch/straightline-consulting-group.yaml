@@ -1,13 +1,17 @@
 id: straightline-consulting-group
-name: Straightline Consulting Group
-url: https://www.straightline.consulting/
+name: "Straightline Consulting Group"
+url: "https://www.straightline.consulting/"
 stage: launch
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: service-provider
-description: A Colorado Springs consulting firm. It builds repeatable hiring systems for owner-led companies, alongside planning and culture work.
+description: "A Colorado Springs consulting firm. It builds repeatable hiring systems for owner-led companies, alongside planning and culture work."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "60 Briarcrest Place, Colorado Springs, Colorado 80906"
+lat: 38.786193
+lon: -104.826172
+geo_source: "https://www.predictiveindex.com/partner/straightline-consulting/"

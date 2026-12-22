@@ -1,13 +1,17 @@
 id: comerica
 name: Comerica
-url: https://www.comerica.com/business/industry-solutions/technology.html
+url: "https://www.comerica.com/business/industry-solutions/technology.html"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A national bank or business banking service in Denver.
+description: "A national bank or business banking service in Denver."
 tags:
   - banking
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "999 18th Street, Suite 1530 South, Denver, Colorado 80202"
+lat: 39.749063
+lon: -104.992293
+geo_source: "https://coloradocompaniestowatch.org/buy-colorado/listing/7pg9q/"

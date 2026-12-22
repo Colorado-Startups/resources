@@ -1,14 +1,18 @@
 id: hilltop-venture-partners
-name: Hilltop Venture Partners
-url: https://hilltopventurepartners.com/
+name: "Hilltop Venture Partners"
+url: "https://hilltopventurepartners.com/"
 stage: launch
 substage: investors
 city: Denver
 type: investor
-description: Seed-stage venture capital firm in Denver.
+description: "Seed-stage venture capital firm in Denver."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "600 South Cherry Street, Suite 1125, Denver, Colorado 80246"
+lat: 39.706133
+lon: -104.933324
+geo_source: "https://www.cbinsights.com/investor/hilltop-venture-partners"

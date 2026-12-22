@@ -3,11 +3,15 @@ name: "WorkSimplr & Jodi McPherson"
 url: "https://worksimplr.vercel.app/"
 stage: launch
 substage: service-providers
-city: Boulder
+city: "Castle Rock"
 type: service-provider
 description: "Human resources and hiring services in Boulder. Listed in the Ecosystem Canvas for founders at the launch stage."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "2318 Fairway Wood Circle, Castle Rock, Colorado 80109"
+lat: 39.388767
+lon: -104.884977
+geo_source: "https://worksimplr.vercel.app/terms"

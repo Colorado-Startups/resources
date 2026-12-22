@@ -15,3 +15,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "135 Burnett Dr, Unit 1, Durango, Colorado 81301"
+lat: 37.27269
+lon: -107.891126
+geo_source: "https://region9edd.org/"

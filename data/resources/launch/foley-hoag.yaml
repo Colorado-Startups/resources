@@ -1,13 +1,17 @@
 id: foley-hoag
-name: Foley Hoag
-url: https://foleyhoag.com/home/
+name: "Foley Hoag"
+url: "https://foleyhoag.com/home/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A law firm with a venture capital and emerging company practice. It also offers corporate, intellectual property and regulatory services.
+description: "A law firm with a venture capital and emerging company practice. It also offers corporate, intellectual property and regulatory services."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1331 17th Street, Suite 600, Denver, Colorado 80202"
+lat: 39.750635
+lon: -104.996727
+geo_source: "https://foleyhoag.com/locations/"

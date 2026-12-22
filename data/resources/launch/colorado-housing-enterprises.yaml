@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "7305 Lowell Blvd. Suite 200, Westminster, Colorado 80030"
+lat: 39.829461
+lon: -105.034409
+geo_source: "https://www.crhdc.org/Services/Lending/"

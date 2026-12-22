@@ -1,13 +1,17 @@
 id: truespace
 name: TrueSpace
-url: https://www.truespace.com/
+url: "https://www.truespace.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: accelerator
-description: A company whose Vixa score measures how durable a small or midsize business is. It lets founders prove what they built. Lenders and investors can see it.
+description: "A company whose Vixa score measures how durable a small or midsize business is. It lets founders prove what they built. Lenders and investors can see it."
 tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "4600 S Ulster St, Denver, Colorado 80237"
+lat: 39.631532
+lon: -104.896823
+geo_source: "https://www.truespace.com/"

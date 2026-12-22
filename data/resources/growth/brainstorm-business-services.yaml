@@ -1,13 +1,17 @@
 id: brainstorm-business-services
-name: Brainstorm Business Services
-url: https://www.brainstormbiz.biz/what-we-do
+name: "Brainstorm Business Services"
+url: "https://www.brainstormbiz.biz/what-we-do"
 stage: growth
 substage: service-providers
-city: statewide
+city: Boulder
 type: service-provider
-description: A remote bookkeeping company. It offers payroll and cash flow consulting for businesses. It has an office in Colorado.
+description: "A remote bookkeeping company. It offers payroll and cash flow consulting for businesses. It has an office in Colorado."
 tags:
   - accounting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1434 Spruce Street, Suite 100, Boulder, Colorado 80302"
+lat: 40.019488
+lon: -105.27721
+geo_source: "https://www.brainstormbiz.biz/what-we-do"

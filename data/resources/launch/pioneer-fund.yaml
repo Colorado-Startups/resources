@@ -1,14 +1,18 @@
 id: pioneer-fund
-name: Pioneer Fund
-url: https://pioneerfundcos.com/
+name: "Pioneer Fund"
+url: "https://pioneerfundcos.com/"
 stage: launch
 substage: investors
-city: Colorado Springs
+city: "Colorado Springs"
 type: investor
-description: A Colorado Springs private equity investor. It buys into established small and mid-sized businesses in the Pikes Peak Region. It focuses on job creation and economic impact.
+description: "A Colorado Springs private equity investor. It buys into established small and mid-sized businesses in the Pikes Peak Region. It focuses on job creation and economic impact."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "415 North Tejon Street, Colorado Springs, Colorado 80903"
+lat: 38.839776
+lon: -104.823118
+geo_source: "https://pitchbook.com/profiles/investor/178737-31"

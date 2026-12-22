@@ -14,4 +14,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "822 7th Street, Suite 550, Greeley, Colorado 80631"
+lat: 40.425785
+lon: -104.691249
 geo_source: "https://upstatecolorado.org/contact/"

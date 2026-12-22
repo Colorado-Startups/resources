@@ -1,13 +1,17 @@
 id: tedx-boulder
-name: TEDx Boulder
-url: https://tedxboulder.com/
+name: "TEDx Boulder"
+url: "https://tedxboulder.com/"
 stage: idea
 substage: educate
 city: Boulder
 type: event
-description: An annual community talks event in Boulder. Locals can speak, sponsor or volunteer.
+description: "An annual community talks event in Boulder. Locals can speak, sponsor or volunteer."
 tags:
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1535 Spruce St, Boulder, Colorado 80302"
+lat: 40.019872
+lon: -105.275943
+geo_source: "https://tedxboulder.com/become-a-speaker"

@@ -1,13 +1,17 @@
 id: hrx-services
-name: HRx Services
-url: https://www.hrxservices.com/
+name: "HRx Services"
+url: "https://www.hrxservices.com/"
 stage: growth
 substage: service-providers
-city: Fort Collins
+city: Greeley
 type: service-provider
-description: A Fort Collins HR consulting company. It advises on strategy, compliance and support. It offers an HR audit and monthly service options.
+description: "A Fort Collins HR consulting company. It advises on strategy, compliance and support. It offers an HR audit and monthly service options."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1919 65th Avenue, Unit A, Greeley, Colorado 80634"
+lat: 40.408162
+lon: -104.784645
+geo_source: "https://www.enigma.com/directory/co/all-cities/human-resource-consulting/"

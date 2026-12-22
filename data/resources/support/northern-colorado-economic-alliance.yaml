@@ -14,4 +14,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "1615 Foxtrail Drive, Suite 130, Loveland, Colorado 80538"
+lat: 40.409274
+lon: -105.001863
 geo_source: "https://www.northerncolorado.co/contact-us/"

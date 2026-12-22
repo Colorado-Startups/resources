@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1536 Wynkoop St, Suite 100, Denver, Colorado 80202"
+lat: 39.751275
+lon: -105.001609
+geo_source: "https://www.thealliancecenter.org/"

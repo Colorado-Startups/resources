@@ -1,13 +1,17 @@
 id: energize-colorado
-name: Energize Colorado
-url: https://energizecolorado.com/
+name: "Energize Colorado"
+url: "https://energizecolorado.com/"
 stage: support
 substage: organizations
-city: statewide
+city: Boulder
 type: nonprofit
-description: A group that offers lending, resources and advising. It serves small businesses across Colorado, from coffee shops to child care providers. Its work includes the PEAK Program.
+description: "A group that offers lending, resources and advising. It serves small businesses across Colorado, from coffee shops to child care providers. Its work includes the PEAK Program."
 tags:
   - nonprofit
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "340 Dewey Avenue, Boulder, Colorado 80304"
+lat: 40.023609
+lon: -105.292109
+geo_source: "https://energizecolorado.com/privacy-policy/"

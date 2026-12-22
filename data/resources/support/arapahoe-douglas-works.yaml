@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "6974 S. Lima St., Centennial, Colorado 80112"
+lat: 39.592022
+lon: -104.857147
+geo_source: "https://www.adworks.org/"

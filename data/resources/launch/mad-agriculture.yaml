@@ -14,3 +14,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "728 Pearl Street, Boulder, Colorado 80302"
+lat: 40.016562
+lon: -105.286104
+geo_source: "https://madagriculture.org/about/contact"

@@ -1,13 +1,17 @@
 id: blackstone-entrepreneurs-network
-name: Blackstone Entrepreneurs Network
-url: https://www.bencolorado.org/
+name: "Blackstone Entrepreneurs Network"
+url: "https://www.bencolorado.org/"
 stage: idea
 substage: validate
-city: statewide
+city: Denver
 type: community
-description: Now BEN Colorado (Bridge Entrepreneurs Network). Matches growth-minded founders with advisors through its Signature Program, Denver ScaleUp Network, Inclusive Impact Catalyst and Rural Reach.
+description: "Now BEN Colorado (Bridge Entrepreneurs Network). Matches growth-minded founders with advisors through its Signature Program, Denver ScaleUp Network, Inclusive Impact Catalyst and Rural Reach."
 tags:
   - team
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "3513 Brighton Blvd, Suite 471, Denver, Colorado 80216"
+lat: 39.770502
+lon: -104.978717
+geo_source: "https://www.bencolorado.org/"

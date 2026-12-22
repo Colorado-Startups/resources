@@ -10,4 +10,8 @@ tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "2000 S Colorado Blvd, Suite 2000-1048, Denver, Colorado 80222"
+lat: 39.680262
+lon: -104.940578
+geo_source: "https://itrate.co/company/volare"

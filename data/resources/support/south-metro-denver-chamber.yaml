@@ -1,11 +1,11 @@
 id: south-metro-denver-chamber
-name: South Metro Denver Chamber
-url: https://www.bestchamber.com/
+name: "South Metro Denver Chamber"
+url: "https://www.bestchamber.com/"
 stage: support
 substage: organizations
-city: Centennial
+city: "Lone Tree"
 type: nonprofit
-description: Business chamber and founder networking hub serving Centennial, Littleton, Lone Tree, and Englewood companies along the southern aerospace and technology corridor.
+description: "Business chamber and founder networking hub serving Centennial, Littleton, Lone Tree, and Englewood companies along the southern aerospace and technology corridor."
 tags:
   - chamber
   - networking
@@ -13,6 +13,9 @@ tags:
   - aero-plateau
 source: cs
 status: active
-last_checked: "2026-12-10"
-
+last_checked: "2026-12-22"
 added: "2026-12-10"
+address: "9220 Kimmer Drive, Lone Tree, Colorado 80124"
+lat: 39.552539
+lon: -104.882154
+geo_source: "https://www.bestchamber.com/"

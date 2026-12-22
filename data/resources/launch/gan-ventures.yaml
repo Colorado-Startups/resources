@@ -1,14 +1,18 @@
 id: gan-ventures
-name: GAN Ventures
-url: https://www.gan.co/engage/ventures/
+name: "GAN Ventures"
+url: "https://www.gan.co/engage/ventures/"
 stage: launch
 substage: investors
-city: statewide
+city: Denver
 type: investor
-description: A seed-stage venture capital firm.
+description: "A seed-stage venture capital firm."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "1031 33rd St, Denver, Colorado 80205"
+lat: 39.763344
+lon: -104.974519
+geo_source: "https://www.gan.co/engage/ventures/"

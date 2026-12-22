@@ -1,13 +1,17 @@
 id: rubicon-law
-name: Rubicon Law
-url: http://www.rubiconlaw.com/
+name: "Rubicon Law"
+url: "http://www.rubiconlaw.com/"
 stage: launch
 substage: service-providers
-city: Denver
+city: "Greenwood Village"
 type: service-provider
-description: A Denver law firm. It advises founders and high-growth companies. It covers formation, fundraising, IP and governance. It also offers fractional general counsel.
+description: "A Denver law firm. It advises founders and high-growth companies. It covers formation, fundraising, IP and governance. It also offers fractional general counsel."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "6635 S. Dayton St., Ste. 310, Greenwood Village, Colorado 80111"
+lat: 39.597015
+lon: -104.876251
+geo_source: "https://www.rubiconlaw.com/contact"

@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "6 Garden Center, Broomfield, Colorado 80020"
+lat: 39.923324
+lon: -105.08767
+geo_source: "https://www.broomfield.org/2749/inventHQ-Makerspace"

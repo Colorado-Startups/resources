@@ -1,13 +1,17 @@
 id: wise-ape
-name: WISE APE
-url: https://www.wise-ape.com/
+name: "WISE APE"
+url: "https://www.wise-ape.com/"
 stage: launch
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: service-provider
-description: A Fort Collins brand strategy firm. It helps founders and small businesses with positioning, messaging, investor decks and websites.
+description: "A Fort Collins brand strategy firm. It helps founders and small businesses with positioning, messaging, investor decks and websites."
 tags:
   - marketing
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "342 W Douglas Rd, Fort Collins, Colorado 80524"
+lat: 40.639826
+lon: -105.080793
+geo_source: "https://onstagepublications.com/bio/LNC-7052"

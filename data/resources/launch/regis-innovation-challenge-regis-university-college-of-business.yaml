@@ -1,14 +1,18 @@
 id: regis-innovation-challenge-regis-university-college-of-business
-name: Regis Innovation Challenge (Regis University, College of Business)
-url: https://www.regisinnovationchallenge.com/
+name: "Regis Innovation Challenge (Regis University, College of Business)"
+url: "https://www.regisinnovationchallenge.com/"
 stage: launch
 substage: develop
-city: statewide
+city: Denver
 type: event
-description: A competition at Regis University for business ideas. Students, alumni and community innovators pitch to judges. Entrants compete for a grand prize.
+description: "A competition at Regis University for business ideas. Students, alumni and community innovators pitch to judges. Entrants compete for a grand prize."
 tags:
   - investors
   - networking
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3333 Regis Blvd, Denver, Colorado 80221"
+lat: 39.787582
+lon: -105.031618
+geo_source: "https://regisinnovationchallenge.com/"

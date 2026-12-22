@@ -1,13 +1,17 @@
 id: hanning-law
-name: Hanning Law
-url: https://www.thatdamnlawyer.com/
+name: "Hanning Law"
+url: "https://www.thatdamnlawyer.com/"
 stage: launch
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: service-provider
-description: A Fort Collins law firm. It helps startups and business owners with formation, contracts, trademarks, copyrights and estate planning.
+description: "A Fort Collins law firm. It helps startups and business owners with formation, contracts, trademarks, copyrights and estate planning."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2707 Antelope Rd, Fort Collins, Colorado 80525"
+lat: 40.537001
+lon: -105.028055
+geo_source: "https://wiredlawyers.com/attorney/colorado/fort-collins/brian-h-hanning"

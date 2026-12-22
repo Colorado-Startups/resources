@@ -1,5 +1,5 @@
 id: coventure
-name: "COVENTURE"
+name: COVENTURE
 url: "https://coventure.io/"
 stage: launch
 substage: develop
@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "201 Main Street, Carbondale, Colorado 81623"
+lat: 39.400587
+lon: -107.208699
+geo_source: "https://coventure.io/"

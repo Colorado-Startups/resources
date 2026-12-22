@@ -15,3 +15,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "322 S. Cascade Avenue, Colorado Springs, Colorado 80903"
+lat: 38.829307
+lon: -104.825637
+geo_source: "https://www.businesslending1.com/"

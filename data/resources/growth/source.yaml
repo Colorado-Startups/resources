@@ -1,12 +1,16 @@
 id: source
 name: Source
-url: https://sourceot.com/
+url: "https://sourceot.com/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Golden
 type: service-provider
-description: A Colorado supplier for businesses. It sells office supplies and furniture. It also sells breakroom products, copiers, printers and custom printing.
-tags: []
+description: "A Colorado supplier for businesses. It sells office supplies and furniture. It also sells breakroom products, copiers, printers and custom printing."
+tags:
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "13350 W 43rd Drive, Golden, Colorado 80403"
+lat: 39.775425
+lon: -105.152259
+geo_source: "https://sourceot.com/contact-us/"

@@ -3,7 +3,7 @@ name: "Steamboat Social Club"
 url: "https://www.steamboatsocialclub.com/"
 stage: launch
 substage: develop
-city: Steamboat Springs
+city: "Steamboat Springs"
 type: coworking
 description: "Collaborative coworking workspace in downtown Steamboat Springs, Colorado serving local entrepreneurs, remote workers and small teams."
 tags:
@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1103 Lincoln Avenue, Steamboat Springs, Colorado 80487"
+lat: 40.488959
+lon: -106.839535
+geo_source: "https://www.steamboatsocialclub.com/"

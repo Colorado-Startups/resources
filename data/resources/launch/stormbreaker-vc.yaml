@@ -14,3 +14,7 @@ source: caruso-ventures
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "6870 W 52nd Avenue, Suite 210, Arvada, Colorado 80002"
+lat: 39.791001
+lon: -105.073302
+geo_source: "https://www.sec.gov/Archives/edgar/data/2001903/000200190323000002/xslFormDX01/primary_doc.xml"

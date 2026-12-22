@@ -10,4 +10,8 @@ tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1415 Park Avenue West, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://www.rockiesventureclub.org/hyper"

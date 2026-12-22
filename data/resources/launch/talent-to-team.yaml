@@ -1,15 +1,19 @@
 id: talent-to-team
-name: Talent to Team
-url: https://www.talenttoteam.com/
+name: "Talent to Team"
+url: "https://www.talenttoteam.com/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Boulder
 type: service-provider
-description: An outsourced HR firm in Boulder. It offers people strategy, recruiting and HR operations. It serves startups and growing businesses.
+description: "An outsourced HR firm in Boulder. It offers people strategy, recruiting and HR operations. It serves startups and growing businesses."
 tags:
   - hiring
   - boulder
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1601 29th Street, Boulder, Colorado 80301"
+lat: 40.014757
+lon: -105.256137
+geo_source: "https://www.talenttoteam.com/"

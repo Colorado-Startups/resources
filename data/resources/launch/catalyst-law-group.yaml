@@ -1,15 +1,19 @@
 id: catalyst-law-group
-name: Catalyst Law Group
-url: https://catalyst.law/
+name: "Catalyst Law Group"
+url: "https://catalyst.law/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Boulder
 type: service-provider
-description: A law firm in Boulder and Denver. It helps startups and founders with formation, venture financing, technology deals and exits.
+description: "A law firm in Boulder and Denver. It helps startups and founders with formation, venture financing, technology deals and exits."
 tags:
   - legal
   - boulder
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "4845 Pearl East Cir, Suite 118 PMB 68599, Boulder, Colorado 80301"
+lat: 40.021253
+lon: -105.239681
+geo_source: "https://catalyst.law/contact"

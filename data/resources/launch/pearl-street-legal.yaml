@@ -1,13 +1,17 @@
 id: pearl-street-legal
-name: Pearl Street Legal
-url: https://www.psllawgroup.com/
+name: "Pearl Street Legal"
+url: "https://www.psllawgroup.com/"
 stage: launch
 substage: service-providers
 city: Boulder
 type: service-provider
-description: Law firm in Boulder.
+description: "Law firm in Boulder."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "1209 Pearl Street, Unit 1, Boulder, Colorado 80302"
+lat: 40.018002
+lon: -105.279846
+geo_source: "https://www.sec.gov/Archives/edgar/data/1054102/000149315222025265/ex10-1.htm"

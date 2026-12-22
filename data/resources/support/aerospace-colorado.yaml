@@ -1,11 +1,11 @@
 id: aerospace-colorado
-name: Aerospace Colorado
-url: https://aerospacecolorado.org/
+name: "Aerospace Colorado"
+url: "https://aerospacecolorado.org/"
 stage: support
 substage: organizations
-city: Lone Tree
+city: Denver
 type: nonprofit
-description: Industry advocacy, ecosystem reports, and aerospace company directory representing spaceflight, aviation, and orbital hardware builders across southern Denver metro and statewide Colorado.
+description: "Industry advocacy, ecosystem reports, and aerospace company directory representing spaceflight, aviation, and orbital hardware builders across southern Denver metro and statewide Colorado."
 tags:
   - aerospace
   - space
@@ -13,6 +13,9 @@ tags:
   - aero-plateau
 source: cs
 status: active
-last_checked: "2026-12-10"
-
+last_checked: "2026-12-22"
 added: "2026-12-10"
+address: "1445 Market Street, Denver, Colorado 80202"
+lat: 39.748457
+lon: -105.000203
+geo_source: "https://www.metrodenver.org/"

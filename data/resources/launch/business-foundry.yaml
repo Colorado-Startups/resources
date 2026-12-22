@@ -13,3 +13,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "9044 Forsstrom Drive, Lone Tree, Colorado 80124"
+lat: 39.551551
+lon: -104.88405
+geo_source: "https://businessfoundry.com/"

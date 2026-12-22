@@ -1,13 +1,17 @@
 id: nod-law
-name: NOD Law
-url: https://www.nod-law.com/
+name: "NOD Law"
+url: "https://www.nod-law.com/"
 stage: launch
 substage: service-providers
-city: Boulder
+city: Louisville
 type: service-provider
-description: A Boulder-area intellectual property firm. It handles patents. It also handles trademarks and trade secrets. Its clients are innovators in software, hardware and AI.
+description: "A Boulder-area intellectual property firm. It handles patents. It also handles trademarks and trade secrets. Its clients are innovators in software, hardware and AI."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "726 Front Street, Suite 220, Louisville, Colorado 80027"
+lat: 39.977122
+lon: -105.130709
+geo_source: "https://www.nod-law.com/"

@@ -1,13 +1,17 @@
 id: score-denver
-name: SCORE Denver
-url: https://denver.score.org/
+name: "SCORE Denver"
+url: "https://denver.score.org/"
 stage: idea
 substage: educate
 city: Denver
 type: education
-description: A SCORE chapter for Metro Denver, Northern Colorado and southeast Wyoming. It offers free, confidential business mentoring. It also has free or low-cost workshops. Both are for entrepreneurs and small business owners.
+description: "A SCORE chapter for Metro Denver, Northern Colorado and southeast Wyoming. It offers free, confidential business mentoring. It also has free or low-cost workshops. Both are for entrepreneurs and small business owners."
 tags:
   - skills
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "721 19th Street, Room 426, Denver, Colorado 80202"
+lat: 39.748181
+lon: -104.988729
+geo_source: "https://www.score.org/co/denver-wy/"

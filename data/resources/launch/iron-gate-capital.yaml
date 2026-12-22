@@ -1,15 +1,19 @@
 id: iron-gate-capital
-name: Iron Gate Capital
-url: https://irongatecapital.com/
+name: "Iron Gate Capital"
+url: "https://irongatecapital.com/"
 stage: launch
 substage: investors
-city: Boulder
+city: Denver
 type: investor
-description: An investment consortium. It offers deal-by-deal access across stages, sectors and asset classes.
+description: "An investment consortium. It offers deal-by-deal access across stages, sectors and asset classes."
 tags:
   - seed
   - venture-capital
   - b2b
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1705 17th St, Suite 100, Denver, Colorado 80202"
+lat: 39.753885
+lon: -104.999216
+geo_source: "https://irongatecapital.com/contact"

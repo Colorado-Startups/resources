@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "3000 Lawrence St, Denver, Colorado 80205"
+lat: 39.761613
+lon: -104.979525
+geo_source: "https://www.meetup.com/1-million-cups-denver/"

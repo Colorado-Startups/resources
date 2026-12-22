@@ -1,13 +1,17 @@
 id: mergelane
 name: MergeLane
-url: https://www.mergelane.com/
+url: "https://www.mergelane.com/"
 stage: growth
 substage: investors
 city: Boulder
 type: investor
-description: Venture fund investing in startups that have a woman in leadership.
+description: "Venture fund investing in startups that have a woman in leadership."
 tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "340 18th Street, Suite 100, Boulder, Colorado 80302"
+lat: 39.996619
+lon: -105.269946
+geo_source: "https://pitchbook.com/profiles/investor/102197-62"

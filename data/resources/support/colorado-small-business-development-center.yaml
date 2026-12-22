@@ -3,11 +3,15 @@ name: "Colorado Small Business Development Center"
 url: "https://sbdc.colorado.gov/"
 stage: support
 substage: organizations
-city: statewide
+city: Denver
 type: government
 description: "Statewide business support program or office. Listed in the Ecosystem Canvas as support for founders at any stage."
 tags:
   - economic-development
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1600 Broadway, Suite 2500, Denver, Colorado 80202"
+lat: 39.74201
+lon: -104.987337
+geo_source: "https://sbdc.colorado.gov/"

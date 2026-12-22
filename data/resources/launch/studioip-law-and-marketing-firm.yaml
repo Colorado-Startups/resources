@@ -1,13 +1,17 @@
 id: studioip-law-and-marketing-firm
-name: StudioIP Law & Marketing Firm
-url: https://www.studioip.com/
+name: "StudioIP Law & Marketing Firm"
+url: "https://www.studioip.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A law firm and creative agency in Denver. It takes founders' brands from first idea through IP protection and enforcement.
+description: "A law firm and creative agency in Denver. It takes founders' brands from first idea through IP protection and enforcement."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3000 Lawrence St, Denver, Colorado 80205"
+lat: 39.761613
+lon: -104.979525
+geo_source: "https://www.bbb.org/us/co/denver/profile/attorneys-lawyers/studioip-1296-1000174398"

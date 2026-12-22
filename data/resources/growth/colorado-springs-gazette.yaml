@@ -1,13 +1,17 @@
 id: colorado-springs-gazette
-name: Colorado Springs Gazette
-url: https://gazette.com/business/
+name: "Colorado Springs Gazette"
+url: "https://gazette.com/business/"
 stage: growth
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: media
-description: A Colorado Springs newspaper. It has a business section. It covers the economy, jobs, real estate and Front Range companies.
+description: "A Colorado Springs newspaper. It has a business section. It covers the economy, jobs, real estate and Front Range companies."
 tags:
   - news
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "30 E. Pikes Peak Avenue, Suite #100, Colorado Springs, Colorado 80903"
+lat: 38.83391
+lon: -104.824933
+geo_source: "https://gazette.com/contact/"

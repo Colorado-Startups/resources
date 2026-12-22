@@ -1,14 +1,18 @@
 id: next-wave-impact
-name: Next Wave Impact
-url: https://nextwaveimpact.com/
+name: "Next Wave Impact"
+url: "https://nextwaveimpact.com/"
 stage: launch
 substage: develop
 city: Denver
 type: event
-description: An angel group. It trains diverse new investors through a learning-by-doing fund. It also backs high-growth impact companies.
+description: "An angel group. It trains diverse new investors through a learning-by-doing fund. It also backs high-growth impact companies."
 tags:
   - investors
   - networking
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1031 33rd St, Suite 100, Denver, Colorado 80205"
+lat: 39.763344
+lon: -104.974519
+geo_source: "https://www.privateequityinternational.com/institution-profiles/next-wave-impact.html"

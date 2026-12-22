@@ -1,13 +1,17 @@
 id: technical-integrity
-name: Technical Integrity
-url: https://technicalintegrity.com/
+name: "Technical Integrity"
+url: "https://technicalintegrity.com/"
 stage: launch
 substage: service-providers
 city: Boulder
 type: service-provider
-description: A Boulder executive search firm. It builds engineering, product and sales teams for high-growth startups and enterprises.
+description: "A Boulder executive search firm. It builds engineering, product and sales teams for high-growth startups and enterprises."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1877 Broadway, Suite 100, Boulder, Colorado 80302"
+lat: 40.016613
+lon: -105.279601
+geo_source: "https://www.goodfirms.co/company/technical-integrity-llc"

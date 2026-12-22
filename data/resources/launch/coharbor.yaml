@@ -13,3 +13,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "5550 Tech Center Dr, Suite 203, Colorado Springs, Colorado 80919"
+lat: 38.913377
+lon: -104.826485
+geo_source: "https://coharbor.com/"

@@ -1,14 +1,18 @@
 id: upslope-ventures
-name: Upslope Ventures
-url: https://www.upslope.vc/
+name: "Upslope Ventures"
+url: "https://www.upslope.vc/"
 stage: launch
 substage: investors
 city: Denver
 type: investor
-description: An early-stage venture fund. It invests in startups nationwide in AI, SaaS, hardware, fintech, aerospace and robotics.
+description: "An early-stage venture fund. It invests in startups nationwide in AI, SaaS, hardware, fintech, aerospace and robotics."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "503 Milwaukee Street, Suite 100, Denver, Colorado 80206"
+lat: 39.724209
+lon: -104.952287
+geo_source: "https://www.bizofco.com/co/upslope-opportunity-llc"

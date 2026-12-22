@@ -18,4 +18,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "1600 Broadway, Suite 2500, Denver, Colorado 80202"
+lat: 39.74201
+lon: -104.987337
 geo_source: "https://sbdc.colorado.gov/center-locations"

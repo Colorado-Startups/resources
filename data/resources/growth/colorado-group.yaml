@@ -1,13 +1,17 @@
 id: colorado-group
-name: Colorado Group
-url: https://www.coloradogroup.com/property-type/office/
+name: "Colorado Group"
+url: "https://www.coloradogroup.com/property-type/office/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Boulder
 type: service-provider
-description: A commercial real estate firm. It brokers office, medical, retail and flex space on the Front Range. It also represents tenants.
+description: "A commercial real estate firm. It brokers office, medical, retail and flex space on the Front Range. It also represents tenants."
 tags:
   - real-estate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3101 Iris Ave, Suite 240, Boulder, Colorado 80301"
+lat: 40.036523
+lon: -105.250297
+geo_source: "https://www.coloradogroup.com/company/contact-us-colorado-group-boulder-co/"

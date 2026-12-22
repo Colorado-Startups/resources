@@ -15,4 +15,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "15151 E. Alameda Parkway, #2300, Aurora, Colorado 80012"
+lat: 39.709006
+lon: -104.814013
 geo_source: "https://sbdc.colorado.gov/center-locations"

@@ -1,13 +1,17 @@
 id: armstrong-teasdale-llp
-name: Armstrong Teasdale LLP
-url: https://www.armstrongteasdale.com/office-locations/denver-co/
+name: "Armstrong Teasdale LLP"
+url: "https://www.armstrongteasdale.com/office-locations/denver-co/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A law firm in Denver with an Emerging Companies practice. It also handles corporate, intellectual property and tax work.
+description: "A law firm in Denver with an Emerging Companies practice. It also handles corporate, intellectual property and tax work."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "4600 South Syracuse Street, Suite 1400, Denver, Colorado 80237"
+lat: 39.629365
+lon: -104.899793
+geo_source: "https://www.armstrongteasdale.com/office-locations/denver-co/"

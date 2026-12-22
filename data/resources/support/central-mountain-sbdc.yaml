@@ -15,4 +15,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "123 G Street, Suite 107, Salida, Colorado 81201"
+lat: 38.53622
+lon: -105.993474
 geo_source: "https://sbdc.colorado.gov/center-locations"

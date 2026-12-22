@@ -1,13 +1,17 @@
 id: wipfli-llp
-name: Wipfli LLP
-url: https://www.wipfli.com/
+name: "Wipfli LLP"
+url: "https://www.wipfli.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: An accounting and advisory firm. It offers audit, tax, outsourced accounting and CFO services. It serves businesses across many industries.
+description: "An accounting and advisory firm. It offers audit, tax, outsourced accounting and CFO services. It serves businesses across many industries."
 tags:
   - finance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3615 Delgany St., Suite 500, Denver, Colorado 80216"
+lat: 39.772104
+lon: -104.97837
+geo_source: "https://www.wipfli.com/about-wipfli/locations"

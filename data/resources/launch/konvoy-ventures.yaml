@@ -1,15 +1,19 @@
 id: konvoy-ventures
-name: Konvoy Ventures
-url: https://konvoy.vc/
+name: "Konvoy Ventures"
+url: "https://konvoy.vc/"
 stage: launch
 substage: investors
 city: Denver
 type: investor
-description: A thesis-driven venture capital firm in Denver. It invests in the technologies and platforms of interactive entertainment, deep tech and critical industries.
+description: "A thesis-driven venture capital firm in Denver. It invests in the technologies and platforms of interactive entertainment, deep tech and critical industries."
 tags:
   - seed
   - venture-capital
   - technology
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1615 Platte Street, Denver, Colorado 80202"
+lat: 39.757597
+lon: -105.007937
+geo_source: "https://www.sec.gov/Archives/edgar/data/1905532/000190553222000001/xslFormDX01/primary_doc.xml"

@@ -1,13 +1,17 @@
 id: monarch-digital
-name: Monarch Digital
-url: https://www.monarchdigital.com/
+name: "Monarch Digital"
+url: "https://www.monarchdigital.com/"
 stage: launch
 substage: service-providers
-city: Colorado Springs
+city: "Colorado Springs"
 type: service-provider
-description: A Colorado Springs web development firm. It builds custom web apps, marketing sites and AI integrations. Its clients are businesses.
+description: "A Colorado Springs web development firm. It builds custom web apps, marketing sites and AI integrations. Its clients are businesses."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "102 S Tejon St, STE 1100, Colorado Springs, Colorado 80903"
+lat: 38.832332
+lon: -104.82366
+geo_source: "https://monarchdigital.com/"

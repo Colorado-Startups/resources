@@ -1,13 +1,17 @@
 id: businessden
 name: BusinessDen
-url: https://businessden.com/
+url: "https://businessden.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: media
-description: A Denver business news outlet. It covers real estate, law, startups and banking. It also offers events and a daily newsletter.
+description: "A Denver business news outlet. It covers real estate, law, startups and banking. It also offers events and a daily newsletter."
 tags:
   - news
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1045 Lincoln St, Denver, Colorado 80203"
+lat: 39.732856
+lon: -104.986202
+geo_source: "https://businessden.com/"

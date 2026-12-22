@@ -1,13 +1,17 @@
 id: netapp
 name: NetApp
-url: https://www.netapp.com/
+url: "https://www.netapp.com/"
 stage: support
 substage: organizations
 city: Boulder
 type: other
-description: Large company with an office in Boulder.
+description: "Large company with an office in Boulder."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "2530 Junction Place, Boulder, Colorado 80301"
+lat: 40.027835
+lon: -105.250943
+geo_source: "https://www.netapp.com/company/branch-office-locations/"

@@ -1,13 +1,17 @@
 id: modworks
 name: Modworks
-url: https://www.modworks.com/
+url: "https://www.modworks.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: coworking
-description: Coworking space in Denver.
+description: "Coworking space in Denver."
 tags:
   - coworking
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "110 16th Street Mall, Suite 1300, Denver, Colorado 80202"
+lat: 39.7415
+lon: -104.987536
+geo_source: "https://www.modworks.com/"

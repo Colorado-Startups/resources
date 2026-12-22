@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "500 Airport Blvd, Aurora, Colorado 80011"
+lat: 39.722779
+lon: -104.79109
+geo_source: "https://pickenstech.aurorak12.org/"

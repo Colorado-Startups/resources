@@ -1,14 +1,18 @@
 id: deming-center-venture-fund
-name: Deming Center Venture Fund
-url: https://www.colorado.edu/dcvf/
+name: "Deming Center Venture Fund"
+url: "https://www.colorado.edu/dcvf/"
 stage: launch
 substage: investors
-city: statewide
+city: Boulder
 type: investor
-description: A student venture fund at the University of Colorado Boulder. Graduate students learn venture capital by doing the work. Students do diligence on emerging companies and invest in them.
+description: "A student venture fund at the University of Colorado Boulder. Graduate students learn venture capital by doing the work. Students do diligence on emerging companies and invest in them."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "995 Regent Drive, Boulder, Colorado 80309"
+lat: 40.005814
+lon: -105.263457
+geo_source: "https://www.colorado.edu/business/deming"
