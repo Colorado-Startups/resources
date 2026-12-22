@@ -12,9 +12,9 @@ sources:
     url: https://sbdc.colorado.gov/
     discovery: page
   - id: advanced-industries-grant-program
-    name: Advanced Industries Grant Program
+    name: Advanced Industries Accelerator Programs
     kind: government
-    url: https://oedit.colorado.gov/advanced-industries-grant-program
+    url: https://oedit.colorado.gov/advanced-industries-accelerator-programs
     discovery: page
   - id: startup-colorado
     name: Startup Colorado
@@ -110,6 +110,31 @@ sources:
     name: Fort Lewis College Katz School of Business
     kind: university
     url: https://www.fortlewis.edu/academics/schools-departments/katz-school-of-business/katz-school-of-business-home
+    discovery: page
+  - id: edcc
+    name: Economic Development Council of Colorado
+    kind: association
+    url: https://edcconline.org/
+    discovery: page
+  - id: metro-denver-edc
+    name: Metro Denver EDC
+    kind: association
+    url: https://www.metrodenver.org/
+    discovery: page
+  - id: region-9-edd
+    name: Region 9 Economic Development District
+    kind: nonprofit
+    url: https://region9edd.org/
+    discovery: page
+  - id: region-10
+    name: Region 10 League for Economic Assistance and Planning
+    kind: nonprofit
+    url: https://region10.net/
+    discovery: page
+  - id: grand-junction-economic-partnership
+    name: Grand Junction Economic Partnership
+    kind: nonprofit
+    url: https://www.gjep.org/
     discovery: page
   - id: community-pull-requests
     name: Community pull requests

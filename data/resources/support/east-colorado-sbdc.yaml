@@ -1,0 +1,21 @@
+id: east-colorado-sbdc
+name: "East Colorado SBDC"
+url: "https://sbdc.colorado.gov/east"
+stage: support
+substage: organizations
+city: Denver
+type: government
+description: "Regional Colorado Small Business Development Center serving 20 Eastern Plains, Southeast, Adams, Arapahoe, and Weld counties with a satellite center in Lamar and virtual advising."
+tags:
+  - economic-development
+  - sbdc
+  - advising
+  - rural
+  - eastern-plains
+  - southeast-colorado
+source: colorado-sbdc-network
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "1600 Broadway, Suite 2500, Denver, Colorado 80202"
+geo_source: "https://sbdc.colorado.gov/center-locations"

@@ -1,0 +1,16 @@
+id: economic-development-council-of-colorado
+name: "Economic Development Council of Colorado"
+url: "https://edcconline.org/"
+stage: support
+substage: organizations
+city: statewide
+type: nonprofit
+description: "Statewide professional association representing Colorado economic development organizations, communities, and practitioners across urban and rural regions."
+tags:
+  - economic-development
+  - statewide
+  - association
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

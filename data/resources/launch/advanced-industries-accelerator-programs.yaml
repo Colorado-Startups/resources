@@ -1,0 +1,17 @@
+id: advanced-industries-accelerator-programs
+name: "Advanced Industries Accelerator Programs"
+url: "https://oedit.colorado.gov/advanced-industries-accelerator-programs"
+stage: launch
+substage: develop
+city: statewide
+type: government
+description: "Colorado Office of Economic Development and International Trade grant programs supporting commercialization, early-stage capital, and collaborative infrastructure across Colorado advanced industries."
+tags:
+  - economic-development
+  - grants
+  - commercialization
+  - advanced-industries
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

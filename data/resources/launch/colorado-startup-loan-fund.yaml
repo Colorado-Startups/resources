@@ -1,0 +1,17 @@
+id: colorado-startup-loan-fund
+name: "Colorado Startup Loan Fund"
+url: "https://oedit.colorado.gov/colorado-startup-loan-fund"
+stage: launch
+substage: investors
+city: statewide
+type: government
+description: "Flexible debt capital program administered through the Colorado Office of Economic Development and International Trade and local community lenders for Colorado entrepreneurs and small businesses."
+tags:
+  - economic-development
+  - loans
+  - capital
+  - small-business
+source: oedit
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,15 @@
+id: centennial-economic-development
+name: "City of Centennial Economic Development"
+url: "https://www.centennialco.gov/Government/Departments/Economic-Development"
+stage: support
+substage: organizations
+city: Centennial
+type: government
+description: "Municipal economic development department supporting entrepreneurs, business retention, Enterprise Zone programs, and expansion in Centennial and the south Denver metro area."
+tags:
+  - economic-development
+  - denver-metro
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,17 @@
+id: region-9-economic-development-district
+name: "Region 9 Economic Development District"
+url: "https://region9edd.org/"
+stage: support
+substage: organizations
+city: Durango
+type: nonprofit
+description: "Economic development district serving Southwest Colorado communities with business financing, regional economic data, grant support, and planning."
+tags:
+  - economic-development
+  - rural
+  - southwest-colorado
+  - loans
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

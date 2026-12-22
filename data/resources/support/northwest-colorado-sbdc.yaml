@@ -1,0 +1,19 @@
+id: northwest-colorado-sbdc
+name: "Northwest Colorado SBDC"
+url: "https://sbdc.colorado.gov/northwest"
+stage: support
+substage: organizations
+city: Eagle
+type: government
+description: "Regional Colorado Small Business Development Center hosted by Eagle County serving Clear Creek, Eagle, Garfield, Gilpin, Grand, Jackson, Moffat, Pitkin, Rio Blanco, Routt, and Summit counties."
+tags:
+  - economic-development
+  - sbdc
+  - advising
+  - rural
+source: colorado-sbdc-network
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "500 Broadway, Eagle, Colorado 81631"
+geo_source: "https://sbdc.colorado.gov/center-locations"

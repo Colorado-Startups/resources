@@ -1,0 +1,15 @@
+id: montrose-economic-development-corporation
+name: "Montrose Economic Development Corporation"
+url: "https://www.montroseedc.org/"
+stage: support
+substage: organizations
+city: Montrose
+type: nonprofit
+description: "Nonprofit economic development organization supporting business retention, expansion, and relocation in Montrose County on the Western Slope."
+tags:
+  - economic-development
+  - western-slope
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

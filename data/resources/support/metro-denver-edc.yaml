@@ -1,0 +1,15 @@
+id: metro-denver-edc
+name: "Metro Denver EDC"
+url: "https://www.metrodenver.org/"
+stage: support
+substage: organizations
+city: Denver
+type: nonprofit
+description: "Regional economic development organization representing cities, counties, and private partners across the Denver metro region on site selection, industry clusters, and expansion."
+tags:
+  - economic-development
+  - denver-metro
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

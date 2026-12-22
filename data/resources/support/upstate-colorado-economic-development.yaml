@@ -1,0 +1,17 @@
+id: upstate-colorado-economic-development
+name: "Upstate Colorado Economic Development"
+url: "https://upstatecolorado.org/"
+stage: support
+substage: organizations
+city: Greeley
+type: nonprofit
+description: "Public-private economic development corporation serving Greeley and Weld County with site selection, primary employer retention, and expansion support."
+tags:
+  - economic-development
+  - northern-colorado
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
+address: "822 7th Street, Suite 550, Greeley, Colorado 80631"
+geo_source: "https://upstatecolorado.org/contact/"

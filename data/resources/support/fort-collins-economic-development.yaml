@@ -1,0 +1,15 @@
+id: fort-collins-economic-development
+name: "City of Fort Collins Business Resources"
+url: "https://www.fortcollins.gov/Business"
+stage: support
+substage: organizations
+city: "Fort Collins"
+type: government
+description: "Municipal business resources portal providing starting, growing, and relocating companies in Fort Collins with guidance, permitting, data, and economic development connections."
+tags:
+  - economic-development
+  - northern-colorado
+source: cs
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
