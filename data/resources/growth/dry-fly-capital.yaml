@@ -1,0 +1,16 @@
+id: dry-fly-capital
+name: "Dry Fly Capital"
+url: "https://www.dryflycap.com/"
+stage: growth
+substage: investors
+city: Littleton
+type: investor
+description: "Littleton private investment firm backing growth-stage and lower middle-market operating companies."
+tags:
+  - private-equity
+  - growth
+  - investors
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

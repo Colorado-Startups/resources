@@ -141,6 +141,16 @@ sources:
     kind: community
     url: https://coloradostartupresources.com/
     discovery: page
+  - id: caruso-ventures
+    name: Caruso Ventures Colorado Investor Directory
+    kind: investor
+    url: https://carusoventures.com/investor-directory
+    discovery: page
+  - id: builtin-colorado
+    name: Built In Colorado
+    kind: community
+    url: https://www.builtincolorado.com/
+    discovery: page
   - id: community-pull-requests
     name: Community pull requests
     kind: community

@@ -1,0 +1,16 @@
+id: ensemble-innovation-ventures
+name: "Ensemble Innovation Ventures"
+url: "https://ensembleinnovationventures.com/"
+stage: launch
+substage: investors
+city: Broomfield
+type: investor
+description: "Broomfield venture capital firm investing in seed and Series A technology and innovation-driven companies."
+tags:
+  - venture-capital
+  - seed
+  - series-a
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

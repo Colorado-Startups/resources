@@ -1,0 +1,16 @@
+id: blueiron-ip
+name: "BlueIron IP"
+url: "https://blueironip.com/"
+stage: growth
+substage: service-providers
+city: statewide
+type: service-provider
+description: "Non-dilutive patent-collateralized lender and fractional chief intellectual property officer practice serving Colorado technology startups."
+tags:
+  - patents
+  - finance
+  - legal
+source: builtin-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,17 @@
+id: one-funds
+name: "ONE Funds"
+url: "https://onefunds.com/"
+stage: launch
+substage: investors
+city: "Colorado Springs"
+type: investor
+description: "Colorado Springs venture capital firm investing in early- and growth-stage dual-use defense, aerospace, autonomy, and cybersecurity companies."
+tags:
+  - venture-capital
+  - defense
+  - aerospace
+  - seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

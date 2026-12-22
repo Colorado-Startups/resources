@@ -1,0 +1,16 @@
+id: bee-partners
+name: "Bee Partners"
+url: "https://beepartners.vc/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Pre-seed and seed venture firm with presence in Denver, Colorado and San Francisco backing technical founders in machine intelligence and robotics."
+tags:
+  - venture-capital
+  - pre-seed
+  - seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

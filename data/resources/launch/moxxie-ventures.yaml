@@ -1,0 +1,16 @@
+id: moxxie-ventures
+name: "Moxxie Ventures"
+url: "https://www.moxxie.vc/"
+stage: launch
+substage: investors
+city: Boulder
+type: investor
+description: "Seed-stage venture capital firm operating in Boulder, Colorado and San Francisco backing mission-driven founders building products for work and life."
+tags:
+  - venture-capital
+  - seed
+  - investors
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

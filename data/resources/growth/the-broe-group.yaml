@@ -1,0 +1,16 @@
+id: the-broe-group
+name: "The Broe Group"
+url: "https://broe.com/"
+stage: growth
+substage: investors
+city: Denver
+type: investor
+description: "Denver private multi-billion-dollar investment group deploying capital across real estate, rail, energy, and infrastructure."
+tags:
+  - private-equity
+  - growth
+  - infrastructure
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

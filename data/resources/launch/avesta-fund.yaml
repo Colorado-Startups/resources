@@ -1,0 +1,16 @@
+id: avesta-fund
+name: "Avesta Fund"
+url: "https://www.avesta.fund/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Denver venture fund investing in seed and Series A intelligence-layer software that expands capacity for the physical economy."
+tags:
+  - venture-capital
+  - seed
+  - series-a
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

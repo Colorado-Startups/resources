@@ -1,0 +1,16 @@
+id: wildwood-ventures
+name: "Wildwood Ventures"
+url: "https://wildwood.vc/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Denver early-stage venture capital firm providing pre-seed and seed capital to emerging founders."
+tags:
+  - venture-capital
+  - pre-seed
+  - seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
