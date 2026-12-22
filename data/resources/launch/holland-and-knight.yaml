@@ -1,13 +1,17 @@
 id: holland-and-knight
-name: Holland & Knight
-url: https://www.hklaw.com/en/professionals/b/baumann-stephen-e
+name: "Holland & Knight"
+url: "https://www.hklaw.com/en/professionals/b/baumann-stephen-e"
 stage: launch
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A law firm with a Denver office. It has labor and employment, trade secrets and restrictive covenant practices.
+description: "A law firm with a Denver office. It has labor and employment, trade secrets and restrictive covenant practices."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1801 California Street, Suite 5000, Denver, Colorado 80202"
+lat: 39.747146
+lon: -104.989783
+geo_source: "https://www.hklaw.com/en/offices/denver"

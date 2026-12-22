@@ -3,7 +3,7 @@ name: "SpringTime Ventures"
 url: "https://springtimeventures.com/"
 stage: launch
 substage: investors
-city: Boulder
+city: Denver
 type: investor
 description: "A seed-stage venture firm based in Boulder, Austin and Atlanta. It invests in high-growth healthcare, fintech and logistics startups across the United States."
 tags:
@@ -12,4 +12,8 @@ tags:
   - technology
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1962 Blake Street, Suite 200, Denver, Colorado 80202"
+lat: 39.753919
+lon: -104.99469
+geo_source: "https://springtimeventures.com/"

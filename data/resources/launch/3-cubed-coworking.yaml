@@ -3,7 +3,7 @@ name: "3 Cubed Coworking"
 url: "https://3cubedcoworking.com/"
 stage: launch
 substage: develop
-city: Colorado Springs
+city: "Colorado Springs"
 type: coworking
 description: "Flexible coworking workspace offering day passes, desks and offices for founders and remote professionals in Colorado Springs."
 tags:
@@ -13,4 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
-address: "2301 E Pikes Peak Ave, Colorado Springs, Colorado"
+address: "2301 E Pikes Peak Ave, Colorado Springs, Colorado 80910"
+lat: 38.83253
+lon: -104.78741
+geo_source: "https://3cubedcoworking.com/"

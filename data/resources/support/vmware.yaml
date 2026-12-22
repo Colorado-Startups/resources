@@ -1,13 +1,17 @@
 id: vmware
 name: VMware
-url: https://www.vmware.com/
+url: "https://www.vmware.com/"
 stage: support
 substage: organizations
 city: Broomfield
 type: other
-description: Cloud infrastructure software for enterprises. It is now branded VMware by Broadcom. It has an office in Broomfield.
+description: "Cloud infrastructure software for enterprises. It is now branded VMware by Broadcom. It has an office in Broomfield."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "380 Interlocken Crescent Boulevard, Suite 500, Broomfield, Colorado 80021"
+lat: 39.924516
+lon: -105.116254
+geo_source: "https://www.9news.com/article/money/business/colorado-vmware-layoffs-broadcom-merger/73-63cf8462-a93b-46c0-83a6-8e386a8e6f4d"

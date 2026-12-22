@@ -1,13 +1,17 @@
 id: larsen-law
-name: Larsen Law
-url: https://www.larsenlawoffices.com/
+name: "Larsen Law"
+url: "https://www.larsenlawoffices.com/"
 stage: launch
 substage: service-providers
-city: Denver
+city: "Highlands Ranch"
 type: service-provider
-description: A Denver law firm that drafts and reviews technology contracts. The contracts include software licensing and SaaS agreements.
+description: "A Denver law firm that drafts and reviews technology contracts. The contracts include software licensing and SaaS agreements."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "7071 Palisade Dr, Highlands Ranch, Colorado 80130"
+lat: 39.545885
+lon: -104.908218
+geo_source: "https://douglascountyco.com/highlands-ranch/attorneys/larsen-law-offices-llc/"

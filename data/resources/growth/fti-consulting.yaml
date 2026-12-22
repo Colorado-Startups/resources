@@ -1,13 +1,17 @@
 id: fti-consulting
-name: FTI Consulting
-url: https://www.fticonsulting.com/
+name: "FTI Consulting"
+url: "https://www.fticonsulting.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A firm that gives advice. It covers crisis, risk, compliance, tax and cybersecurity. Its clients are corporate boards, finance chiefs, general counsel and private equity firms.
+description: "A firm that gives advice. It covers crisis, risk, compliance, tax and cybersecurity. Its clients are corporate boards, finance chiefs, general counsel and private equity firms."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "999 17th Street, Suite 700, Denver, Colorado 80202"
+lat: 39.748135
+lon: -104.993516
+geo_source: "https://www.fticonsulting.com/experts/alan-boyko"

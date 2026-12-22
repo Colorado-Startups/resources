@@ -1,15 +1,19 @@
 id: creative-alignments
-name: Creative Alignments
-url: https://www.creativealignments.com/
+name: "Creative Alignments"
+url: "https://www.creativealignments.com/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Niwot
 type: service-provider
-description: A recruiting firm. It sells fractional in-house recruiting billed hourly. It charges no placement commissions. It serves technology, climate and consumer goods companies.
+description: "A recruiting firm. It sells fractional in-house recruiting billed hourly. It charges no placement commissions. It serves technology, climate and consumer goods companies."
 tags:
   - hiring
   - boulder
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "7915 Niwot Road, Unit B, Niwot, Colorado 80503"
+lat: 40.101664
+lon: -105.168781
+geo_source: "https://www.creativealignments.com/privacy-policy/"

@@ -1,13 +1,17 @@
 id: apoorva-corporation
-name: Apoorva Corporation
-url: http://www.apoorva.com/
+name: "Apoorva Corporation"
+url: "http://www.apoorva.com/"
 stage: launch
 substage: service-providers
 city: Broomfield
 type: service-provider
-description: A software firm. It sells products for facility operations. It has others for invoicing and real estate deals. It has more for self-storage revenue and insurance administration.
+description: "A software firm. It sells products for facility operations. It has others for invoicing and real estate deals. It has more for self-storage revenue and insurance administration."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "11811 Upham Street, Unit B, Broomfield, Colorado 80020"
+lat: 39.911372
+lon: -105.078192
+geo_source: "https://billware.com/privacy-policy/"

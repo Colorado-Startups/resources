@@ -13,3 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "716 16th Street, Greeley, Colorado 80631"
+lat: 40.413675
+lon: -104.668143
+geo_source: "https://www.theambrygreeley.com/"

@@ -10,4 +10,8 @@ tags:
   - insurance
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1680 38th Street, Suite 110, Boulder, Colorado 80301"
+lat: 40.015715
+lon: -105.245174
+geo_source: "https://agents.libertymutual.com/find-an-agent/state/colorado/boulder/acrisure-northwest-partners-insurance-services-llc_7250124427"

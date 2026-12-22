@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1333 Iris Ave, Boulder, Colorado 80304"
+lat: 40.036474
+lon: -105.280463
+geo_source: "https://bouldercounty.gov/departments/community-services/workforce-boulder-county/"

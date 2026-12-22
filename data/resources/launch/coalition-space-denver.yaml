@@ -1,13 +1,17 @@
 id: coalition-space-denver
-name: Coalition Space Denver
-url: https://coalitionspace.com/locations/office-space-for-rent-in-downtown-denver-colorado/
+name: "Coalition Space Denver"
+url: "https://coalitionspace.com/locations/office-space-for-rent-in-downtown-denver-colorado/"
 stage: launch
 substage: service-providers
 city: Denver
 type: coworking
-description: A coworking space on Lincoln Street in downtown Denver. It has day passes, flexible and dedicated desks, private offices and conference rooms. It also offers virtual office services.
+description: "A coworking space on Lincoln Street in downtown Denver. It has day passes, flexible and dedicated desks, private offices and conference rooms. It also offers virtual office services."
 tags:
   - coworking
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1660 Lincoln St, Denver, Colorado 80264"
+lat: 39.742645
+lon: -104.98604
+geo_source: "https://coalitionspace.com/locations/office-space-for-rent-in-downtown-denver-colorado/"

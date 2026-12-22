@@ -1,13 +1,17 @@
 id: ccfs-insurance
-name: CCFS Insurance
-url: https://ccfs.net/
+name: "CCFS Insurance"
+url: "https://ccfs.net/"
 stage: growth
 substage: service-providers
-city: Denver
+city: "Highlands Ranch"
 type: service-provider
-description: An insurance and benefits agency. It sells health, dental, vision, disability, life and retirement plans. It serves both people and business groups.
+description: "An insurance and benefits agency. It sells health, dental, vision, disability, life and retirement plans. It serves both people and business groups."
 tags:
   - insurance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "9457 S. University Blvd., Suite 103, Highlands Ranch, Colorado 80126"
+lat: 39.54662
+lon: -104.947028
+geo_source: "https://ccfs.net/"

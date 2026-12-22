@@ -13,3 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "2246 Irving Street, Denver, Colorado 80211"
+lat: 39.750567
+lon: -105.029882
+geo_source: "https://www.merrittworkspace.net/"

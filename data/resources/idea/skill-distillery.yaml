@@ -1,13 +1,17 @@
 id: skill-distillery
-name: Skill Distillery
-url: https://skilldistillery.com/
+name: "Skill Distillery"
+url: "https://skilldistillery.com/"
 stage: idea
 substage: educate
-city: Denver
+city: "Greenwood Village"
 type: education
-description: A Denver full-stack Java and JavaScript bootcamp. It has live, instructor-led training in small classes. It also offers career support for people starting a technology career.
+description: "A Denver full-stack Java and JavaScript bootcamp. It has live, instructor-led training in small classes. It also offers career support for people starting a technology career."
 tags:
   - coding
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "7400 East Orchard Road, Suite 1450N, Greenwood Village, Colorado 80111"
+lat: 39.609502
+lon: -104.902906
+geo_source: "https://bizwest.com/wp-content/uploads/2018/04/BW_2017_Colorado_Tech_flyp.pdf"

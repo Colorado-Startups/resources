@@ -1,14 +1,18 @@
 id: peak-startup-pitch-night
-name: Peak Startup Pitch Night
-url: https://www.peakradar.com/event/peak-startup-pitch-night/
+name: "Peak Startup Pitch Night"
+url: "https://www.peakradar.com/event/peak-startup-pitch-night/"
 stage: launch
 substage: develop
-city: Colorado Springs
+city: "Colorado Springs"
 type: event
-description: Pitch event or demo day in Colorado Springs.
+description: "Pitch event or demo day in Colorado Springs."
 tags:
   - pitch
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "415 N Tejon St, Colorado Springs, Colorado 80903"
+lat: 38.839776
+lon: -104.823118
+geo_source: "https://peakradar.com/organization/peak-startup/"

@@ -14,3 +14,7 @@ source: builtin-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "255 Fillmore St, Suite 500, Denver, Colorado 80206"
+lat: 39.720267
+lon: -104.953493
+geo_source: "https://www.classvipartners.com/contact/"

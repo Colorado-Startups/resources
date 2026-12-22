@@ -1,13 +1,17 @@
 id: startuptree
 name: StartupTree
-url: https://cuboulder.startuptree.co/
+url: "https://cuboulder.startuptree.co/"
 stage: idea
 substage: validate
 city: Boulder
 type: community
-description: An online portal for the CU Boulder entrepreneurship community. It has events, competitions and applications, jobs, a forum and mentors. Members can add a venture or project.
+description: "An online portal for the CU Boulder entrepreneurship community. It has events, competitions and applications, jobs, a forum and mentors. Members can add a venture or project."
 tags:
   - team
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "4845 Pearl East Circle, Suite 300, Boulder, Colorado 80301"
+lat: 40.021253
+lon: -105.239681
+geo_source: "https://www.colorado.edu/innovate/"

@@ -14,3 +14,7 @@ source: caruso-ventures
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "8300 Arista Place, Suite 300, Broomfield, Colorado 80021"
+lat: 39.905758
+lon: -105.089314
+geo_source: "https://ensembleinnovationventures.com/"

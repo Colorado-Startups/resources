@@ -1,13 +1,17 @@
 id: the-coloradoan
-name: The Coloradoan
-url: https://www.coloradoan.com/business/
+name: "The Coloradoan"
+url: "https://www.coloradoan.com/business/"
 stage: growth
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: media
-description: Regional news outlet in Fort Collins.
+description: "Regional news outlet in Fort Collins."
 tags:
   - news
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "2850 McClelland Drive, Suite 1800, Fort Collins, Colorado 80525"
+lat: 40.548298
+lon: -105.079719
+geo_source: "https://www.coloradoan.com/business/"

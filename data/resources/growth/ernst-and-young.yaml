@@ -1,13 +1,17 @@
 id: ernst-and-young
-name: Ernst & Young
-url: https://www.ey.com/
+name: "Ernst & Young"
+url: "https://www.ey.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A firm that helps businesses. It sells assurance, tax, consulting and strategy services. Its work includes entrepreneurship services.
+description: "A firm that helps businesses. It sells assurance, tax, consulting and strategy services. Its work includes entrepreneurship services."
 tags:
   - accounting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "370 17th Street, Suite 4800, Denver, Colorado 80202"
+lat: 39.743833
+lon: -104.988111
+geo_source: "https://www.ey.com/en_us/locations/united-states"

@@ -1,13 +1,17 @@
 id: cisco
 name: Cisco
-url: https://www.cisco.com/
+url: "https://www.cisco.com/"
 stage: support
 substage: organizations
-city: Denver
+city: Centennial
 type: other
-description: Tech for networking, security and collaboration. Enterprises and service providers use it. It has an office in Denver.
+description: "Tech for networking, security and collaboration. Enterprises and service providers use it. It has an office in Denver."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "9155 East Nichols Avenue, Suite 400, Centennial, Colorado 80112"
+lat: 39.572045
+lon: -104.882188
+geo_source: "https://www.cisco.com/c/dam/en_us/about/ac50/ac208/ac243/ac246/docs/iso14001.pdf"

@@ -1,14 +1,18 @@
 id: mantucket-capital
-name: Mantucket Capital
-url: http://mantucket.com/
+name: "Mantucket Capital"
+url: "http://mantucket.com/"
 stage: growth
 substage: investors
-city: Denver
+city: "Greenwood Village"
 type: investor
-description: Venture capital firm for Series C rounds in Denver.
+description: "Venture capital firm for Series C rounds in Denver."
 tags:
   - venture-capital
   - series-c
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "5251 DTC Parkway, Suite 995, Greenwood Village, Colorado 80111"
+lat: 39.620422
+lon: -104.897682
+geo_source: "https://www.sec.gov/Archives/edgar/data/1013880/000114036125028271/xslSCHEDULE_13D_X01/primary_doc.xml"

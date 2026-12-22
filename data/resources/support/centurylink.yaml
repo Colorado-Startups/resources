@@ -1,13 +1,17 @@
 id: centurylink
 name: CenturyLink
-url: https://www.centurylink.com/
+url: "https://www.centurylink.com/"
 stage: support
 substage: organizations
 city: Denver
 type: other
-description: Internet, phone and TV provider for homes and businesses, with an office in Denver.
+description: "Internet, phone and TV provider for homes and businesses, with an office in Denver."
 tags:
   - corporate
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "931 14th Street, Denver, Colorado 80202"
+lat: 39.744922
+lon: -104.996569
+geo_source: "https://www.lumen.com/en-sg/contact-us/office-locations.html"

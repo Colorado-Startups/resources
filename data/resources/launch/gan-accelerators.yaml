@@ -1,13 +1,17 @@
 id: gan-accelerators
-name: GAN Accelerators
-url: https://www.gan.co/
+name: "GAN Accelerators"
+url: "https://www.gan.co/"
 stage: launch
 substage: develop
 city: Denver
 type: accelerator
-description: A mentor-driven accelerator program in Denver.
+description: "A mentor-driven accelerator program in Denver."
 tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "1031 33rd St, Denver, Colorado 80205"
+lat: 39.763344
+lon: -104.974519
+geo_source: "https://www.gan.co/"

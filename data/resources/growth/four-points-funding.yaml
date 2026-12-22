@@ -1,13 +1,17 @@
 id: four-points-funding
-name: Four Points Funding
-url: http://fourpointsfunding.com/
+name: "Four Points Funding"
+url: "http://fourpointsfunding.com/"
 stage: growth
 substage: investors
-city: statewide
+city: "Steamboat Springs"
 type: investor
-description: A real estate investment firm and developer. It focuses on Opportunity Zones in Colorado's emerging communities. It invests mainly in multifamily housing and outdoor hospitality.
+description: "A real estate investment firm and developer. It focuses on Opportunity Zones in Colorado's emerging communities. It invests mainly in multifamily housing and outdoor hospitality."
 tags:
   - private-equity
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "345 Lincoln Ave #206, Steamboat Springs, Colorado 80487"
+lat: 40.483048
+lon: -106.829555
+geo_source: "https://www.fourpointsfunding.com/"

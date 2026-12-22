@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1675 Garden of the Gods Rd, Colorado Springs, Colorado 80907"
+lat: 38.89643
+lon: -104.860922
+geo_source: "https://ppwfc.org/hours-and-locations/"

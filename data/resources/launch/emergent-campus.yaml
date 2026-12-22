@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "215 N Maple Ave, Florence, Colorado 81226"
+lat: 38.391758
+lon: -105.120739
+geo_source: "https://www.emergentcampus.org/"

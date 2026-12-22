@@ -1,13 +1,17 @@
 id: raise
 name: Raise
-url: http://www.raise.work/
+url: "http://www.raise.work/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A workplace strategy and office space brokerage. It serves startups and fast-growing companies. It has its own real estate management platform.
+description: "A workplace strategy and office space brokerage. It serves startups and fast-growing companies. It has its own real estate management platform."
 tags:
   - real-estate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1700 Broadway, Suite 860, Denver, Colorado 80290"
+lat: 39.743415
+lon: -104.987303
+geo_source: "https://www.raise.work/contact"

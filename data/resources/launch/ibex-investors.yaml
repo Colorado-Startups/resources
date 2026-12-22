@@ -1,15 +1,19 @@
 id: ibex-investors
-name: Ibex Investors
-url: https://www.ibexinvestors.com/
+name: "Ibex Investors"
+url: "https://www.ibexinvestors.com/"
 stage: launch
 substage: investors
-city: statewide
+city: Denver
 type: investor
-description: A multi-strategy investment firm that has offices in Denver, Tel Aviv and Silicon Valley. Its venture work focuses on early-stage Israeli companies. It also focuses on mobility technology.
+description: "A multi-strategy investment firm that has offices in Denver, Tel Aviv and Silicon Valley. Its venture work focuses on early-stage Israeli companies. It also focuses on mobility technology."
 tags:
   - seed
   - venture-capital
   - technology
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "101 South Madison Street, Denver, Colorado 80209"
+lat: 39.714598
+lon: -104.946244
+geo_source: "https://www.ibexinvestors.com/contact"

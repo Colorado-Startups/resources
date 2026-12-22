@@ -1,13 +1,17 @@
 id: cfoshare
 name: CFOShare
-url: https://cfoshare.org/
+url: "https://cfoshare.org/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: Outsourced finance services for small business owners and founders. The firm does fractional CFO work, transaction advice and bookkeeping.
+description: "Outsourced finance services for small business owners and founders. The firm does fractional CFO work, transaction advice and bookkeeping."
 tags:
   - finance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1415 Park Avenue West, Denver, Colorado 80205"
+lat: 39.756612
+lon: -104.989942
+geo_source: "https://pitchbook.com/profiles/advisor/234405-82"

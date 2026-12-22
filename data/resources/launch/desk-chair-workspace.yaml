@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "201 E. 4th St., Loveland, Colorado 80537"
+lat: 40.395524
+lon: -105.074463
+geo_source: "https://deskchairworkspace.com/"

@@ -1,11 +1,11 @@
 id: santangelo-law-offices-p-c
-name: Santangelo Law Offices, P.C.
-url: https://idea-asset.com/attorneys-staff/luke-santangelo/
+name: "Santangelo Law Offices, P.C."
+url: "https://idea-asset.com/attorneys-staff/luke-santangelo/"
 stage: growth
 substage: service-providers
-city: statewide
+city: "Fort Collins"
 type: service-provider
-description: A Fort Collins patent attorney. The office handles patents, trademarks, copyrights and licensing for entrepreneurs, inventors and established companies.
+description: "A Fort Collins patent attorney. The office handles patents, trademarks, copyrights and licensing for entrepreneurs, inventors and established companies."
 tags:
   - legal
   - patents
@@ -13,4 +13,8 @@ tags:
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "125 S. Howes, 3rd Floor, Fort Collins, Colorado 80521"
+lat: 40.58591
+lon: -105.080775
+geo_source: "https://www.idea-asset.com/attorneys-staff/luke-santangelo"

@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "100 College Avenue, Sterling, Colorado 80751"
+lat: 40.63685
+lon: -103.197466
+geo_source: "https://www.njc.edu/"

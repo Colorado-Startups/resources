@@ -1,13 +1,17 @@
 id: goldstone-partners
-name: Goldstone Partners
-url: https://www.goldstonepartners.com/
+name: "Goldstone Partners"
+url: "https://www.goldstonepartners.com/"
 stage: launch
 substage: service-providers
-city: Denver
+city: Erie
 type: service-provider
-description: Human resources and hiring services in Denver.
+description: "Human resources and hiring services in Denver."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "432 Polaris Cir, Erie, Colorado 80516"
+lat: 40.050734
+lon: -105.036272
+geo_source: "https://search.certifications.sba.gov/profile/R4MGJCR5MG95/17BG7"

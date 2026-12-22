@@ -10,4 +10,8 @@ tags:
   - coworking
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "2101 Pearl Street, Boulder, Colorado 80302"
+lat: 40.020384
+lon: -105.26814
+geo_source: "https://kiln.com/communities/boulder/"

@@ -1,5 +1,5 @@
 id: tarra
-name: "TARRA"
+name: TARRA
 url: "https://www.tarra.co/"
 stage: launch
 substage: develop
@@ -13,3 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "865 Albion Street, Suite 250, Denver, Colorado 80220"
+lat: 39.73147
+lon: -104.93948
+geo_source: "https://www.tarra.co/"

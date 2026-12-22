@@ -1,13 +1,17 @@
 id: techstars-boulder-accelerator
-name: Techstars Boulder Accelerator
-url: https://www.techstars.com/newsroom/better-for-founders-better-for-colorado
+name: "Techstars Boulder Accelerator"
+url: "https://www.techstars.com/newsroom/better-for-founders-better-for-colorado"
 stage: launch
 substage: develop
 city: Boulder
 type: accelerator
-description: Techstars Colorado is a startup community partnership. It was announced in October 2024. Its goal is to restart the Techstars accelerator in Boulder, where Techstars began. It was built with the local startup community.
+description: "Techstars Colorado is a startup community partnership. It was announced in October 2024. Its goal is to restart the Techstars accelerator in Boulder, where Techstars began. It was built with the local startup community."
 tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1050 Walnut Street, Suite 202, Boulder, Colorado 80302"
+lat: 40.016431
+lon: -105.281498
+geo_source: "https://www.techstars.com/accelerators/boulder"

@@ -1,13 +1,17 @@
 id: ibm
 name: IBM
-url: https://www.ibm.com/
+url: "https://www.ibm.com/"
 stage: support
 substage: organizations
-city: Boulder
+city: Denver
 type: other
-description: Enterprise software and services for AI, data and cloud. Businesses and developers use it. It has an office in Boulder.
+description: "Enterprise software and services for AI, data and cloud. Businesses and developers use it. It has an office in Boulder."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "4700 South Syracuse Street, Denver, Colorado 80237"
+lat: 39.626834
+lon: -104.89855
+geo_source: "https://ibm-zcouncil.com/venues/ibm-office-denver-co/"

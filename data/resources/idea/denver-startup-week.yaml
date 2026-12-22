@@ -10,4 +10,8 @@ tags:
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "930 15th St, Denver, Colorado 80202"
+lat: 39.745761
+lon: -104.995496
+geo_source: "https://www.costartupweek.com/"

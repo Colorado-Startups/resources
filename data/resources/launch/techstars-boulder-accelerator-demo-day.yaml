@@ -1,14 +1,18 @@
 id: techstars-boulder-accelerator-demo-day
-name: Techstars Boulder Accelerator Demo Day
-url: https://www.techstars.com/accelerators/boulder
+name: "Techstars Boulder Accelerator Demo Day"
+url: "https://www.techstars.com/accelerators/boulder"
 stage: launch
 substage: develop
 city: Boulder
 type: event
-description: Demo Day of the Techstars Boulder accelerator. The program is for early-stage founders in any sector.
+description: "Demo Day of the Techstars Boulder accelerator. The program is for early-stage founders in any sector."
 tags:
   - pitch
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2032 14th St, Boulder, Colorado 80302"
+lat: 40.018806
+lon: -105.27741
+geo_source: "https://boulderdowntown.com/do/techstars-boulder-2026-demo-day"

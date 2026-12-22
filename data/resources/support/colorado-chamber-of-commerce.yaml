@@ -1,13 +1,17 @@
 id: colorado-chamber-of-commerce
-name: Colorado Chamber of Commerce
-url: https://cochamber.com/
+name: "Colorado Chamber of Commerce"
+url: "https://cochamber.com/"
 stage: support
 substage: organizations
-city: statewide
+city: Denver
 type: government
-description: A statewide chamber of commerce. It has industry alliances and workforce initiatives. It has jobs market reports. It also has research such as the Colorado Salary Explorer.
+description: "A statewide chamber of commerce. It has industry alliances and workforce initiatives. It has jobs market reports. It also has research such as the Colorado Salary Explorer."
 tags:
   - economic-development
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1700 Broadway, Suite #525, Denver, Colorado 80290"
+lat: 39.743415
+lon: -104.987303
+geo_source: "https://cochamber.com/"

@@ -1,13 +1,17 @@
 id: pacific-western-bank
-name: Pacific Western Bank
-url: https://www.pacwest.com/
+name: "Pacific Western Bank"
+url: "https://www.pacwest.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A national bank or business banking service in Denver.
+description: "A national bank or business banking service in Denver."
 tags:
   - banking
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "5050 South Syracuse St, Suite 1000, Denver, Colorado 80237"
+lat: 39.625762
+lon: -104.899375
+geo_source: "https://bancofcal.com/location/denver-2/"

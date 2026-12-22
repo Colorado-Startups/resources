@@ -1,13 +1,17 @@
 id: first-capital-ventures
-name: First Capital Ventures
-url: https://www.firstcapitalventures.com/
+name: "First Capital Ventures"
+url: "https://www.firstcapitalventures.com/"
 stage: growth
 substage: investors
-city: Denver
+city: "Greenwood Village"
 type: investor
-description: An investment group in Greenwood Village. It invests in healthcare and healthcare technology companies. It now focuses on digital health, wellness and platform businesses.
+description: "An investment group in Greenwood Village. It invests in healthcare and healthcare technology companies. It now focuses on digital health, wellness and platform businesses."
 tags:
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "6400 S. Fiddlers Green Cir., Suite 1400, Greenwood Village, Colorado 80111"
+lat: 39.600057
+lon: -104.890182
+geo_source: "https://www.firstcapitalventures.com/contact-fcv"

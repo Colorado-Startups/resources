@@ -1,15 +1,19 @@
 id: 3lines-venture-capital
-name: 3Lines Venture Capital
-url: https://3lines.vc/
+name: "3Lines Venture Capital"
+url: "https://3lines.vc/"
 stage: launch
 substage: investors
-city: Denver
+city: "Greenwood Village"
 type: investor
-description: Early-stage VC firm in Denver and Dallas. Backs startups built on AI and disruptive software across the future of work, enterprise and industry.
+description: "Early-stage VC firm in Denver and Dallas. Backs startups built on AI and disruptive software across the future of work, enterprise and industry."
 tags:
   - seed
   - venture-capital
   - technology
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "6295 Greenwood Plaza Boulevard, Greenwood Village, Colorado 80111"
+lat: 39.60244
+lon: -104.894928
+geo_source: "https://pitchbook.com/profiles/investor/167822-11"

@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "229 S. 3rd Street, Sterling, Colorado 80751"
+lat: 40.621945
+lon: -103.209693
+geo_source: "https://premieraca.com/locations/sterling/"

@@ -1,13 +1,17 @@
 id: simple-startup
-name: Simple Startup
-url: https://simplestartup.com/
+name: "Simple Startup"
+url: "https://simplestartup.com/"
 stage: launch
 substage: service-providers
 city: Boulder
 type: service-provider
-description: A Boulder firm. It offers fractional CFO, accounting and tax services to founders and executives of growing companies.
+description: "A Boulder firm. It offers fractional CFO, accounting and tax services to founders and executives of growing companies."
 tags:
   - finance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1919 14th Street, Suite 700, Boulder, Colorado 80302"
+lat: 40.017633
+lon: -105.277172
+geo_source: "https://pitchbook.com/profiles/advisor/231795-37"

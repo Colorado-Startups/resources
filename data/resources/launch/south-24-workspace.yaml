@@ -13,3 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "733 US Highway 24, Suite 300, Leadville, Colorado 80461"
+lat: 39.240609
+lon: -106.30013
+geo_source: "https://south24workspace.com/"

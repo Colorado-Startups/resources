@@ -3,7 +3,7 @@ name: "Free Radical Ventures"
 url: "https://www.freeradicalventures.com/"
 stage: launch
 substage: investors
-city: Denver
+city: Littleton
 type: investor
 description: "Denver seed-stage venture capital firm investing in early-stage technology companies."
 tags:
@@ -14,3 +14,7 @@ source: caruso-ventures
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "5837 S Gallup St, Suite 130C, Littleton, Colorado 80120"
+lat: 39.610796
+lon: -105.002182
+geo_source: "https://www.freeradicalventures.com/"

@@ -1,13 +1,17 @@
 id: trinet
 name: TriNet
-url: https://www.trinet.com/
+url: "https://www.trinet.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A professional employer organization. It offers HR and payroll. It offers benefits and compliance services. It serves small and growing businesses.
+description: "A professional employer organization. It offers HR and payroll. It offers benefits and compliance services. It serves small and growing businesses."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1331 17th Street, Suite 600, Denver, Colorado 80202"
+lat: 39.750635
+lon: -104.996727
+geo_source: "https://www.clearlyrated.com/hr-services/co-usa/denver-co/trinet-group-inc-denver-co"

@@ -1,13 +1,17 @@
 id: avl-growth-partners
-name: AVL Growth Partners
-url: https://avlgrowth.com/
+name: "AVL Growth Partners"
+url: "https://avlgrowth.com/"
 stage: launch
 substage: service-providers
 city: Boulder
 type: service-provider
-description: A Boulder finance firm. It offers fractional CFOs, finance teams and financial modeling for growing companies.
+description: "A Boulder finance firm. It offers fractional CFOs, finance teams and financial modeling for growing companies."
 tags:
   - finance
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1505 Pearl Street, Suite 106, Boulder, Colorado 80302"
+lat: 40.018786
+lon: -105.275961
+geo_source: "https://www.builtincolorado.com/company/avl-growth-partners"

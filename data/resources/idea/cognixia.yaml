@@ -1,13 +1,17 @@
 id: cognixia
 name: Cognixia
-url: https://www.cognixia.com/
+url: "https://www.cognixia.com/"
 stage: idea
 substage: educate
 city: Denver
 type: education
-description: An enterprise training company. It builds AI-ready engineers and upskills company teams in AI, cloud, data and cybersecurity.
+description: "An enterprise training company. It builds AI-ready engineers and upskills company teams in AI, cloud, data and cybersecurity."
 tags:
   - coding
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1200 17th Street, 10th Floor, Denver, Colorado 80202"
+lat: 39.749459
+lon: -104.995438
+geo_source: "https://www.cognixia.com/about/locations/"

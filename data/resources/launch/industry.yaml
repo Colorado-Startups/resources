@@ -1,13 +1,17 @@
 id: industry
 name: INDUSTRY
-url: https://www.industryoffice.com/
+url: "https://www.industryoffice.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: coworking
-description: A workspace at RiNo Station in Denver. It has private offices behind closed doors for small and large teams. It also has shared kitchens, event spaces and outdoor areas.
+description: "A workspace at RiNo Station in Denver. It has private offices behind closed doors for small and large teams. It also has shared kitchens, event spaces and outdoor areas."
 tags:
   - coworking
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "3001 Brighton Blvd, Denver, Colorado 80216"
+lat: 39.765461
+lon: -104.985131
+geo_source: "https://fabricarino.com/"

@@ -1,13 +1,17 @@
 id: nsf-i-corps-hub-west-region
 name: "NSF I-Corps Hub: West Region"
-url: https://www.colorado.edu/venturepartners/university-innovators/entrepreneurial-training/nsf-i-corps-hub-west-region
+url: "https://www.colorado.edu/venturepartners/university-innovators/entrepreneurial-training/nsf-i-corps-hub-west-region"
 stage: launch
 substage: develop
-city: statewide
+city: Boulder
 type: education
-description: NSF I-Corps training run by Venture Partners at CU Boulder. It is for researchers and innovators from any research or community institution. Participants want to turn discoveries into products.
+description: "NSF I-Corps training run by Venture Partners at CU Boulder. It is for researchers and innovators from any research or community institution. Participants want to turn discoveries into products."
 tags:
   - customer-discovery
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "4845 Pearl East Circle, Suite 200, Boulder, Colorado 80301"
+lat: 40.021253
+lon: -105.239681
+geo_source: "https://www.colorado.edu/venturepartners/contact-us"

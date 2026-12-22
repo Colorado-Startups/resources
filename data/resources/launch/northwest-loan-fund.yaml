@@ -14,3 +14,7 @@ source: startup-colorado
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "249 Warren Ave, Silverthorne, Colorado 80498"
+lat: 39.631191
+lon: -106.079061
+geo_source: "https://www.nwccog.org/contact/"

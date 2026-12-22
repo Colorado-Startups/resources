@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "1628 W Bijou St, Colorado Springs, Colorado 80904"
+lat: 38.842474
+lon: -104.847693
+geo_source: "https://coloradosprings.gov/contact-us"

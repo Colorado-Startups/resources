@@ -1,13 +1,17 @@
 id: accenture
 name: Accenture
-url: https://www.accenture.com/us-en
+url: "https://www.accenture.com/us-en"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A consulting company. It offers technology and managed services. It serves large companies and the public sector.
+description: "A consulting company. It offers technology and managed services. It serves large companies and the public sector."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "999 18th Street, South Tower, Denver, Colorado 80202"
+lat: 39.749063
+lon: -104.992293
+geo_source: "https://www.accenture.com/en/about/location"

@@ -1,13 +1,17 @@
 id: troxel-fitch
-name: Troxel Fitch
-url: https://www.troxelfitchlaw.com/
+name: "Troxel Fitch"
+url: "https://www.troxelfitchlaw.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A Denver business and real estate law firm. It helps startups and small businesses with formation, contracts, equity deals and IP.
+description: "A Denver business and real estate law firm. It helps startups and small businesses with formation, contracts, equity deals and IP."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1404 Larimer Street, Suite 200, Denver, Colorado 80202"
+lat: 39.747364
+lon: -104.999674
+geo_source: "https://www.troxelfitchlaw.com/contact-us"

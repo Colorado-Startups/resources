@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "512 29 1/2 Road, Grand Junction, Colorado 81504"
+lat: 39.079077
+lon: -108.505811
+geo_source: "https://www.mesacounty.us/departments-and-services/workforce-center"

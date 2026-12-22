@@ -15,4 +15,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "3645 W 112th Ave., Room C2061, Westminster, Colorado 80031"
+lat: 39.899694
+lon: -105.036543
 geo_source: "https://sbdc.colorado.gov/center-locations"

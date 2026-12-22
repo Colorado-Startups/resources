@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "401 E. Main Street, Montrose, Colorado 81401"
+lat: 38.479547
+lon: -107.876664
+geo_source: "https://www.montroseedc.org/relocation/expansion/retention"

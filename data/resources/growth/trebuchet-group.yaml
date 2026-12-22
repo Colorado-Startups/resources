@@ -1,13 +1,17 @@
 id: trebuchet-group
-name: Trebuchet Group
-url: https://www.trebuchetgroup.com/
+name: "Trebuchet Group"
+url: "https://www.trebuchetgroup.com/"
 stage: growth
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: service-provider
-description: A Fort Collins leadership and team development consulting company. It serves executives and groups. It works in person or online.
+description: "A Fort Collins leadership and team development consulting company. It serves executives and groups. It works in person or online."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "500 East Vine Drive, Fort Collins, Colorado 80524"
+lat: 40.595914
+lon: -105.070356
+geo_source: "https://www.trebuchetgroup.com/"

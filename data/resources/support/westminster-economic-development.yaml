@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "7250 Meade St, Westminster, Colorado 80030"
+lat: 39.828201
+lon: -105.035796
+geo_source: "https://www.westminstereconomicdevelopment.org/"

@@ -16,4 +16,6 @@ status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
 address: "500 Broadway, Eagle, Colorado 81631"
+lat: 39.64964
+lon: -106.82783
 geo_source: "https://sbdc.colorado.gov/center-locations"

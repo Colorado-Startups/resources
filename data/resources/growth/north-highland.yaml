@@ -1,13 +1,17 @@
 id: north-highland
-name: North Highland
-url: https://www.northhighland.com/
+name: "North Highland"
+url: "https://www.northhighland.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A consulting firm focused on change and transformation. It serves large organizations. Its clients are in energy, financial services, healthcare and the public sector.
+description: "A consulting firm focused on change and transformation. It serves large organizations. Its clients are in energy, financial services, healthcare and the public sector."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1401 17th Street, Suite 610, Denver, Colorado 80202"
+lat: 39.750904
+lon: -104.997074
+geo_source: "https://northhighland.com/locations"

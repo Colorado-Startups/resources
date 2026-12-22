@@ -1,13 +1,17 @@
 id: vivim
 name: Vivim
-url: https://vivim.net/
+url: "https://vivim.net/"
 stage: launch
 substage: service-providers
-city: Denver
+city: "Greenwood Village"
 type: service-provider
-description: A Denver-area design and development firm. It builds mobile apps, websites and brand identities for startups, founders and large brands.
+description: "A Denver-area design and development firm. It builds mobile apps, websites and brand identities for startups, founders and large brands."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "8400 E Crescent Pkwy #600, Greenwood Village, Colorado 80111"
+lat: 39.622628
+lon: -104.889716
+geo_source: "https://vivim.net/"

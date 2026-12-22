@@ -1,11 +1,11 @@
 id: range-ventures
-name: Range Ventures
-url: https://www.range.vc/
+name: "Range Ventures"
+url: "https://www.range.vc/"
 stage: launch
 substage: investors
 city: Denver
 type: investor
-description: A Denver seed fund run by founders. It backs pre-seed and seed companies in the real economy.
+description: "A Denver seed fund run by founders. It backs pre-seed and seed companies in the real economy."
 tags:
   - seed
   - venture-capital
@@ -13,3 +13,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
+address: "1312 17th St, Ste 618, Denver, Colorado 80202"
+lat: 39.750505
+lon: -104.996771
+geo_source: "https://www.sec.gov/Archives/edgar/data/1985172/000198517323000001/xslFormDX08/primary_doc.xml"

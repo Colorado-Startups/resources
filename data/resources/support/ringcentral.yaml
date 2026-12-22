@@ -1,13 +1,17 @@
 id: ringcentral
 name: RingCentral
-url: https://www.ringcentral.com/
+url: "https://www.ringcentral.com/"
 stage: support
 substage: organizations
-city: Denver
+city: Centennial
 type: other
-description: Cloud business phone, video meeting and contact center services for businesses of all sizes. The company has an office in Denver.
+description: "Cloud business phone, video meeting and contact center services for businesses of all sizes. The company has an office in Denver."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "8005 South Chester Street, Suite 200, Centennial, Colorado 80112"
+lat: 39.571895
+lon: -104.879529
+geo_source: "https://www.ringcentral.com/contact"

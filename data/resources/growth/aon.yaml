@@ -1,13 +1,17 @@
 id: aon
 name: Aon
-url: https://www.aon.com/
+url: "https://www.aon.com/"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A risk and insurance firm. It gives risk consulting, insurance brokerage, health and benefits, and retirement advice. It serves businesses and groups.
+description: "A risk and insurance firm. It gives risk consulting, insurance brokerage, health and benefits, and retirement advice. It serves businesses and groups."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "200 Clayton Street, Suite 800, Denver, Colorado 80206"
+lat: 39.719452
+lon: -104.955771
+geo_source: "https://agent.travelers.com/co/denver/200-clayton-st-18801-39"

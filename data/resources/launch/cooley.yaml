@@ -1,15 +1,19 @@
 id: cooley
 name: Cooley
-url: https://www.cooley.com/about/offices/colorado
+url: "https://www.cooley.com/about/offices/colorado"
 stage: launch
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A law firm. It offers corporate and intellectual property services. It also has Cooley Go for founders starting and building a business.
+description: "A law firm. It offers corporate and intellectual property services. It also has Cooley Go for founders starting and building a business."
 tags:
   - legal
   - boulder
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1144 15th Street, Suite 2300, Denver, Colorado 80202"
+lat: 39.747066
+lon: -104.997152
+geo_source: "https://www.cooley.com/about/geographies/colorado"

@@ -1,11 +1,11 @@
 id: durango-space
-name: Durango Space
-url: https://www.durangospace.com/
+name: "Durango Space"
+url: "https://www.durangospace.com/"
 stage: launch
 substage: develop
 city: Durango
 type: coworking
-description: Downtown Durango coworking hub providing private offices, dedicated desks, meeting rooms, and peer community meetups for Southwest Colorado founders and remote builders.
+description: "Downtown Durango coworking hub providing private offices, dedicated desks, meeting rooms, and peer community meetups for Southwest Colorado founders and remote builders."
 tags:
   - coworking
   - community
@@ -13,6 +13,9 @@ tags:
   - therma-caldera
 source: cs
 status: active
-last_checked: "2026-12-10"
-
+last_checked: "2026-12-22"
 added: "2026-12-10"
+address: "101 W 11th Street, Suite 109, Durango, Colorado 81301"
+lat: 37.275587
+lon: -107.880441
+geo_source: "https://www.durangospace.com/"

@@ -1,13 +1,17 @@
 id: protiviti
 name: Protiviti
-url: https://www.protiviti.com/US-en
+url: "https://www.protiviti.com/US-en"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A consulting firm. It covers AI, cybersecurity, risk, audit, finance and technology. It serves groups in many industries.
+description: "A consulting firm. It covers AI, cybersecurity, risk, audit, finance and technology. It serves groups in many industries."
 tags:
   - consulting
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1125 Seventeenth Street, Suite 825, Denver, Colorado 80202"
+lat: 39.748941
+lon: -104.994545
+geo_source: "https://www.clearlyrated.com/management-consulting/co-usa/denver-co/protiviti-inc-denver-co"

@@ -1,13 +1,17 @@
 id: armory-on-cleveland
-name: Armory on Cleveland
-url: https://armorycoworking.com/
+name: "Armory on Cleveland"
+url: "https://armorycoworking.com/"
 stage: launch
 substage: service-providers
 city: Loveland
 type: coworking
-description: A coworking space in Loveland.
+description: "A coworking space in Loveland."
 tags:
   - coworking
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "411 N Railroad Ave, Loveland, Colorado 80537"
+lat: 40.395639
+lon: -105.076694
+geo_source: "https://armorycoworking.com/"

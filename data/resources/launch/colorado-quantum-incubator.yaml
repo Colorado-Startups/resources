@@ -15,3 +15,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "5555 Central Ave, Boulder, Colorado 80301"
+lat: 40.02006
+lon: -105.221306
+geo_source: "https://quantumincubator.org/"

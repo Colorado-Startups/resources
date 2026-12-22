@@ -1,13 +1,17 @@
 id: compri-consulting
-name: Compri Consulting
-url: https://compri.com/
+name: "Compri Consulting"
+url: "https://compri.com/"
 stage: growth
 substage: service-providers
-city: Denver
+city: Glendale
 type: service-provider
-description: A Denver-area IT staffing firm. It places IT consultants in contract and career roles. It sends employers pre-screened applicants.
+description: "A Denver-area IT staffing firm. It places IT consultants in contract and career roles. It sends employers pre-screened applicants."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "720 S Colorado Blvd, Ste 710-S, Glendale, Colorado 80246"
+lat: 39.70322
+lon: -104.940645
+geo_source: "https://compri.com/contact-us/"

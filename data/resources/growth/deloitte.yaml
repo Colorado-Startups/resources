@@ -1,15 +1,19 @@
 id: deloitte
 name: Deloitte
-url: https://www2.deloitte.com/us/en.html
+url: "https://www2.deloitte.com/us/en.html"
 stage: growth
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A services firm. It offers audit and assurance, tax, consulting and cyber services. It works with groups in many industries.
+description: "A services firm. It offers audit and assurance, tax, consulting and cyber services. It works with groups in many industries."
 tags:
   - accounting
   - colorado-springs
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1601 Wewatta Street, Suite 400, Denver, Colorado 80202"
+lat: 39.753275
+lon: -105.002579
+geo_source: "https://www.deloitte.com/us/en/offices/office-locator/denver.html"

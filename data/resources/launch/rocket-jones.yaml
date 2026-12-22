@@ -1,13 +1,17 @@
 id: rocket-jones
-name: Rocket Jones
-url: https://rocketjones.com/
+name: "Rocket Jones"
+url: "https://rocketjones.com/"
 stage: launch
 substage: service-providers
-city: Fort Collins
+city: "Fort Collins"
 type: service-provider
-description: Fort Collins firm that builds custom web, mobile and cloud software for growing businesses.
+description: "Fort Collins firm that builds custom web, mobile and cloud software for growing businesses."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3207 Red Mountain Drive, Fort Collins, Colorado 80522"
+lat: 40.544184
+lon: -105.030843
+geo_source: "https://www.trademarkia.com/rocket-jones-99379742"

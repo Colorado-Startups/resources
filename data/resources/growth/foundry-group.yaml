@@ -11,4 +11,8 @@ tags:
   - series-b
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1050 Walnut Street, Suite 210, Boulder, Colorado 80302"
+lat: 40.016431
+lon: -105.281498
+geo_source: "https://www.sec.gov/Archives/edgar/data/1646482/000164648215000001/xslFormDX01/primary_doc.xml"

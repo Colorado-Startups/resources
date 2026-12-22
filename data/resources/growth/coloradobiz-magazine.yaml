@@ -3,11 +3,15 @@ name: "ColoradoBiz Magazine"
 url: "https://coloradobiz.com/"
 stage: growth
 substage: service-providers
-city: statewide
+city: Denver
 type: media
 description: "Regional news outlet. Listed in the Ecosystem Canvas for founders at the growth stage."
 tags:
   - news
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1780 S Bellaire St, Denver, Colorado 80222"
+lat: 39.684555
+lon: -104.937249
+geo_source: "https://web.bestchamber.com/Newspapers-Publications?ysort=true"

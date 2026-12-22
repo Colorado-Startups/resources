@@ -1,11 +1,11 @@
 id: cochran-freund-and-young-llc
-name: Cochran Freund & Young, LLC
-url: https://patentlegal.com/
+name: "Cochran Freund & Young, LLC"
+url: "https://patentlegal.com/"
 stage: growth
 substage: service-providers
-city: statewide
+city: "Fort Collins"
 type: service-provider
-description: A Colorado law firm. It deals with intellectual property. That means patents, trademarks, copyrights and trade secrets.
+description: "A Colorado law firm. It deals with intellectual property. That means patents, trademarks, copyrights and trade secrets."
 tags:
   - legal
   - patents
@@ -13,4 +13,8 @@ tags:
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "2026 Caribou Drive, Suite 201, Fort Collins, Colorado 80525"
+lat: 40.530791
+lon: -105.04059
+geo_source: "https://patentlegal.com/contact-us/"

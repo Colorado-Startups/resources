@@ -1,11 +1,11 @@
 id: greystone-technology
-name: Greystone Technology
-url: https://www.greystonetech.com/
+name: "Greystone Technology"
+url: "https://www.greystonetech.com/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: Managed IT support, consulting, cybersecurity, and web and app development for businesses, including startups.
+description: "Managed IT support, consulting, cybersecurity, and web and app development for businesses, including startups."
 tags:
   - software
   - boulder
@@ -13,4 +13,8 @@ tags:
   - fort-collins
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "3801 E Florida Ave, Denver, Colorado 80210"
+lat: 39.689375
+lon: -104.942952
+geo_source: "https://www.greystonetech.com/our-locations/"

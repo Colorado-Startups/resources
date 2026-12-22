@@ -1,13 +1,17 @@
 id: access-mode
-name: Access Mode
-url: https://www.accessmode.org/
+name: "Access Mode"
+url: "https://www.accessmode.org/"
 stage: launch
 substage: develop
 city: Denver
 type: accelerator
-description: Denver accelerator with an MVP Lab for Black, Latino, Asian American and Pacific Islander, and Indigenous tech founders. Offers mentoring, capital, business training and tech guidance.
+description: "Denver accelerator with an MVP Lab for Black, Latino, Asian American and Pacific Islander, and Indigenous tech founders. Offers mentoring, capital, business training and tech guidance."
 tags:
   - accelerator
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "2130 Arapahoe St, Denver, Colorado 80205"
+lat: 39.752794
+lon: -104.989184
+geo_source: "https://www.coloradogives.org/"

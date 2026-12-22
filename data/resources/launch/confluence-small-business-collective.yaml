@@ -14,3 +14,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "75 Waneka Parkway, Lafayette, Colorado 80026"
+lat: 39.989368
+lon: -105.09166
+geo_source: "https://www.confluencesbc.com/contact"

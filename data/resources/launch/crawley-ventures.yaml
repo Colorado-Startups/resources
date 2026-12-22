@@ -1,14 +1,18 @@
 id: crawley-ventures
-name: Crawley Ventures
-url: http://www.crawleyventures.com/
+name: "Crawley Ventures"
+url: "http://www.crawleyventures.com/"
 stage: launch
 substage: investors
-city: statewide
+city: Denver
 type: investor
-description: A Denver private investment arm of Crawley Petroleum. It partners with founders across industries and stages. It looks for early revenue and customer adoption.
+description: "A Denver private investment arm of Crawley Petroleum. It partners with founders across industries and stages. It looks for early revenue and customer adoption."
 tags:
   - seed
   - venture-capital
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "600 South Cherry Street, Suite 1125, Denver, Colorado 80246"
+lat: 39.706133
+lon: -104.933324
+geo_source: "https://www.crawleyventures.com/"

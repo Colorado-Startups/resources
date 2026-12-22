@@ -1,13 +1,17 @@
 id: jombine
 name: Jombine
-url: http://jombine.com/
+url: "http://jombine.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: Denver recruiting firm that matches job seekers with employers by skills and culture.
+description: "Denver recruiting firm that matches job seekers with employers by skills and culture."
 tags:
   - hiring
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "7100 Broadway, Suite 1M, Denver, Colorado 80221"
+lat: 39.825166
+lon: -104.987312
+geo_source: "https://www.jombine.com/candidate-terms-of-services"

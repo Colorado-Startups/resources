@@ -1,13 +1,17 @@
 id: mcneil-center-for-entrepreneurship-and-innovation
-name: McNeil Center for Entrepreneurship & Innovation
-url: https://innovation.mines.edu/
+name: "McNeil Center for Entrepreneurship & Innovation"
+url: "https://innovation.mines.edu/"
 stage: idea
 substage: educate
 city: Golden
 type: education
-description: The Colorado School of Mines entrepreneurship and innovation network in Golden. It includes the McNeil Center, the Innovation Hub, makerspaces and tech transfer, for students, faculty and staff.
+description: "The Colorado School of Mines entrepreneurship and innovation network in Golden. It includes the McNeil Center, the Innovation Hub, makerspaces and tech transfer, for students, faculty and staff."
 tags:
   - entrepreneurship
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "1600 Jackson Street, Suite 380, Golden, Colorado 80401"
+lat: 39.752634
+lon: -105.217224
+geo_source: "https://volunteer.mines.edu/agency/detail/?agency_id=132803"

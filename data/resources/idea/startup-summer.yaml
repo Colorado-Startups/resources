@@ -1,13 +1,17 @@
 id: startup-summer
-name: Startup Summer
-url: https://siliconflatirons.org/initiatives/entrepreneurship-initiative/community-programs/startup-summer/
+name: "Startup Summer"
+url: "https://siliconflatirons.org/initiatives/entrepreneurship-initiative/community-programs/startup-summer/"
 stage: idea
 substage: educate
-city: statewide
+city: Boulder
 type: education
-description: A Silicon Flatirons summer program for undergraduates interning at Front Range startups. It has weekly sessions from Colorado founders and executives. It also has a team venture and a pitch contest.
+description: "A Silicon Flatirons summer program for undergraduates interning at Front Range startups. It has weekly sessions from Colorado founders and executives. It also has a team venture and a pitch contest."
 tags:
   - entrepreneurship
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "2450 Kittredge Loop Drive, 401 UCB, Boulder, Colorado 80309"
+lat: 40.003295
+lon: -105.263451
+geo_source: "https://siliconflatirons.org/initiatives/entrepreneurship-initiative/startup-summer/"

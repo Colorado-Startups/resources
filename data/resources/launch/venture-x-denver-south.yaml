@@ -13,3 +13,7 @@ source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "2000 S Colorado Blvd, Tower 1, Suite 2000, Denver, Colorado 80222"
+lat: 39.680262
+lon: -104.940578
+geo_source: "https://venturex.com/locations/usa/co/denver-south/"

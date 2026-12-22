@@ -1,13 +1,17 @@
 id: mccarthy-garber-law
-name: McCarthy Garber Law
-url: https://mccarthygarberlaw.com/
+name: "McCarthy Garber Law"
+url: "https://mccarthygarberlaw.com/"
 stage: launch
 substage: service-providers
 city: Denver
 type: service-provider
-description: A Denver business law firm. It advises startups and other companies. It covers corporate matters and technology law.
+description: "A Denver business law firm. It advises startups and other companies. It covers corporate matters and technology law."
 tags:
   - legal
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "501 S. Cherry Street, Suite 1100, Denver, Colorado 80246"
+lat: 39.707368
+lon: -104.933473
+geo_source: "https://newmedialaw.proskauer.com/wp-content/uploads/sites/49/2021/11/SouthwestVKiwi-Joint-Notice-of-Settlement.pdf"

@@ -10,4 +10,8 @@ tags:
   - coding
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "2197 South University Boulevard, Denver, Colorado 80210"
+lat: 39.676722
+lon: -104.959465
+geo_source: "https://www.du.edu/continuing-education/course/coding-boot-camp"

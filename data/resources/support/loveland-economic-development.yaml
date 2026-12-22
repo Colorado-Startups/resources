@@ -13,3 +13,7 @@ source: cs
 status: active
 last_checked: "2026-12-22"
 added: "2026-12-22"
+address: "500 East 3rd Street, Suite 310, Loveland, Colorado 80537"
+lat: 40.394312
+lon: -105.070544
+geo_source: "https://lovelandeconomicdevelopment.org/"

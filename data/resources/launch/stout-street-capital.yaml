@@ -1,15 +1,19 @@
 id: stout-street-capital
-name: Stout Street Capital
-url: https://stoutstreetcapital.com/
+name: "Stout Street Capital"
+url: "https://stoutstreetcapital.com/"
 stage: launch
 substage: investors
 city: Denver
 type: investor
-description: A Denver seed-stage venture firm. It writes the first institutional check for deep tech founders in Colorado and the Rocky Mountain region. It invests across energy, biotech, aerospace and quantum.
+description: "A Denver seed-stage venture firm. It writes the first institutional check for deep tech founders in Colorado and the Rocky Mountain region. It invests across energy, biotech, aerospace and quantum."
 tags:
   - seed
   - venture-capital
   - technology
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-22"
+address: "205 Detroit Street Fl 2, Denver, Colorado 80206"
+lat: 39.719517
+lon: -104.954699
+geo_source: "https://www.sec.gov/Archives/edgar/data/2156494/000215649426000001/xslFormDX01/primary_doc.xml"

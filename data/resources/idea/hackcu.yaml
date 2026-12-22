@@ -1,13 +1,17 @@
 id: hackcu
 name: HackCU
-url: https://hackcu.org/
+url: "https://hackcu.org/"
 stage: idea
 substage: validate
 city: Boulder
 type: event
-description: Free student hackathon in Boulder with meals, workshops and prize tracks, open to first-time hackers.
+description: "Free student hackathon in Boulder with meals, workshops and prize tracks, open to first-time hackers."
 tags:
   - hackathon
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1610 Pleasant St, Boulder, Colorado 80309"
+lat: 40.009188
+lon: -105.271825
+geo_source: "https://hackcu.org/"

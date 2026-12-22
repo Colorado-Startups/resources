@@ -1,11 +1,11 @@
 id: bryan-cave-leighton-paisner
-name: Bryan Cave Leighton Paisner
-url: https://www.bclplaw.com/en-US/
+name: "Bryan Cave Leighton Paisner"
+url: "https://www.bclplaw.com/en-US/"
 stage: launch
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
-description: A law firm with offices in Boulder and Denver. It handles corporate transactions, finance, real estate and tax matters.
+description: "A law firm with offices in Boulder and Denver. It handles corporate transactions, finance, real estate and tax matters."
 tags:
   - legal
   - boulder
@@ -13,4 +13,8 @@ tags:
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1700 Lincoln Street, Suite 4100, Denver, Colorado 80203"
+lat: 39.743336
+lon: -104.986041
+geo_source: "https://www.bclplaw.com/en-US/offices/index.html"

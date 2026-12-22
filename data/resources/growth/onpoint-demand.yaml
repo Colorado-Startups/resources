@@ -1,13 +1,17 @@
 id: onpoint-demand
-name: OnPoint Demand
-url: http://www.onpointdemand.com/
+name: "OnPoint Demand"
+url: "http://www.onpointdemand.com/"
 stage: growth
 substage: service-providers
-city: Denver
+city: Centennial
 type: service-provider
-description: A marketing agency in Denver.
+description: "A marketing agency in Denver."
 tags:
   - marketing
 source: canvas-2026
 status: active
-last_checked: "2026-10-08"
+last_checked: "2026-12-22"
+address: "7724 S. Lafayette Court, Centennial, Colorado 80122"
+lat: 39.575622
+lon: -104.9727
+geo_source: "https://www.coloradosos.gov/pubs/business/fraudWorkingGroupArchive/2022/AttachmentA-BusinessEntitiesColorado091822-092422.xlsx"

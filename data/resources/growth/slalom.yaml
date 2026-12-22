@@ -1,13 +1,17 @@
 id: slalom
 name: Slalom
-url: https://www.slalom.com/home
+url: "https://www.slalom.com/home"
 stage: growth
 substage: service-providers
 city: Denver
 type: service-provider
-description: A firm that sells business, technology and AI consulting. It serves established enterprises and public-sector organizations. Its clients work in healthcare, financial services and manufacturing.
+description: "A firm that sells business, technology and AI consulting. It serves established enterprises and public-sector organizations. Its clients work in healthcare, financial services and manufacturing."
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1899 Wynkoop Street, 8th Floor, Denver, Colorado 80202"
+lat: 39.754695
+lon: -104.997382
+geo_source: "https://www.slalom.com/us/en/who-we-are/locations/denver"

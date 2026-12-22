@@ -1,14 +1,18 @@
 id: csu-demo-day
-name: CSU Demo Day
-url: https://www.csudemoday.org/
+name: "CSU Demo Day"
+url: "https://www.csudemoday.org/"
 stage: launch
 substage: develop
-city: Fort Collins
+city: "Fort Collins"
 type: event
-description: A yearly Colorado State University showcase. Graduate students and postdocs present posters, and entrepreneurs meet local emerging companies.
+description: "A yearly Colorado State University showcase. Graduate students and postdocs present posters, and entrepreneurs meet local emerging companies."
 tags:
   - pitch
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "1101 Center Ave Mall, Fort Collins, Colorado 80521"
+lat: 40.572787
+lon: -105.083787
+geo_source: "https://www.csudemoday.org/"

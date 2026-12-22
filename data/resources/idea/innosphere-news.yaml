@@ -3,11 +3,15 @@ name: "Innosphere News"
 url: "https://innosphere.org/news"
 stage: idea
 substage: educate
-city: online
+city: "Fort Collins"
 type: media
 description: "News source covering Colorado startups. Listed in the Ecosystem Canvas for founders at the idea stage."
 tags:
   - news
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "320 E Vine Dr #101, Fort Collins, Colorado 80524"
+lat: 40.596189
+lon: -105.073147
+geo_source: "https://innosphere.org/news"

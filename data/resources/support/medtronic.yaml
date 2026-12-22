@@ -1,13 +1,17 @@
 id: medtronic
 name: Medtronic
-url: https://www.medtronic.com/
+url: "https://www.medtronic.com/"
 stage: support
 substage: organizations
-city: Louisville
+city: Lafayette
 type: other
-description: Medical tech such as robot-assisted surgery systems. It has implantable devices too. It is for healthcare professionals. It has an office in Louisville.
+description: "Medical tech such as robot-assisted surgery systems. It has implantable devices too. It is for healthcare professionals. It has an office in Louisville."
 tags:
   - corporate
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "200 Medtronic Drive, Lafayette, Colorado 80026"
+lat: 39.962766
+lon: -105.088331
+geo_source: "https://realcapitalsolutions.com/asset/medtronic-lafayette-campus/"
