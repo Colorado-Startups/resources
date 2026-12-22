@@ -1,0 +1,16 @@
+id: r7-partners
+name: "R7 Partners"
+url: "https://www.r7.vc/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Early-stage venture firm with a Denver, Colorado presence backing physical artificial intelligence and hard-tech startups."
+tags:
+  - venture-capital
+  - deep-tech
+  - seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

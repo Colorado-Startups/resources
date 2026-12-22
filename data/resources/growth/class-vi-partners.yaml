@@ -1,0 +1,16 @@
+id: class-vi-partners
+name: "Class VI Partners"
+url: "https://www.classvipartners.com/"
+stage: growth
+substage: service-providers
+city: Denver
+type: service-provider
+description: "Denver investment banking and mergers advisory firm helping founders prepare for exits, recapitalizations, and growth financings."
+tags:
+  - finance
+  - consulting
+  - growth
+source: builtin-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

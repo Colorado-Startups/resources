@@ -1,0 +1,15 @@
+id: business-foundry
+name: "Business Foundry"
+url: "https://businessfoundry.com/"
+stage: launch
+substage: develop
+city: "Lone Tree"
+type: accelerator
+description: "Lone Tree business campus, accelerator, coworking space, and event venue offering coaching, marketing, and accounting support for founders."
+tags:
+  - accelerator
+  - coworking
+source: builtin-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

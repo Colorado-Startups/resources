@@ -1,0 +1,15 @@
+id: coharbor
+name: CoHarbor
+url: "https://coharbor.com/"
+stage: launch
+substage: develop
+city: "Colorado Springs"
+type: coworking
+description: "Colorado Springs collaborative coworking space and community hub offering private offices, meeting rooms, and founder workshops."
+tags:
+  - coworking
+  - community
+source: builtin-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

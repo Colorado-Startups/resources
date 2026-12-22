@@ -1,0 +1,16 @@
+id: mad-agriculture
+name: "Mad Agriculture"
+url: "https://madagriculture.org/"
+stage: launch
+substage: investors
+city: Boulder
+type: nonprofit
+description: "Boulder organization combining ecological planning, markets, and regenerative agriculture capital for farmers and food founders."
+tags:
+  - climate
+  - nonprofit
+  - funding
+source: builtin-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

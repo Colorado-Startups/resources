@@ -1,0 +1,16 @@
+id: bow-river-capital
+name: "Bow River Capital"
+url: "https://bowrivercapital.com/"
+stage: growth
+substage: investors
+city: Denver
+type: investor
+description: "Denver alternative asset manager and private equity firm providing growth capital to software and lower middle-market companies."
+tags:
+  - private-equity
+  - growth
+  - investors
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,16 @@
+id: monarch-investment-group
+name: "Monarch Investment and Management Group"
+url: "https://www.mimginvestment.com/"
+stage: growth
+substage: investors
+city: statewide
+type: investor
+description: "Private real estate investment and management firm headquartered in Franktown, Colorado deploying growth and acquisition capital."
+tags:
+  - private-equity
+  - real-estate
+  - growth
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

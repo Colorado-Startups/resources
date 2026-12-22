@@ -1,0 +1,16 @@
+id: bitkraft-ventures
+name: "BITKRAFT Ventures"
+url: "https://www.bitkraft.vc/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Global venture capital firm with a Denver, Colorado presence investing in gaming, interactive media, and digital entertainment startups."
+tags:
+  - venture-capital
+  - seed
+  - series-a
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

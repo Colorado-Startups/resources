@@ -1,0 +1,16 @@
+id: crescendo-capital-partners
+name: "Crescendo Capital Partners"
+url: "https://www.crescendocp.com/"
+stage: growth
+substage: investors
+city: Centennial
+type: investor
+description: "Centennial private investment firm providing seed through growth capital to operating businesses across Colorado and the United States."
+tags:
+  - private-equity
+  - growth
+  - investors
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

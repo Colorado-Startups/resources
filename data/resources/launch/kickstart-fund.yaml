@@ -1,0 +1,16 @@
+id: kickstart-fund
+name: "Kickstart Fund"
+url: "https://kickstart.com/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Pre-seed and seed venture capital firm dedicated to backing early-stage technology founders across Colorado and Utah."
+tags:
+  - venture-capital
+  - pre-seed
+  - seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,16 @@
+id: hannah-grey-ventures
+name: "Hannah Grey Ventures"
+url: "https://www.hannahgrey.com/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Thesis-led early-stage venture capital firm active in Denver, Colorado and New York investing in pre-seed and seed startups."
+tags:
+  - venture-capital
+  - seed
+  - pre-seed
+source: caruso-ventures
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
