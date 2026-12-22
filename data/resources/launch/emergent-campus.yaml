@@ -5,7 +5,7 @@ stage: launch
 substage: develop
 city: Florence
 type: incubator
-description: "Rural innovation and workforce nonprofit with operating campuses in Florence and Trinidad, Colorado (and a planned Pueblo office), offering incubation, training, offices and gathering space."
+description: "Rural innovation and workforce nonprofit with operating campuses in Florence and Trinidad, Colorado (and a planned Pueblo office), offering incubation, training, offices and event space."
 tags:
   - incubator
   - workforce
