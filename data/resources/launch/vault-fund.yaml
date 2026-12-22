@@ -5,7 +5,7 @@ stage: launch
 substage: investors
 city: Boulder
 type: investor
-description: "Boulder venture fund backing early-stage founders and company-building teams across seed and Series A stages."
+description: "Boulder fund backing company-building firms, venture studios, and roll-up platforms across private equity and venture capital."
 tags:
   - venture-capital
   - seed

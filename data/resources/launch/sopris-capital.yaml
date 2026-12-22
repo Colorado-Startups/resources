@@ -5,7 +5,7 @@ stage: launch
 substage: investors
 city: Aspen
 type: investor
-description: "Aspen venture capital firm investing in seed and Series A software and technology-enabled businesses."
+description: "Aspen long-term investment firm spanning growth, private equity, real estate, and special situations."
 tags:
   - venture-capital
   - seed

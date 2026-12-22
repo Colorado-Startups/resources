@@ -5,7 +5,7 @@ stage: launch
 substage: investors
 city: Boulder
 type: investor
-description: "Boulder early-stage investment group backing seed through Series B consumer and technology companies in Colorado."
+description: "Boulder referral-based private investment club evaluating member-referred alternative investments across asset classes."
 tags:
   - venture-capital
   - seed
