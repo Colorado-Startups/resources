@@ -1,11 +1,11 @@
 id: startup-colorado-founder-coopetition
-name: "Startup Colorado Founder Coopetition"
+name: "Startup Colorado Accelerators"
 url: "https://startupcolorado.org/founders/accelerators/"
 stage: launch
 substage: develop
 city: statewide
 type: accelerator
-description: "Startup Colorado accelerator programming combining peer collaboration and mentorship to help rural Colorado founders build investment-ready companies."
+description: "Startup Colorado accelerator programs including Idea Factory for early-stage founders and Growth Challenge for rural Colorado ventures with market validation."
 tags:
   - accelerator
   - rural

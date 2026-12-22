@@ -5,7 +5,7 @@ stage: launch
 substage: develop
 city: Sterling
 type: coworking
-description: "Coworking community in Sterling, Colorado built with local economic development partners to support Eastern Plains founders and remote workers."
+description: "Coworking community in Sterling, Colorado built with Logan County partners to support Eastern Plains founders and remote workers."
 tags:
   - coworking
   - rural

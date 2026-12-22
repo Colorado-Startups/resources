@@ -5,7 +5,7 @@ stage: launch
 substage: develop
 city: Frisco
 type: coworking
-description: "Coworking and meeting space in Frisco, Colorado offering 24-hour desk access, private offices and conference rooms for Summit County founders."
+description: "Coworking and meeting space in Frisco, Colorado offering 24-hour desk access, private offices and meeting rooms for Summit County founders."
 tags:
   - coworking
   - offices

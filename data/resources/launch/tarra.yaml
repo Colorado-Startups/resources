@@ -5,11 +5,10 @@ stage: launch
 substage: develop
 city: Denver
 type: coworking
-description: "Design-forward coworking, private office and event campus in Denver serving entrepreneurs, executives and growing teams."
+description: "Design-forward coworking, private office and gathering campus in Denver serving entrepreneurs, executives and growing teams."
 tags:
   - coworking
   - offices
-  - events
 source: colorado-startup-resources
 status: active
 last_checked: "2026-12-22"

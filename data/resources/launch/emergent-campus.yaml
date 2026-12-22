@@ -3,9 +3,9 @@ name: "Emergent Campus"
 url: "https://www.emergentcampus.org/"
 stage: launch
 substage: develop
-city: Canon City
+city: Florence
 type: incubator
-description: "Rural innovation and workforce nonprofit campus in Southern Colorado providing incubation, training, offices and event space across Fremont, Pueblo and Las Animas counties."
+description: "Rural innovation and workforce nonprofit with operating campuses in Florence and Trinidad, Colorado (and a planned Pueblo office), offering incubation, training, offices and gathering space."
 tags:
   - incubator
   - workforce
