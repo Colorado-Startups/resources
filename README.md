@@ -9,6 +9,7 @@
 | --- | ---: |
 | Cataloged resources | 834 |
 | Active resources | 761 (`91.2%`) |
+| Geocoded active physical | 497 / 621 (`80.03%`; `140` statewide or online) |
 | In review | 0 |
 | Retired records kept for history | 73 |
 | Documented shared-domain hosts | 30 (`0` unannotated warnings) |
@@ -57,22 +58,22 @@ flowchart LR
 | Category | Resources | Primary founder question |
 | --- | ---: | --- |
 | Service providers | 179 | Who can help execute? |
-| Communities and spaces | 144 | Where can founders gather? |
-| Funding | 166 | Where can capital fit? |
+| Communities and spaces | 145 | Where can founders gather? |
+| Funding | 210 | Where can capital fit? |
 | Events | 63 | What can founders attend? |
-| Programs | 53 | Which structured program fits? |
+| Programs | 54 | Which structured program fits? |
 | Economic development | 88 | Which public or nonprofit group helps? |
 | Workforce development | 44 | Where can people build skills? |
 | Universities and research | 26 | Where can research become a company? |
-| Media | 22 | Who covers the ecosystem? |
+| Media | 23 | Who covers the ecosystem? |
 | Job sources | 2 | Where can startup talent connect? |
 
 | Ecosystem Canvas stage | Resources | Focus |
 | --- | ---: | --- |
 | Idea | 168 | Explore, learn and validate |
-| Launch | 364 | Build, form and enter the market |
-| Growth | 123 | Scale customers, team and capital |
-| Support | 132 | Ongoing cross-stage support |
+| Launch | 395 | Build, form and enter the market |
+| Growth | 138 | Scale customers, team and capital |
+| Support | 133 | Ongoing cross-stage support |
 
 ## 🔌 Connect Resourcus
 
