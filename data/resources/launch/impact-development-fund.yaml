@@ -1,0 +1,17 @@
+id: impact-development-fund
+name: "Impact Development Fund"
+url: "https://impactdf.org/"
+stage: launch
+substage: investors
+city: Loveland
+type: investor
+description: "Nonprofit CDFI lender based in Loveland with a Montrose presence providing community development and affordable housing financing across Colorado."
+tags:
+  - cdfi
+  - loans
+  - community
+  - nonprofit
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

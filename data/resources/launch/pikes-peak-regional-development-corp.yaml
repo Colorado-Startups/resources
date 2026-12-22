@@ -1,0 +1,17 @@
+id: pikes-peak-regional-development-corp
+name: "Pikes Peak Business Lending"
+url: "https://www.businesslending1.com/"
+stage: launch
+substage: investors
+city: "Colorado Springs"
+type: investor
+description: "Certified development company in Colorado Springs offering SBA 504 lending and borrower support for growing Colorado businesses."
+tags:
+  - loans
+  - finance
+  - sba
+  - economic-development
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

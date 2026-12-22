@@ -1,0 +1,17 @@
+id: premier-farm-credit
+name: "Premier Farm Credit"
+url: "https://premieraca.com/"
+stage: launch
+substage: investors
+city: Sterling
+type: investor
+description: "Agricultural lending cooperative based in Sterling offering loans, leasing, and financial services across Northeastern Colorado."
+tags:
+  - loans
+  - agriculture
+  - rural
+  - eastern-plains
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

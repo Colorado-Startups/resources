@@ -1,0 +1,17 @@
+id: community-college-of-aurora
+name: "Community College of Aurora"
+url: "https://ccaurora.edu/"
+stage: idea
+substage: educate
+city: Aurora
+type: education
+description: "Public community college serving Aurora and Centennial with technical certificates, workforce training, and transfer degrees."
+tags:
+  - training
+  - workforce
+  - skills
+  - aurora
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

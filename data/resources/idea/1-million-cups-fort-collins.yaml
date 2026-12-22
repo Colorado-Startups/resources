@@ -1,0 +1,17 @@
+id: 1-million-cups-fort-collins
+name: "1 Million Cups Fort Collins"
+url: "https://www.1millioncups.com/s/account/0014W00002AqQe0QAF/fort-collins-co"
+stage: idea
+substage: validate
+city: "Fort Collins"
+type: event
+description: "Weekly Fort Collins chapter of 1 Million Cups hosting founder presentations and community Q&A in Northern Colorado."
+tags:
+  - events
+  - community
+  - pitch
+  - northern-colorado
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

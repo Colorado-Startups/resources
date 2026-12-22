@@ -1,0 +1,17 @@
+id: cobank
+name: CoBank
+url: "https://www.cobank.com/"
+stage: growth
+substage: investors
+city: "Greenwood Village"
+type: investor
+description: "Cooperative bank headquartered in Greenwood Village providing loans and capital solutions for agribusiness and rural infrastructure."
+tags:
+  - banking
+  - loans
+  - rural
+  - agriculture
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

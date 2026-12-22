@@ -1,0 +1,17 @@
+id: boulder-county-workforce
+name: "Workforce Boulder County"
+url: "https://bouldercounty.gov/departments/community-services/workforce-boulder-county/"
+stage: support
+substage: organizations
+city: Boulder
+type: government
+description: "Boulder County workforce center offering free employer recruiting, training referrals, and talent development across Boulder Valley."
+tags:
+  - workforce
+  - training
+  - hiring
+  - boulder
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

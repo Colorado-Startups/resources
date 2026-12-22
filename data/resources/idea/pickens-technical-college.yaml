@@ -1,0 +1,17 @@
+id: pickens-technical-college
+name: "Pickens Technical College"
+url: "https://pickenstech.aurorak12.org/"
+stage: idea
+substage: educate
+city: Aurora
+type: education
+description: "Career and technical education college in Aurora providing hands-on industry certifications for Colorado employers and students."
+tags:
+  - training
+  - workforce
+  - skills
+  - aurora
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

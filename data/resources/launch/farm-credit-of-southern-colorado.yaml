@@ -1,0 +1,17 @@
+id: farm-credit-of-southern-colorado
+name: "Farm Credit of Southern Colorado"
+url: "https://aglending.com/"
+stage: launch
+substage: investors
+city: "Colorado Springs"
+type: investor
+description: "Member-owned cooperative headquartered in Colorado Springs providing land, operating, and equipment loans for Southern Colorado agribusinesses."
+tags:
+  - loans
+  - agriculture
+  - rural
+  - finance
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

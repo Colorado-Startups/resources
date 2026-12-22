@@ -1,0 +1,17 @@
+id: colorado-mountain-college
+name: "Colorado Mountain College"
+url: "https://coloradomtn.edu/"
+stage: idea
+substage: educate
+city: "Glenwood Springs"
+type: education
+description: "Public college serving eleven mountain Colorado campuses with degrees, technical certificates, and regional workforce training."
+tags:
+  - training
+  - workforce
+  - skills
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

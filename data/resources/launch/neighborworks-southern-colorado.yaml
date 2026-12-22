@@ -1,0 +1,17 @@
+id: neighborworks-southern-colorado
+name: "NeighborWorks Southern Colorado Business Lending"
+url: "https://nwsoco.org/what-we-do/community-lending/business-loans.html"
+stage: launch
+substage: investors
+city: Pueblo
+type: investor
+description: "Community lending arm in Pueblo offering CDBG and regional small business loan funds across Southern Colorado."
+tags:
+  - loans
+  - cdfi
+  - rural
+  - southern-colorado
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

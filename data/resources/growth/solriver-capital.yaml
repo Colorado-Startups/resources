@@ -1,0 +1,17 @@
+id: solriver-capital
+name: "SolRiver Capital"
+url: "https://solrivercapital.com/"
+stage: growth
+substage: investors
+city: Denver
+type: investor
+description: "Denver-based clean energy investment fund financing, acquiring, and operating distributed commercial and community solar projects."
+tags:
+  - investors
+  - climate
+  - energy
+  - finance
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

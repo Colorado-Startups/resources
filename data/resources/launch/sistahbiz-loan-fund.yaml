@@ -1,0 +1,17 @@
+id: sistahbiz-loan-fund
+name: "Sistahbiz Global Network"
+url: "https://www.sistah.biz/"
+stage: launch
+substage: investors
+city: Denver
+type: nonprofit
+description: "Denver-based nonprofit supporting Black women entrepreneurs with strategic planning, coaching, community, and access to loan capital."
+tags:
+  - nonprofit
+  - loans
+  - community
+  - coaching
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

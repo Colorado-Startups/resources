@@ -1,0 +1,17 @@
+id: colorado-apex-accelerator
+name: "Colorado APEX Accelerator"
+url: "https://www.coloradoapex.org/"
+stage: support
+substage: organizations
+city: "Colorado Springs"
+type: nonprofit
+description: "Statewide technical assistance program providing no-cost advising for Colorado businesses pursuing federal, state, and local government contracts."
+tags:
+  - government-contracting
+  - consulting
+  - nonprofit
+  - statewide
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

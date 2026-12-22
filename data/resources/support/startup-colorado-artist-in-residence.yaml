@@ -1,0 +1,17 @@
+id: startup-colorado-artist-in-residence
+name: "Startup Colorado Artist in Residence"
+url: "https://startupcolorado.org/suco-artist-in-residence/"
+stage: support
+substage: organizations
+city: statewide
+type: nonprofit
+description: "Startup Colorado program supporting rural Colorado creatives with visibility, business growth guidance, and creative economy connections."
+tags:
+  - creative-economy
+  - rural
+  - fellowship
+  - community
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

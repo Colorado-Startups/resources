@@ -1,0 +1,17 @@
+id: startup-colorado-workforce-hub
+name: "Startup Colorado Workforce Development Resource Hub"
+url: "https://startupcolorado.org/resource-center/workforce-development-resource-hub/"
+stage: support
+substage: organizations
+city: statewide
+type: nonprofit
+description: "Startup Colorado resource hub helping rural Colorado founders and employers navigate hiring, training programs, apprenticeships, and talent development."
+tags:
+  - workforce
+  - training
+  - hiring
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

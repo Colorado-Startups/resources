@@ -628,6 +628,7 @@
     }
   },
   "shared_domain_hosts": {
+    "1millioncups.com": "1 Million Cups statewide hub and independent Colorado city chapters",
     "bdo.com": "BDO US regional offices and ACM practice share one corporate domain",
     "biz.colostate.edu": "CSU College of Business operates multiple distinct entrepreneurship centers and degree programs",
     "builtincolorado.com": "Built In Colorado directory hosts ecosystem portal and company profiles",
@@ -655,6 +656,7 @@
     "startupcolorado.org": "Startup Colorado portal, programs, communities, podcast, blog, event calendar, and rural funding database",
     "techstars.com": "Techstars Boulder accelerator, Startup Weekend, Techstars Ventures, and alumni programs",
     "ventureattractor.org": "EPIIC Venture Attractor at UCCS and Scale to $1M regional program",
-    "watson.is": "Watson Institute university campus program and Semester Accelerator"
+    "watson.is": "Watson Institute university campus program and Semester Accelerator",
+    "westslopeangels.com": "West Slope Angels statewide rural angel network and regional chapters across Western and mountain Colorado"
   }
 }

@@ -1,0 +1,17 @@
+id: chfa-business-lending
+name: "CHFA Business Lending"
+url: "https://www.chfainfo.com/business-lending"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Colorado Housing and Finance Authority business lending division supporting small businesses, nonprofits, and manufacturers statewide."
+tags:
+  - loans
+  - finance
+  - manufacturing
+  - statewide
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

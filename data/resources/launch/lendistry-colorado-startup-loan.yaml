@@ -1,0 +1,16 @@
+id: lendistry-colorado-startup-loan
+name: "Lendistry Colorado Startup Loan Fund"
+url: "https://lendistry.com/colorado-startup-loan/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Working capital loan program delivered by Lendistry in partnership with the Colorado Startup Loan Fund for Colorado small businesses."
+tags:
+  - loans
+  - finance
+  - statewide
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

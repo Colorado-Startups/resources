@@ -1,0 +1,17 @@
+id: otero-college
+name: "Otero College"
+url: "https://otero.edu/"
+stage: idea
+substage: educate
+city: "La Junta"
+type: education
+description: "Public community college in La Junta delivering career certificates, agriculture, and workforce training in Southeast Colorado."
+tags:
+  - training
+  - workforce
+  - skills
+  - southeast-colorado
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

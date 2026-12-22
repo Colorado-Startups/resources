@@ -1,0 +1,17 @@
+id: prairie-development-corporation
+name: "Prairie Development Corporation"
+url: "https://www.prairiedevelopment.com/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Regional development corporation based in Stratton, Colorado providing business loan funds and economic development across the Central Plains."
+tags:
+  - loans
+  - rural
+  - eastern-plains
+  - economic-development
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

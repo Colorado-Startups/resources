@@ -1,0 +1,17 @@
+id: emily-griffith-technical-college
+name: "Emily Griffith Technical College"
+url: "https://www.emilygriffith.edu/"
+stage: idea
+substage: educate
+city: Denver
+type: education
+description: "Public technical college in Denver offering career certificates, apprenticeships, and trades workforce training."
+tags:
+  - training
+  - workforce
+  - apprenticeships
+  - skills
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

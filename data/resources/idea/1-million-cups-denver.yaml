@@ -1,0 +1,17 @@
+id: 1-million-cups-denver
+name: "1 Million Cups Denver"
+url: "https://www.1millioncups.com/s/account/0014W00002AqQdnQAF/denver-co"
+stage: idea
+substage: validate
+city: Denver
+type: event
+description: "Weekly Denver chapter of 1 Million Cups connecting early-stage founders with peer feedback, mentorship, and local startup support."
+tags:
+  - events
+  - community
+  - pitch
+  - denver
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

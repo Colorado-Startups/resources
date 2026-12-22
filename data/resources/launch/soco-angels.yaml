@@ -1,0 +1,17 @@
+id: soco-angels
+name: "SoCo Angels"
+url: "https://socoangels.com/"
+stage: launch
+substage: investors
+city: "Colorado Springs"
+type: investor
+description: "Southern Colorado angel investor network serving founders from Colorado Springs and Pueblo to Canon City and Buena Vista."
+tags:
+  - investors
+  - seed
+  - angels
+  - southern-colorado
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

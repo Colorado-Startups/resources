@@ -1,0 +1,17 @@
+id: aims-community-college
+name: "Aims Community College"
+url: "https://www.aims.edu/"
+stage: idea
+substage: educate
+city: Greeley
+type: education
+description: "Public college in Greeley offering degree, certificate, and workforce training programs serving Northern Colorado employers."
+tags:
+  - training
+  - workforce
+  - skills
+  - northern-colorado
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

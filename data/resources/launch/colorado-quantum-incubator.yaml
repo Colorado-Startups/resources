@@ -1,0 +1,17 @@
+id: colorado-quantum-incubator
+name: "Colorado Quantum Incubator"
+url: "https://quantumincubator.org/"
+stage: launch
+substage: develop
+city: Boulder
+type: incubator
+description: "Boulder-based quantum technology incubator giving founders access to specialized hardware, labs, and technical expertise."
+tags:
+  - incubator
+  - quantum
+  - deep-tech
+  - hardware
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

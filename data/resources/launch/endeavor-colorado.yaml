@@ -1,0 +1,17 @@
+id: endeavor-colorado
+name: "Endeavor Colorado"
+url: "https://www.endeavorcolorado.org/"
+stage: launch
+substage: develop
+city: Denver
+type: accelerator
+description: "Colorado affiliate of the global Endeavor network supporting high-impact scaling founders with mentorship, global reach, and capital access."
+tags:
+  - accelerator
+  - mentoring
+  - growth
+  - community
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

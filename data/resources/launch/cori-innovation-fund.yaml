@@ -1,0 +1,17 @@
+id: cori-innovation-fund
+name: "CORI Innovation Fund"
+url: "https://www.corifund.com/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Early-stage venture fund from the Center on Rural Innovation investing in scalable tech startups headquartered in rural communities."
+tags:
+  - investors
+  - venture-capital
+  - seed
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

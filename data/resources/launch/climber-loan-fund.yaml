@@ -1,0 +1,16 @@
+id: climber-loan-fund
+name: "CLIMBER Loan Fund"
+url: "https://climber-colorado.com/small-businesses/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Colorado public-private small business loan program providing working capital financing through participating community lenders statewide."
+tags:
+  - loans
+  - finance
+  - statewide
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

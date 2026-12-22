@@ -1,0 +1,16 @@
+id: zero-gravity-capital
+name: "Zero G Capital"
+url: "https://zerogcapital.com/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Denver-based early-stage investment firm providing seed capital and hands-on support to emerging startup founders."
+tags:
+  - investors
+  - venture-capital
+  - seed
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

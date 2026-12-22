@@ -1,0 +1,17 @@
+id: west-slope-angels-telluride
+name: "West Slope Angels Telluride Chapter"
+url: "https://www.westslopeangels.com/chapter/telluride"
+stage: launch
+substage: investors
+city: Telluride
+type: investor
+description: "Telluride chapter of West Slope Angels supporting Southwest Colorado startups with local angel capital and due diligence."
+tags:
+  - investors
+  - seed
+  - angels
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

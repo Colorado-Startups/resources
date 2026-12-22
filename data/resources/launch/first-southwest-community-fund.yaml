@@ -1,0 +1,17 @@
+id: first-southwest-community-fund
+name: "First Southwest Community Fund"
+url: "https://www.fswcf.org/"
+stage: launch
+substage: investors
+city: Alamosa
+type: investor
+description: "Nonprofit CDFI headquartered in Alamosa providing loans, grants, and technical assistance to rural Colorado small businesses and nonprofits."
+tags:
+  - cdfi
+  - loans
+  - rural
+  - grants
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

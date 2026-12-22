@@ -1,0 +1,17 @@
+id: front-range-community-college
+name: "Front Range Community College"
+url: "https://www.frontrange.edu/"
+stage: idea
+substage: educate
+city: Westminster
+type: education
+description: "Community college with campuses in Westminster, Boulder County, and Fort Collins offering technical workforce and business programs."
+tags:
+  - training
+  - workforce
+  - skills
+  - front-range
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
