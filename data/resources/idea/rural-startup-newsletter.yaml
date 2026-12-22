@@ -1,0 +1,16 @@
+id: rural-startup-newsletter
+name: "The Rural Startup Newsletter"
+url: "https://ruralstartup.substack.com/"
+stage: idea
+substage: educate
+city: online
+type: media
+description: "Newsletter delivering founder advice, funding updates and rural Colorado startup ecosystem stories directly from Startup Colorado."
+tags:
+  - newsletter
+  - rural
+  - media
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

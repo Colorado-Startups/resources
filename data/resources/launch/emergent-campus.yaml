@@ -1,0 +1,16 @@
+id: emergent-campus
+name: "Emergent Campus"
+url: "https://www.emergentcampus.org/"
+stage: launch
+substage: develop
+city: Canon City
+type: incubator
+description: "Rural innovation and workforce nonprofit campus in Southern Colorado providing incubation, training, offices and event space across Fremont, Pueblo and Las Animas counties."
+tags:
+  - incubator
+  - workforce
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,16 @@
+id: startup-colorado-podcast
+name: "Startup Colorado Podcast"
+url: "https://startupcolorado.org/podcast/"
+stage: idea
+substage: educate
+city: online
+type: media
+description: "On-location podcast featuring rural Colorado founders, ecosystem builders and stories from entrepreneurial communities across the state."
+tags:
+  - podcast
+  - rural
+  - media
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

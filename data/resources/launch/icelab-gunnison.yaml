@@ -1,0 +1,16 @@
+id: icelab-gunnison
+name: "ICELab at Gunnison Valley"
+url: "https://gunnisoncrestedbutte.com/live/icelab/"
+stage: launch
+substage: develop
+city: statewide
+type: incubator
+description: "Gunnison Valley entrepreneur support center in Gunnison, Colorado offering incubation, advising, coworking and exporter programs."
+tags:
+  - incubator
+  - advising
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

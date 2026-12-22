@@ -1,0 +1,15 @@
+id: the-ambry
+name: "The Ambry"
+url: "https://www.theambrygreeley.com/"
+stage: launch
+substage: develop
+city: Greeley
+type: coworking
+description: "Independent coworking space in Greeley, Colorado built by the team behind the restored Atlas Theater for local entrepreneurs and teams."
+tags:
+  - coworking
+  - northern-colorado
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

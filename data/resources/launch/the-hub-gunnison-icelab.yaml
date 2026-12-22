@@ -1,0 +1,16 @@
+id: the-hub-gunnison-icelab
+name: "The Hub at Gunnison ICELab"
+url: "https://gunnisoncrestedbutte.com/live/icelab/the-hub/"
+stage: launch
+substage: develop
+city: statewide
+type: coworking
+description: "Office, warehouse and shared business workspace in Gunnison, Colorado operated by the ICELab to support growing Gunnison Valley ventures."
+tags:
+  - coworking
+  - offices
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

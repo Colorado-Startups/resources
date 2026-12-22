@@ -1,0 +1,16 @@
+id: startup-colorado-advisor-program
+name: "Startup Colorado Advisor Program"
+url: "https://startupcolorado.org/advisor-program/"
+stage: support
+substage: organizations
+city: statewide
+type: community
+description: "Advisor network pairing experienced operators and mentors with rural Colorado entrepreneurs through Startup Colorado."
+tags:
+  - advising
+  - mentoring
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

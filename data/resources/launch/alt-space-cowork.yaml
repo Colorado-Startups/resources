@@ -1,0 +1,16 @@
+id: alt-space-cowork
+name: "Alt Space Coworking"
+url: "https://www.altspacecowork.com/"
+stage: launch
+substage: develop
+city: Grand Junction
+type: coworking
+description: "Western Slope coworking network with locations including Grand Junction and Telluride, hosting private offices, pitch nights and community events."
+tags:
+  - coworking
+  - western-slope
+  - networking
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

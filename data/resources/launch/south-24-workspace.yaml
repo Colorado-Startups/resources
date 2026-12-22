@@ -1,0 +1,15 @@
+id: south-24-workspace
+name: "South 24 Workspace"
+url: "https://south24workspace.com/"
+stage: launch
+substage: develop
+city: Leadville
+type: coworking
+description: "Full-service coworking workspace in Leadville, Colorado supporting rural mountain entrepreneurs, remote builders and small businesses."
+tags:
+  - coworking
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

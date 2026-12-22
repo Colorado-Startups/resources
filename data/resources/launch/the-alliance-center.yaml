@@ -1,0 +1,16 @@
+id: the-alliance-center
+name: "The Alliance Center"
+url: "https://www.thealliancecenter.org/"
+stage: launch
+substage: develop
+city: Denver
+type: coworking
+description: "Denver green-building coworking space and community hub hosting sustainability-focused programs, nonprofits, founders and events."
+tags:
+  - coworking
+  - sustainability
+  - community
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

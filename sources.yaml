@@ -136,6 +136,11 @@ sources:
     kind: nonprofit
     url: https://www.gjep.org/
     discovery: page
+  - id: colorado-startup-resources
+    name: Colorado Startup Resources
+    kind: community
+    url: https://coloradostartupresources.com/
+    discovery: page
   - id: community-pull-requests
     name: Community pull requests
     kind: community

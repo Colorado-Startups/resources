@@ -1,0 +1,16 @@
+id: startup-colorado-pitch-competition
+name: "Startup Colorado Pitch Series"
+url: "https://startupcolorado.org/founders/pitch-series/"
+stage: idea
+substage: validate
+city: statewide
+type: event
+description: "Quarterly pitch practice workshops and virtual demo days run by Startup Colorado for rural founders and small business owners across Colorado."
+tags:
+  - pitch
+  - events
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
