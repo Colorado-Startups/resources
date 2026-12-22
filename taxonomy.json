@@ -514,7 +514,10 @@
         "Eagle",
         "Frisco",
         "Leadville",
-        "Winter Park"
+        "Winter Park",
+        "Silverthorne",
+        "Gunnison",
+        "Idaho Springs"
       ]
     },
     "southwest-colorado": {
@@ -574,7 +577,8 @@
         "Julesburg",
         "Limon",
         "Wray",
-        "Yuma"
+        "Yuma",
+        "Stratton"
       ]
     },
     "northwest-colorado": {
