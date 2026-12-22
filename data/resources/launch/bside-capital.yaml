@@ -1,0 +1,17 @@
+id: bside-capital
+name: "B:Side Capital"
+url: "https://bside.org/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Denver-based nonprofit small business lender combining the former Colorado Lending Source with flexible SBA and responsible capital solutions."
+tags:
+  - loans
+  - cdfi
+  - sba
+  - finance
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

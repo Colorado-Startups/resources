@@ -1,0 +1,16 @@
+id: colorado-startup-resources
+name: "Colorado Startup Resources"
+url: "https://coloradostartupresources.com/"
+stage: support
+substage: organizations
+city: statewide
+type: community
+description: "Community-maintained free directory cataloging Colorado funding sources, accelerators, coworking spaces, events, and support organizations."
+tags:
+  - community
+  - directory
+  - statewide
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

@@ -1,0 +1,17 @@
+id: red-rocks-community-college
+name: "Red Rocks Community College"
+url: "https://www.rrcc.edu/"
+stage: idea
+substage: educate
+city: Lakewood
+type: education
+description: "Public community college in Lakewood offering technical training, cybersecurity, clean energy, and business programs in West Metro Denver."
+tags:
+  - training
+  - workforce
+  - skills
+  - denver-metro
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

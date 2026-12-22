@@ -1,0 +1,17 @@
+id: colorado-housing-enterprises
+name: "Colorado Housing Enterprises"
+url: "https://www.crhdc.org/Services/Lending/"
+stage: launch
+substage: investors
+city: Westminster
+type: investor
+description: "CRHDC lending services operating from Westminster and Alamosa offering community development and affordable housing financing in Colorado."
+tags:
+  - loans
+  - cdfi
+  - nonprofit
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

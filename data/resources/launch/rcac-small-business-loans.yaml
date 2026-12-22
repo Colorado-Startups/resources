@@ -1,0 +1,16 @@
+id: rcac-small-business-loans
+name: "RCAC Rural Small Business Loans"
+url: "https://www.rcac.org/lending/small-business-loans/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Rural Community Assistance Corporation lending program offering business expansion, acquisition, and working capital loans in rural Colorado."
+tags:
+  - loans
+  - rural
+  - cdfi
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

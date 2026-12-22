@@ -1,0 +1,17 @@
+id: pueblo-community-college
+name: "Pueblo Community College"
+url: "https://pueblocc.edu/"
+stage: idea
+substage: educate
+city: Pueblo
+type: education
+description: "Public college in Pueblo offering associate degrees, technical certificates, and customized workforce training for Southern Colorado."
+tags:
+  - training
+  - workforce
+  - skills
+  - pueblo
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

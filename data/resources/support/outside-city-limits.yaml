@@ -1,0 +1,16 @@
+id: outside-city-limits
+name: "Outside City Limits"
+url: "https://startupcolorado.org/events/outside-city-limits/"
+stage: support
+substage: organizations
+city: statewide
+type: event
+description: "Startup Colorado annual fundraising celebration and gathering highlighting rural Colorado entrepreneurs and ecosystem builders."
+tags:
+  - events
+  - rural
+  - networking
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

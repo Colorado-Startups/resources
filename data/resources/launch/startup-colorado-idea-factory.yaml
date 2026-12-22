@@ -1,0 +1,17 @@
+id: startup-colorado-idea-factory
+name: "Startup Colorado Idea Factory"
+url: "https://startupcolorado.org/founders/accelerators/idea-factory/"
+stage: launch
+substage: develop
+city: statewide
+type: incubator
+description: "Four-week Startup Colorado accelerator program helping early-stage founders in rural Colorado validate ideas and build business foundations."
+tags:
+  - accelerator
+  - rural
+  - cohort
+  - early-stage
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

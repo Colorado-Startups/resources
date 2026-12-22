@@ -1,0 +1,16 @@
+id: accion-opportunity-fund
+name: "Accion Opportunity Fund"
+url: "https://aofund.org/business-loans/small-business-term-loan/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Nonprofit small business lender providing term loans, refinancing, and business advising to underserved entrepreneurs across Colorado."
+tags:
+  - loans
+  - cdfi
+  - nonprofit
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

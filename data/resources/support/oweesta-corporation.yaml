@@ -1,0 +1,17 @@
+id: oweesta-corporation
+name: "Oweesta Corporation"
+url: "https://www.oweesta.org/"
+stage: support
+substage: organizations
+city: Longmont
+type: investor
+description: "Longmont-headquartered national Native CDFI intermediary providing capital, training, and technical assistance to Native CDFIs and communities."
+tags:
+  - cdfi
+  - loans
+  - nonprofit
+  - indigenous
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

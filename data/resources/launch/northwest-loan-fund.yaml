@@ -1,0 +1,16 @@
+id: northwest-loan-fund
+name: "Northwest Loan Fund"
+url: "https://www.nwccog.org/programs/northwest-loan-fund/"
+stage: launch
+substage: investors
+city: statewide
+type: investor
+description: "Revolving loan fund administered by NWCCOG in Silverthorne, Colorado serving new and growing businesses across mountain counties."
+tags:
+  - loans
+  - rural
+  - economic-development
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

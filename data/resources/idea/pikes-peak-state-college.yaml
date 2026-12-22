@@ -1,0 +1,17 @@
+id: pikes-peak-state-college
+name: "Pikes Peak State College"
+url: "https://www.pikespeak.edu/"
+stage: idea
+substage: educate
+city: "Colorado Springs"
+type: education
+description: "Public college in Colorado Springs offering workforce certificates, cybersecurity, aerospace, and business training across El Paso County."
+tags:
+  - training
+  - workforce
+  - skills
+  - pikes-peak
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

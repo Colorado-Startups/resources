@@ -1,0 +1,17 @@
+id: arapahoe-community-college
+name: "Arapahoe Community College"
+url: "https://www.arapahoe.edu/"
+stage: idea
+substage: educate
+city: Littleton
+type: education
+description: "Community college in Littleton providing workforce certificates, technical programs, and entrepreneurship coursework in South Metro Denver."
+tags:
+  - training
+  - workforce
+  - skills
+  - denver-metro
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

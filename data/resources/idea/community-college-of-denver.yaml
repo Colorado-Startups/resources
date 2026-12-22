@@ -1,0 +1,17 @@
+id: community-college-of-denver
+name: "Community College of Denver"
+url: "https://www.ccd.edu/"
+stage: idea
+substage: educate
+city: Denver
+type: education
+description: "Urban community college on the Auraria Campus in Denver delivering workforce training, manufacturing certificates, and business programs."
+tags:
+  - training
+  - workforce
+  - skills
+  - denver
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

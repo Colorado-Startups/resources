@@ -1,0 +1,17 @@
+id: colorado-community-college-system
+name: "Colorado Community College System"
+url: "https://cccs.edu/"
+stage: idea
+substage: educate
+city: Denver
+type: education
+description: "Colorado's largest higher education and workforce training system spanning thirteen community colleges and customized job training programs."
+tags:
+  - training
+  - workforce
+  - skills
+  - education
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

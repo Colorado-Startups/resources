@@ -1,0 +1,17 @@
+id: pioneer-venture-group
+name: "Pioneer Venture Group"
+url: "https://daniels.du.edu/entrepreneurship/pioneer-venture-group/"
+stage: launch
+substage: investors
+city: Denver
+type: investor
+description: "Graduate student-led venture capital fund at the University of Denver Daniels College of Business investing in early-stage startups."
+tags:
+  - investors
+  - venture-capital
+  - seed
+  - university
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

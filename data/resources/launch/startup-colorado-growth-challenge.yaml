@@ -1,0 +1,17 @@
+id: startup-colorado-growth-challenge
+name: "Startup Colorado Growth Challenge"
+url: "https://startupcolorado.org/founders/accelerators/growth-challenge/"
+stage: launch
+substage: develop
+city: statewide
+type: accelerator
+description: "Startup Colorado accelerator program for revenue-earning rural Colorado businesses preparing to scale operations, customers, and capital."
+tags:
+  - accelerator
+  - rural
+  - growth
+  - cohort
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

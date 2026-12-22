@@ -1,0 +1,17 @@
+id: resource-capital-funds
+name: "Resource Capital Funds"
+url: "https://resourcecapitalfunds.com/"
+stage: growth
+substage: investors
+city: Denver
+type: investor
+description: "Denver-headquartered alternative investment firm focused on mining, metals, and critical minerals innovation and production companies."
+tags:
+  - investors
+  - private-equity
+  - mining
+  - energy
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

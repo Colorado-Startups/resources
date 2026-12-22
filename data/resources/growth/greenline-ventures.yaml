@@ -1,0 +1,17 @@
+id: greenline-ventures
+name: "Greenline Ventures"
+url: "https://www.greenlineventures.com/"
+stage: growth
+substage: investors
+city: Denver
+type: investor
+description: "Denver impact-focused investment firm deploying community development capital through New Markets Tax Credits and small business funds."
+tags:
+  - investors
+  - impact
+  - finance
+  - private-equity
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

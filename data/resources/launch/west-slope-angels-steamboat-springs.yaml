@@ -1,0 +1,17 @@
+id: west-slope-angels-steamboat-springs
+name: "West Slope Angels Steamboat Springs Chapter"
+url: "https://www.westslopeangels.com/chapter/steamboat-springs"
+stage: launch
+substage: investors
+city: "Steamboat Springs"
+type: investor
+description: "Founding Steamboat Springs chapter of the West Slope Angels network connecting accredited rural investors with Northwest Colorado startups."
+tags:
+  - investors
+  - seed
+  - angels
+  - rural
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

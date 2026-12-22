@@ -1,0 +1,17 @@
+id: northeastern-junior-college
+name: "Northeastern Junior College"
+url: "https://www.njc.edu/"
+stage: idea
+substage: educate
+city: Sterling
+type: education
+description: "Public two-year college in Sterling offering agricultural, technical, and business workforce training across Northeastern Colorado."
+tags:
+  - training
+  - workforce
+  - skills
+  - eastern-plains
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

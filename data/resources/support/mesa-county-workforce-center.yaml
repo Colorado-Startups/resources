@@ -1,0 +1,17 @@
+id: mesa-county-workforce-center
+name: "Mesa County Workforce Center"
+url: "https://www.mesacounty.us/departments-and-services/workforce-center"
+stage: support
+substage: organizations
+city: "Grand Junction"
+type: government
+description: "Regional workforce and hiring hub in Grand Junction connecting Mesa County employers and job seekers with training and coaching."
+tags:
+  - workforce
+  - training
+  - hiring
+  - western-slope
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

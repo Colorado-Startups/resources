@@ -1,0 +1,17 @@
+id: factor-e-ventures
+name: "Factor[e] Ventures"
+url: "https://www.factore.com/"
+stage: launch
+substage: investors
+city: "Fort Collins"
+type: investor
+description: "Fort Collins venture studio and seed investor backing climate, energy, agriculture, and mobility technologies in emerging markets."
+tags:
+  - investors
+  - venture-capital
+  - climate
+  - seed
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

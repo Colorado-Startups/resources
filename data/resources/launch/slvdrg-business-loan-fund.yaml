@@ -1,0 +1,17 @@
+id: slvdrg-business-loan-fund
+name: "San Luis Valley Business Loan Fund"
+url: "https://www.slvdrg.org/slv-business-loan-fund/"
+stage: launch
+substage: investors
+city: Alamosa
+type: investor
+description: "San Luis Valley Development Resource Group loan fund in Alamosa financing startups, business expansion, and retention across six counties."
+tags:
+  - loans
+  - rural
+  - san-luis-valley
+  - economic-development
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

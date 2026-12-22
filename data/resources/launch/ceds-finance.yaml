@@ -1,0 +1,17 @@
+id: ceds-finance
+name: "CEDS Finance"
+url: "https://www.cedsfinance.org/"
+stage: launch
+substage: investors
+city: Aurora
+type: investor
+description: "Aurora-based nonprofit CDFI providing small business loans and advising to immigrants, refugees, and underserved Colorado entrepreneurs."
+tags:
+  - cdfi
+  - loans
+  - microloans
+  - nonprofit
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

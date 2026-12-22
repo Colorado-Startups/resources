@@ -1,0 +1,17 @@
+id: colorado-workforce-development-council
+name: "Colorado Workforce Development Council"
+url: "https://cwdc.colorado.gov/"
+stage: support
+substage: organizations
+city: statewide
+type: government
+description: "Statewide council coordinating industry partnerships, talent development playbooks, and job quality initiatives across Colorado."
+tags:
+  - workforce
+  - training
+  - policy
+  - statewide
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

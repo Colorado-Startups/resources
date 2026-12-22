@@ -1,0 +1,17 @@
+id: trinidad-state-college
+name: "Trinidad State College"
+url: "https://trinidadstate.edu/"
+stage: idea
+substage: educate
+city: Trinidad
+type: education
+description: "Colorado's oldest community college with campuses in Trinidad and Alamosa offering career technical and workforce programs."
+tags:
+  - training
+  - workforce
+  - skills
+  - rural
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

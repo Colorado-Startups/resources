@@ -1,0 +1,17 @@
+id: seced-business-loan-fund
+name: "Southeast Colorado Enterprise Development"
+url: "https://www.seced.net/"
+stage: launch
+substage: investors
+city: Lamar
+type: investor
+description: "Economic development organization and business loan fund in Lamar serving Southeast Colorado counties with microloans and facade financing."
+tags:
+  - loans
+  - rural
+  - economic-development
+  - microloans
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

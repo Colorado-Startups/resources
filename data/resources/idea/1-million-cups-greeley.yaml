@@ -1,0 +1,17 @@
+id: 1-million-cups-greeley
+name: "1 Million Cups Greeley"
+url: "https://www.1millioncups.com/s/account/0014W00003EQmoQQAT/greeley-co"
+stage: idea
+substage: validate
+city: Greeley
+type: event
+description: "Weekly Greeley chapter of 1 Million Cups bringing together Weld County founders and community supporters for startup feedback."
+tags:
+  - events
+  - community
+  - pitch
+  - northern-colorado
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

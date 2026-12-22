@@ -1,0 +1,17 @@
+id: 1-million-cups-colorado-springs
+name: "1 Million Cups Colorado Springs"
+url: "https://www.1millioncups.com/s/account/0014W00002AqQdeQAF/colorado-springs-co"
+stage: idea
+substage: validate
+city: "Colorado Springs"
+type: event
+description: "Weekly Colorado Springs chapter of 1 Million Cups where founders present startups and gather feedback from the local community."
+tags:
+  - events
+  - community
+  - pitch
+  - pikes-peak
+source: colorado-startup-resources
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"

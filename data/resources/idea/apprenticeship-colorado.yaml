@@ -1,0 +1,17 @@
+id: apprenticeship-colorado
+name: "Apprenticeship Colorado"
+url: "https://apprenticeship.colorado.gov/"
+stage: idea
+substage: educate
+city: statewide
+type: government
+description: "Colorado state agency overseeing registered apprenticeship programs and helping employers build skilled talent pipelines."
+tags:
+  - training
+  - apprenticeships
+  - workforce
+  - skills
+source: startup-colorado
+status: active
+last_checked: "2026-12-22"
+added: "2026-12-22"
