@@ -1,17 +1,13 @@
 id: code-denver
-name: "Code Denver"
-url: "https://codedenver.com/"
+name: Code Denver
+url: https://codedenver.com/
 stage: launch
 substage: service-providers
-city: Centennial
+city: Denver
 type: service-provider
-description: "Custom web, mobile app and cloud software. It is for businesses, including tech startups, that want to automate workflows."
+description: Custom web, mobile app and cloud software. It is for businesses, including tech startups, that want to automate workflows.
 tags:
   - software
 source: canvas-2026
 status: active
-last_checked: "2026-12-22"
-address: "9615 E County Line Rd-Ste. B#325, Centennial, Colorado 80112"
-lat: 39.566083
-lon: -104.876983
-geo_source: "https://codedenver.com/"
+last_checked: "2026-11-02"

@@ -3,7 +3,7 @@ name: KPMG
 url: "https://kpmg.com/xx/en.html"
 stage: growth
 substage: service-providers
-city: statewide
+city: Denver
 type: service-provider
 description: "Accounting, audit and tax firm in Boulder and Denver. Listed in the Ecosystem Canvas for founders at the growth stage."
 tags:
@@ -12,4 +12,8 @@ tags:
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-12-15"
+last_checked: "2026-12-22"
+address: "1225 17th Street, Suite 800, Denver, Colorado 80202"
+lat: 39.749687
+lon: -104.995521
+geo_source: "https://kpmg.com/us/en/how-we-work/locations/denver.html"

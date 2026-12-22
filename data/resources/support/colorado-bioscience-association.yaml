@@ -3,7 +3,7 @@ name: "Colorado Bioscience Association"
 url: "https://cobioscience.com/"
 stage: support
 substage: organizations
-city: Denver
+city: Glendale
 type: nonprofit
 description: "A statewide life sciences group. It has member events and networking through Colorado BioScience Connect. It has workforce programs. It runs a campaign to attract companies, talent and investors to Colorado."
 tags:
@@ -11,7 +11,7 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
-address: "720 S Colorado Blvd, Suite 1020N, Denver, Colorado 80246"
+address: "720 S Colorado Blvd, Suite 1020N, Glendale, Colorado 80246"
 lat: 39.70322
 lon: -104.940645
 geo_source: "https://cobioscience.com/"

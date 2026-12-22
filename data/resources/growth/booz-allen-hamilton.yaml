@@ -1,15 +1,19 @@
 id: booz-allen-hamilton
-name: Booz Allen Hamilton
-url: https://www.boozallen.com/
+name: "Booz Allen Hamilton"
+url: "https://www.boozallen.com/"
 stage: growth
 substage: service-providers
-city: statewide
+city: "Colorado Springs"
 type: service-provider
-description: A consulting firm. It works with clients in government. It also works with commercial clients. It covers technology, AI, cybersecurity and engineering.
+description: "A consulting firm. It works with clients in government. It also works with commercial clients. It covers technology, AI, cybersecurity and engineering."
 tags:
   - consulting
   - colorado-springs
   - denver
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-22"
+address: "745 Space Center Drive, Colorado Springs, Colorado 80915"
+lat: 38.845851
+lon: -104.72285
+geo_source: "https://www.boozallen.com/menu/office-locations.html"
