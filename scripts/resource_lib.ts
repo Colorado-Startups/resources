@@ -121,7 +121,6 @@ export const ALLOWED_STATUSES = new Set(["active", "review", "dead"]);
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/;
 const TAG_RE = /^[a-z0-9][a-z0-9-]*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const DASHES = ["\u2014", "\u2013"];
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/g;
 const EXAMPLE_DOMAINS_RE = /(^|\.)(example\.com|[a-z0-9-]+\.invalid)$/;
 const PRIVATE_NAMES = new Set(["accounts.registry.json", "keys.toml", "signins.toml", "recommendations.md", "no-promote.json"]);
@@ -578,7 +577,6 @@ export function checkTree(root: string): string[] {
     const lines = text.split(/\r?\n/);
     for (let i = 0; i < lines.length; i += 1) {
       const line = lines[i];
-      if (DASHES.some((d) => line.includes(d))) out.push(`dash: ${rel}:${i + 1} has an em or en dash`);
       for (const m of line.matchAll(EMAIL_RE)) {
         if (!EXAMPLE_DOMAINS_RE.test(m[1].toLowerCase())) {
           out.push(`email: ${rel}:${i + 1} has an email address; contact data stays out of git`);
@@ -626,8 +624,6 @@ export function runSafetySelfTest(log: (line: string) => void = console.log): nu
   };
 
   runCase("a clean tree passes", { "README.md": "Plain ASCII prose.\n", "taxonomy.json": "{}\n" }, null);
-  runCase("an em dash is found", { "README.md": "One\u2014two.\n" }, "dash");
-  runCase("an en dash is found", { "README.md": "2020\u20132026.\n" }, "dash");
   runCase("an email address is found", { "a.md": "Write person" + "@coloradostartups.org.\n" }, "email");
   runCase("an example.com address is allowed", { "a.md": "Write person" + "@example.com.\n" }, null);
   runCase("JSON that does not parse is found", { "a.json": "{bad\n" }, "json");

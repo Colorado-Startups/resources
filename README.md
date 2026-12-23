@@ -44,7 +44,7 @@ flowchart LR
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Cloudflare Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
-  C --> R["Resourcus MCP<br>remote /mcp"]
+  C --> R["Resourcus MCP<br>Streamable HTTP /mcp"]
   R --> X["Approved AI desktop clients"]
   C --> W["8 Colorado Startups Sites<br/>coloradostartups.org + 7 .co hubs"]
   S["sources.yaml<br>weekly public sources"] --> H["harvest.ts<br>candidate proposals"]
@@ -85,7 +85,7 @@ flowchart LR
 | 2 | OpenCode | `mcp.servers` with `oauth: false` | none |
 | 3 | Devin | `devin mcp add -s user` | none |
 | 4 | Zed | `context_servers` | none |
-| 5 | Goose | remote extension | none |
+| 5 | Goose | Streamable HTTP extension | none |
 | 6 | Copilot in VS Code | workspace `servers` or global `mcpServers` | none |
 | 7 | Gemini | `httpUrl` | none |
 
@@ -166,7 +166,7 @@ devin mcp add -s user resourcus https://coloradostartups.org/mcp/resourcus
 <details>
 <summary><strong>5. Goose</strong></summary>
 
-Desktop path: Extensions, Add custom extension, remote.
+Desktop path: Extensions, Add custom extension, Streamable HTTP.
 
 One-session command:
 
