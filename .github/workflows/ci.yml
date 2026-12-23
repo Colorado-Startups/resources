@@ -20,6 +20,8 @@ jobs:
       short: |
         node tools/checks.ts --self-test
         node tools/checks.ts
+        node scripts/sync_upstream.ts
+        node scripts/sync_upstream.ts --check
         node scripts/build_bundle.ts --check
         node scripts/build_bundle.ts
         node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts

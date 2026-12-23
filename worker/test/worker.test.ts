@@ -1,33 +1,73 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { createWorkerApp } from "../src/index.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const pubDir = path.join(root, "dist", "public");
 const distResources = JSON.parse(readFileSync(path.join(root, "dist/resources.json"), "utf8"));
 const distCategories = JSON.parse(readFileSync(path.join(root, "dist/categories.json"), "utf8"));
 
-test("worker renders Brand Navy directory overview and serves open data feeds", async () => {
+function createAssetsEnv(dir = pubDir) {
+  return {
+    ASSETS: {
+      async fetch(input: Request | string | URL): Promise<Response> {
+        const url = input instanceof Request ? new URL(input.url) : new URL(String(input), "https://resources.example.com");
+        const clean = url.pathname === "/" ? "/index.html" : url.pathname;
+        const target = path.join(dir, clean.replace(/^\/+/, ""));
+        if (!existsSync(target) || statSync(target).isDirectory()) {
+          return new Response("Not Found", { status: 404 });
+        }
+        const ext = path.extname(target);
+        const type =
+          ext === ".html"
+            ? "text/html; charset=utf-8"
+            : ext === ".css"
+              ? "text/css; charset=utf-8"
+              : ext === ".js"
+                ? "application/javascript; charset=utf-8"
+                : ext === ".svg"
+                  ? "image/svg+xml; charset=utf-8"
+                  : ext === ".json"
+                    ? "application/json; charset=utf-8"
+                    : ext === ".md"
+                      ? "text/markdown; charset=utf-8"
+                      : "text/plain; charset=utf-8";
+        return new Response(readFileSync(target, "utf8"), { status: 200, headers: { "Content-Type": type } });
+      },
+    },
+  };
+}
+
+test("worker serves pinned Resourzeus Atlas UI via env.ASSETS and open data feeds", async () => {
   const app = createWorkerApp(distResources, distCategories);
-  const res = await app.fetch(new Request("https://resources.example.com/"));
+  const assetsEnv = createAssetsEnv();
+  const res = await app.fetch(new Request("https://resources.example.com/"), assetsEnv);
   assert.equal(res.status, 200);
+  assert.match(res.headers.get("content-security-policy") ?? "", /default-src 'self'/);
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(res.headers.get("referrer-policy"), "no-referrer");
   const html = await res.text();
-  assert.match(html, /Resourcus Directory Hub/);
+  assert.match(html, /Colorado Startup Resources/);
+  assert.match(html, /id="atlas-hud"/);
   assert.match(html, /name="description"/);
   assert.match(html, /rel="icon"/);
-  assert.match(html, /href="\/styles\.css"/);
-  const icoRes = await app.fetch(new Request("https://resources.example.com/favicon.ico"));
+  assert.match(html, /href="styles\.css"/);
+  const icoRes = await app.fetch(new Request("https://resources.example.com/favicon.ico"), assetsEnv);
   assert.equal(icoRes.status, 204);
-  const svgRes = await app.fetch(new Request("https://resources.example.com/favicon.svg"));
+  const svgRes = await app.fetch(new Request("https://resources.example.com/favicon.svg"), assetsEnv);
   assert.equal(svgRes.status, 200);
-  const cssRes = await app.fetch(new Request("https://resources.example.com/styles.css"));
+  const cssRes = await app.fetch(new Request("https://resources.example.com/styles.css"), assetsEnv);
   assert.equal(cssRes.status, 200);
   assert.match(await cssRes.text(), /#001970/);
+  const jsRes = await app.fetch(new Request("https://resources.example.com/app.js"), assetsEnv);
+  assert.equal(jsRes.status, 200);
+  assert.match(await jsRes.text(), /fetch\("resources\.json"\)/);
 
-  const jsonRes = await app.fetch(new Request("https://resources.example.com/resources.json"));
+  const jsonRes = await app.fetch(new Request("https://resources.example.com/resources.json"), assetsEnv);
   assert.equal(jsonRes.status, 200);
   const data = (await jsonRes.json()) as { count: number; counts: { corridor: Record<string, number> } };
   assert.ok(data.count > 500);
@@ -35,7 +75,12 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.ok(data.counts.corridor["aero-plateau"] >= 7);
   assert.ok(data.counts.corridor["therma-caldera"] >= 5);
 
-  const mdRes = await app.fetch(new Request("https://resources.example.com/resources-ai.md"));
+  const catRes = await app.fetch(new Request("https://resources.example.com/categories.json"), assetsEnv);
+  assert.equal(catRes.status, 200);
+  const atlasRes = await app.fetch(new Request("https://resources.example.com/atlas.json"), assetsEnv);
+  assert.equal(atlasRes.status, 200);
+
+  const mdRes = await app.fetch(new Request("https://resources.example.com/resources-ai.md"), assetsEnv);
   assert.equal(mdRes.status, 200);
   const mdText = await mdRes.text();
   assert.match(mdText, /Colorado Startup Resources/);
@@ -45,6 +90,12 @@ test("worker renders Brand Navy directory overview and serves open data feeds", 
   assert.ok(fitzLine, "expected fitzsimons-innovation-community row in /resources-ai.md");
   assert.match(fitzLine, /genome-basin/);
   assert.match(fitzLine, /aero-plateau/);
+
+  const noAssetsRoot = await app.fetch(new Request("https://resources.example.com/"));
+  assert.equal(noAssetsRoot.status, 503);
+  assert.equal((await app.fetch(new Request("https://resources.example.com/resources.json"))).status, 200);
+  assert.equal((await app.fetch(new Request("https://resources.example.com/categories.json"))).status, 200);
+  assert.equal((await app.fetch(new Request("https://resources.example.com/resources-ai.md"))).status, 200);
 
   const sseRes = await app.fetch(new Request("https://resources.example.com/mcp", { headers: { Accept: "text/event-stream" } }));
   assert.equal(sseRes.status, 405);

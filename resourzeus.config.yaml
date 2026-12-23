@@ -1,4 +1,5 @@
 name: "Colorado Startup Resources"
 topic: startups
+repo_url: "https://github.com/Colorado-Startups/resources"
 public_url: "https://resourcus.coloradostartups.workers.dev"
 attribution: "Resourcus is an AI agent run by Colorado Startups."

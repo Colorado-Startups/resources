@@ -33,6 +33,8 @@ flowchart LR
 ```bash
 node tools/checks.ts --self-test
 node tools/checks.ts
+node scripts/sync_upstream.ts
+node scripts/sync_upstream.ts --check
 node scripts/build_bundle.ts --check
 node scripts/build_bundle.ts
 node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
@@ -41,6 +43,7 @@ node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.
 | Gate | Proves |
 | --- | --- |
 | `tools/checks.ts` | text, JSON, email, private-path and resource-description safety |
+| `scripts/sync_upstream.ts --check` | zero-drift checkout of pinned `Colorado-Startups/resourzeus` matching `product.lock` |
 | `scripts/build_bundle.ts --check` | schema, taxonomy, region mapping, Atlas coverage and canonical-domain warnings |
 | `scripts/test_resources.ts` | migration count, active count, category coverage and safety detectors |
 

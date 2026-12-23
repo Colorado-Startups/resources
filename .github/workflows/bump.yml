@@ -2,26 +2,73 @@ name: bump-engine
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 15 * * 1"
 
-permissions: {}
+permissions:
+  contents: read
+
+concurrency:
+  group: bump-resourzeus
+  cancel-in-progress: false
 
 jobs:
-  verify-lock:
+  bump:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: refs/heads/main
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-      - run: |
-          node --input-type=module - <<'JS'
-          import fs from "node:fs";
-          const lock = JSON.parse(fs.readFileSync("product.lock", "utf8"));
-          if (!/^[a-f0-9]{40}$/.test(lock.ref)) throw new Error("product.lock ref must be a 40-char SHA");
-          console.log("Verified engine pin:", lock.engine, lock.ref);
-          JS
+
+      - name: Check latest Colorado-Startups/resourzeus main commit
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          LATEST=$(gh api repos/Colorado-Startups/resourzeus/commits/main --jq '.sha')
+          if [[ ! "$LATEST" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid upstream SHA: $LATEST" >&2
+            exit 1
+          fi
+          CURRENT=$(node -e "console.log(JSON.parse(require('node:fs').readFileSync('product.lock','utf8')).commit)")
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          SHORT="${LATEST:0:7}"
+          OPEN_PRS=$(gh pr list --state open --search "chore(lock): bump upstream resourzeus to $SHORT in:title" --json number --jq 'length')
+          if [ "$LATEST" != "$CURRENT" ] && [ "$OPEN_PRS" = "0" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Update product.lock and open draft PR
+        if: steps.check.outputs.changed == 'true'
+        env:
+          LATEST: ${{ steps.check.outputs.latest }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="chore/bump-resourzeus-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          node -e '
+            const fs = require("node:fs");
+            const lock = JSON.parse(fs.readFileSync("product.lock", "utf8"));
+            lock.schema = "colorado-startups.product-lock/v1";
+            lock.repo = "Colorado-Startups/resourzeus";
+            lock.ref = lock.ref || "main";
+            lock.commit = process.env.LATEST;
+            lock.updated_at = new Date().toISOString();
+            fs.writeFileSync("product.lock", JSON.stringify(lock, null, 2) + "\n");
+          '
+          git add product.lock
+          git commit -s -m "chore(lock): bump upstream resourzeus to ${LATEST:0:7}"
+          git push origin "$BRANCH"
+          gh pr create --base main --draft --title "chore(lock): bump upstream resourzeus to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/resourzeus@${LATEST}\`."

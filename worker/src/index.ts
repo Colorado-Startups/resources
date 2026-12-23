@@ -43,14 +43,6 @@ interface WorkerEnv {
   REBUILD_WEBHOOK_URL?: string;
 }
 
-function esc(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function validUrl(url: unknown): string {
   const text = String(url ?? "").trim();
   if (!text || text.length > 500 || /[\u0000-\u0020]/.test(text)) return "";
@@ -108,56 +100,6 @@ function renderAiMarkdown(bundle: BundleShape, categoriesDoc: CategoriesShape): 
     lines.push(`| ${row.join(" | ")} |`);
   }
   return `${lines.join("\n")}\n`;
-}
-
-function renderHtml(bundle: BundleShape, categoriesDoc: CategoriesShape, origin: string): string {
-  const resources = (bundle.resources ?? []).filter((item) => item.status === "active");
-  const corridorCounts = bundle.counts?.corridor ?? {};
-  const corridorRows = Object.entries(categoriesDoc.corridors ?? {})
-    .map(([slug, meta]) => `<tr><td><code>${esc(slug)}</code></td><td>${esc(meta.label)}</td><td>${corridorCounts[slug] ?? 0}</td></tr>`)
-    .join("");
-  const previewRows = resources
-    .slice(0, 25)
-    .map((item) => {
-      const safeUrl = validUrl(item.url);
-      const link = safeUrl ? `<a href="${esc(safeUrl)}" rel="noopener">${esc(item.name)}</a>` : esc(item.name);
-      return `<li><strong>${link}</strong> <span class="meta">${esc(item.city)} | ${esc(item.corridor)} | ${esc(item.category)}</span></li>`;
-    })
-    .join("");
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Colorado Startup Resources directory hub and keyless Streamable HTTP MCP server maintained by Resourcus for Colorado Startups.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Resourcus Directory Hub | Colorado Startup Resources</title>
-<link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-<main>
-<h1>Resourcus Directory Hub</h1>
-<p>Resourcus is an AI agent run by Colorado Startups. Open-source founder resource catalog and keyless MCP server on Cloudflare Free Edge.</p>
-<div class="kpis">
-  <div class="kpi"><strong>${bundle.active_count ?? resources.length}</strong> active resources</div>
-  <div class="kpi"><strong>${Object.keys(categoriesDoc.categories ?? {}).length}</strong> categories</div>
-  <div class="kpi"><strong>${esc(origin)}/mcp</strong> Streamable HTTP MCP</div>
-</div>
-<div class="card">
-  <h2>Open Data &amp; API Feeds</h2>
-  <p><a class="btn" href="/resources.json">resources.json</a> <a href="/categories.json">categories.json</a> | <a href="/resources-ai.md">resources-ai.md</a></p>
-</div>
-<div class="card">
-  <h2>Resources by Regional Hub</h2>
-  <table><thead><tr><th>Slug</th><th>Regional Hub</th><th>Resources</th></tr></thead><tbody>${corridorRows}</tbody></table>
-</div>
-<div class="card">
-  <h2>Sample Active Listings</h2>
-  <ul>${previewRows}</ul>
-</div>
-</main>
-</body>
-</html>`;
 }
 
 export function createWorkerApp(
@@ -222,24 +164,22 @@ export function createWorkerApp(
         const headers = new Headers(assetRes.headers);
         if (!headers.has("Content-Security-Policy")) headers.set("Content-Security-Policy", STRICT_CSP);
         if (!headers.has("X-Content-Type-Options")) headers.set("X-Content-Type-Options", "nosniff");
+        if (!headers.has("Referrer-Policy")) headers.set("Referrer-Policy", "no-referrer");
         return new Response(assetRes.body, { status: assetRes.status, statusText: assetRes.statusText, headers });
       }
 
       if (url.pathname === "/" && request.method === "GET") {
-        return new Response(renderHtml(bundle, categoriesDoc, url.origin), {
-          headers: { "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": STRICT_CSP, "X-Content-Type-Options": "nosniff" },
-        });
-      }
-      if (url.pathname === "/favicon.svg" && request.method === "GET") {
         return new Response(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#001970"/><path d="M9 9h9.5c3.2 0 5.5 1.9 5.5 5 0 2.3-1.2 4-3.3 4.7L24 23h-4.4l-2.9-3.9H13V23H9V9zm4 3.4v3.8h5c1.3 0 2.1-.7 2.1-1.9 0-1.2-.8-1.9-2.1-1.9h-5z" fill="#FFD100"/></svg>\n',
-          { headers: { "Content-Type": "image/svg+xml; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
-        );
-      }
-      if (url.pathname === "/styles.css" && request.method === "GET") {
-        return new Response(
-          ":root{color-scheme:only light;--bg:#FFFFFF;--surface:#F2F4F8;--ink:#001970;--dim:#384C8F;--rule:#D6DAE8;--gold:#FFD100}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:56rem;margin:0 auto;padding:2rem 1rem}.card{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1rem;margin:1rem 0}.kpis{display:flex;gap:1rem;flex-wrap:wrap}.kpi{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:.75rem 1rem}.btn{display:inline-block;background:var(--gold);color:var(--ink);font-weight:700;padding:.5rem .9rem;border-radius:6px;text-decoration:none}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid var(--rule)}.meta{color:var(--dim);font-size:.9rem}\n",
-          { headers: { "Content-Type": "text/css; charset=utf-8", "X-Content-Type-Options": "nosniff" } },
+          "Static UI requires env.ASSETS built from pinned Colorado-Startups/resourzeus.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Content-Security-Policy": STRICT_CSP,
+              "X-Content-Type-Options": "nosniff",
+              "Referrer-Policy": "no-referrer",
+            },
+          },
         );
       }
       if (url.pathname === "/resources.json" && request.method === "GET") {

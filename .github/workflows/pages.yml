@@ -8,6 +8,8 @@ on:
       - "data/**"
       - "taxonomy.json"
       - "sources.yaml"
+      - "product.lock"
+      - "resourzeus.config.yaml"
       - "scripts/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
@@ -37,6 +39,8 @@ jobs:
         run: |
           node tools/checks.ts --self-test
           node tools/checks.ts
+          node scripts/sync_upstream.ts
+          node scripts/sync_upstream.ts --check
           node scripts/build_bundle.ts
           node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
 
