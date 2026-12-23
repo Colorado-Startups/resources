@@ -6,7 +6,24 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { buildDirectory, duplicateDomains, duplicateUrls, loadJson, loadResources, resourceFiles, ROOT, TAXONOMY_PATH, unannotatedDuplicateDomains } from "./build_bundle.ts";
+import {
+  buildDirectory,
+  DEFAULT_LINK_HEALTH_MAX_AGE_DAYS,
+  duplicateDomains,
+  duplicateUrls,
+  filterFreshLinkHealth,
+  LINK_HEALTH_SCHEMA,
+  loadJson,
+  loadResources,
+  parseLinkHealthMaxAgeDays,
+  resourceFiles,
+  ROOT,
+  TAXONOMY_PATH,
+  unannotatedDuplicateDomains,
+  validateLinkHealthReport,
+  writeFileAtomic,
+} from "./build_bundle.ts";
+import { extractLinkHealthFromZip, parseArgs as parseFetchLinkHealthArgs } from "./fetch_link_health.ts";
 import {
   canonicalDomain,
   corridorsFor,
@@ -423,6 +440,150 @@ describe("Colorado Startup Resources corpus and safety", () => {
       assert.equal(rec.lat, exp.lat, `${exp.id} lat`);
       assert.equal(rec.lon, exp.lon, `${exp.id} lon`);
       assert.equal(rec.geo_source, exp.geo_source, `${exp.id} geo_source`);
+    }
+  });
+
+  it("writes dist artifacts atomically without leaving temporary files behind (#50)", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "resourcus-atomic-"));
+    try {
+      const target = path.join(tmpDir, "resources.json");
+      writeFileAtomic(target, '{"v":1}\n');
+      assert.equal(fs.readFileSync(target, "utf8"), '{"v":1}\n');
+      writeFileAtomic(target, '{"v":2}\n');
+      assert.equal(fs.readFileSync(target, "utf8"), '{"v":2}\n');
+      assert.deepEqual(fs.readdirSync(tmpDir), ["resources.json"]);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+
+    const buildSrc = fs.readFileSync(path.join(ROOT, "scripts", "build_bundle.ts"), "utf8");
+    assert.equal(buildSrc.includes("fs.writeFileSync(path.join(distDir,"), false, "build_bundle.ts must use writeFileAtomic for distDir");
+    assert.equal(buildSrc.includes("fs.writeFileSync(path.join(pubDir,"), false, "build_bundle.ts must use writeFileAtomic for pubDir");
+  });
+
+  it("validates link-health freshness, URL matching, and Atlas shields/micro-bounties (#49)", async () => {
+    const now = new Date("2026-12-23T12:00:00Z");
+    const todayIso = new Date().toISOString().slice(0, 10);
+    const freshTs = "2026-12-21T19:00:00.000Z";
+    const staleTs = "2026-12-08T11:59:59.000Z"; // > 14 days old
+    const futureTs = "2026-12-25T12:00:00.000Z"; // > 1 day in future
+
+    assert.equal(parseLinkHealthMaxAgeDays(undefined), DEFAULT_LINK_HEALTH_MAX_AGE_DAYS);
+    assert.equal(parseLinkHealthMaxAgeDays("7"), 7);
+    assert.throws(() => parseLinkHealthMaxAgeDays("0"));
+    assert.throws(() => parseLinkHealthMaxAgeDays("nope"));
+    assert.ok(parseFetchLinkHealthArgs(["--dry-run", "--max-age-days", "14"]));
+    assert.equal(parseFetchLinkHealthArgs(["--bogus"]), null);
+
+    const sampleRecords = Array.from({ length: 10 }, (_, idx) => ({
+      id: `fixture-${idx + 1}`,
+      url: `https://fixture-${idx + 1}.example.com/`,
+    }));
+    const freshReport = {
+      schema: LINK_HEALTH_SCHEMA,
+      generated_at: freshTs,
+      fail_open: true,
+      checked: 4,
+      counts: { ok: 1, redirected: 1, dead: 1, unreachable: 1 },
+      results: [
+        { id: "fixture-1", url: "https://www.fixture-1.example.com", status: 500, method: "HEAD", state: "dead" },
+        { id: "fixture-2", url: "https://fixture-2.example.com/", status: 301, method: "HEAD", state: "redirected", redirected_to: "https://fixture-2.example.com/new" },
+        { id: "fixture-3", url: "https://wrong.example.com/", status: 404, method: "GET", state: "dead" },
+        { id: "unknown-id", url: "https://unknown.example.com/", status: 404, method: "GET", state: "dead" },
+      ],
+    };
+
+    assert.equal(validateLinkHealthReport(freshReport, { maxAgeDays: 14, nowDate: now }).ok, true);
+    assert.equal(validateLinkHealthReport({ ...freshReport, generated_at: staleTs }, { maxAgeDays: 14, nowDate: now }).ok, false);
+    assert.equal(validateLinkHealthReport({ ...freshReport, generated_at: futureTs }, { maxAgeDays: 14, nowDate: now }).ok, false);
+    assert.equal(validateLinkHealthReport({ ...freshReport, schema: "wrong/v0" }, { maxAgeDays: 14, nowDate: now }).ok, false);
+
+    const filtered = filterFreshLinkHealth(freshReport, sampleRecords, { maxAgeDays: 14, nowDate: now });
+    assert.equal(filtered.matchedCount, 2);
+    assert.equal(filtered.report?.counts.dead, 1);
+    assert.equal(filtered.report?.counts.redirected, 1);
+
+    // End-to-end Atlas build in isolated temp repo (never writes fixture data into ROOT/dist/link-health.json)
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "resourcus-lh-atlas-"));
+    try {
+      fs.writeFileSync(path.join(tmpRoot, ".gitignore"), ".upstream/\ndist/\n", "utf8");
+      execFileSync("git", ["init"], { cwd: tmpRoot, stdio: "pipe" });
+      fs.copyFileSync(path.join(ROOT, "product.lock"), path.join(tmpRoot, "product.lock"));
+      fs.copyFileSync(path.join(ROOT, "resourzeus.config.yaml"), path.join(tmpRoot, "resourzeus.config.yaml"));
+      fs.copyFileSync(path.join(ROOT, "taxonomy.json"), path.join(tmpRoot, "taxonomy.json"));
+      fs.symlinkSync(path.join(ROOT, UPSTREAM_DIR), path.join(tmpRoot, UPSTREAM_DIR));
+
+      const stageDir = path.join(tmpRoot, "data", "resources", "idea");
+      fs.mkdirSync(stageDir, { recursive: true });
+      for (const rec of sampleRecords) {
+        fs.writeFileSync(
+          path.join(stageDir, `${rec.id}.yaml`),
+          [
+            `id: ${rec.id}`,
+            `name: "Fixture ${rec.id}"`,
+            `url: "${rec.url}"`,
+            "stage: idea",
+            "substage: educate",
+            'city: "Boulder"',
+            "type: community",
+            'description: "Verified Boulder community program for early stage founders."',
+            "tags:",
+            "  - community",
+            "  - boulder",
+            "source: cs",
+            "status: active",
+            `last_checked: "${todayIso}"`,
+            "",
+          ].join("\n"),
+          "utf8",
+        );
+      }
+
+      const lhPath = path.join(tmpRoot, "probe-link-health.json");
+      const readAtlas = () =>
+        loadJson<{
+          shields: Array<{ id: string; passed: boolean }>;
+          micro_bounties: Array<{ id: string }>;
+        }>(path.join(tmpRoot, "dist", "atlas.json"));
+
+      // Case A: fresh matching dead + redirected probes light up bounties and fail live-beacon (9/10 = 90%)
+      fs.writeFileSync(lhPath, `${JSON.stringify(freshReport, null, 2)}\n`, "utf8");
+      assert.equal(await buildDirectory({ root: tmpRoot, write: true, linkHealthPath: lhPath, linkHealthMaxAgeDays: 14, nowDate: now }), 0);
+      const atlasFresh = readAtlas();
+      assert.equal(atlasFresh.shields.find((s) => s.id === "live-beacon")?.passed, false);
+      assert.ok(atlasFresh.micro_bounties.some((b) => b.id === "verify-fixture-1"));
+      assert.ok(atlasFresh.micro_bounties.some((b) => b.id === "verify-fixture-2"));
+      assert.equal(atlasFresh.micro_bounties.some((b) => b.id === "verify-fixture-3"), false);
+
+      // Case B: stale report (> 14 days) is rejected
+      fs.writeFileSync(lhPath, `${JSON.stringify({ ...freshReport, generated_at: staleTs }, null, 2)}\n`, "utf8");
+      assert.equal(await buildDirectory({ root: tmpRoot, write: true, linkHealthPath: lhPath, linkHealthMaxAgeDays: 14, nowDate: now }), 0);
+      const atlasStale = readAtlas();
+      assert.equal(atlasStale.shields.find((s) => s.id === "live-beacon")?.passed, true);
+      assert.equal(atlasStale.micro_bounties.some((b) => b.id === "verify-fixture-1"), false);
+      assert.equal(atlasStale.micro_bounties.some((b) => b.id === "verify-fixture-2"), false);
+
+      // Case C: fresh report with mismatched URL for the dead record is ignored
+      const mismatchReport = {
+        ...freshReport,
+        results: [
+          { id: "fixture-1", url: "https://other.example.com/", status: 404, method: "GET", state: "dead" },
+        ],
+      };
+      fs.writeFileSync(lhPath, `${JSON.stringify(mismatchReport, null, 2)}\n`, "utf8");
+      assert.equal(await buildDirectory({ root: tmpRoot, write: true, linkHealthPath: lhPath, linkHealthMaxAgeDays: 14, nowDate: now }), 0);
+      const atlasMismatch = readAtlas();
+      assert.equal(atlasMismatch.shields.find((s) => s.id === "live-beacon")?.passed, true);
+      assert.equal(atlasMismatch.micro_bounties.some((b) => b.id === "verify-fixture-1"), false);
+
+      // Verify zip extraction helper reads link-health.json at archive root
+      const jsonFile = path.join(tmpRoot, "link-health.json");
+      const zipPath = path.join(tmpRoot, "artifact.zip");
+      fs.writeFileSync(jsonFile, JSON.stringify(freshReport), "utf8");
+      execFileSync("zip", ["-j", zipPath, jsonFile], { stdio: "pipe" });
+      assert.equal(extractLinkHealthFromZip(zipPath), JSON.stringify(freshReport));
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
   });
 });

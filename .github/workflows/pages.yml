@@ -12,6 +12,10 @@ on:
       - "resourzeus.config.yaml"
       - "scripts/**"
       - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["weekly-check"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -22,9 +26,11 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      actions: read
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -35,6 +41,11 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Fetch latest weekly link-health artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/fetch_link_health.ts
+
       - name: Validate and build public resources feed
         run: |
           node tools/checks.ts --self-test
@@ -42,7 +53,7 @@ jobs:
           node scripts/sync_upstream.ts
           node scripts/sync_upstream.ts --check
           node scripts/build_bundle.ts
-          node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
+          node --test --test-concurrency=1 scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main'
