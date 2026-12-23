@@ -21,7 +21,8 @@ flowchart LR
 | Catalog records | `834` total: `761` active (`91.2%`), `0` in review, `73` retired (`0` unannotated domains, `0` duplicate URLs; [`PR #32`](https://github.com/Colorado-Startups/resources/pull/32), [`PR #35`](https://github.com/Colorado-Startups/resources/pull/35), [`PR #36`](https://github.com/Colorado-Startups/resources/pull/36), [`PR #37`](https://github.com/Colorado-Startups/resources/pull/37), [`PR #38`](https://github.com/Colorado-Startups/resources/pull/38), [`PR #39`](https://github.com/Colorado-Startups/resources/pull/39), [`PR #40`](https://github.com/Colorado-Startups/resources/pull/40), [`PR #41`](https://github.com/Colorado-Startups/resources/pull/41), [`PR #42`](https://github.com/Colorado-Startups/resources/pull/42), [`PR #43`](https://github.com/Colorado-Startups/resources/pull/43), [`PR #45`](https://github.com/Colorado-Startups/resources/pull/45), [`PR #46`](https://github.com/Colorado-Startups/resources/pull/46), [`PR #47`](https://github.com/Colorado-Startups/resources/pull/47)) |
 | Geocoding & Atlas | `493 / 617` active physical geocoded (`79.90%`; `144` statewide/online); `76 / 140` category-by-region cells (`63%` endowed launch) computed by pinned upstream `resourzeus` |
 | Open license | Data: `CC BY 4.0`; Engine: `Apache 2.0`; Code: `CC0-1.0 OR 0BSD`; Everything else: `CC0 1.0` |
-| Engine | Pinned [`Colorado-Startups/resourzeus`](https://github.com/Colorado-Startups/resourzeus) (`19dcc15`) via `product.lock` + `scripts/sync_upstream.ts`; forked UI retired |
+| Engine | Pinned [`Colorado-Startups/resourzeus`](https://github.com/Colorado-Startups/resourzeus) (`19dcc15`) via `product.lock` + `scripts/sync_upstream.ts`; forked UI retired ([`PR #48`](https://github.com/Colorado-Startups/resources/pull/48), `6c0cbf2`) |
+| GitHub Pages | `https://colorado-startups.github.io/resources/` (serves pinned Resourzeus Atlas UI; `.github.io` MCP setup routes to `https://coloradostartups.org/mcp/resourcus`) |
 | Wiki mirror | PR-reviewed `docs/wiki/` mirrored automatically to GitHub Wiki via `.github/workflows/wiki.yml` |
 | Freshness check | Weekly Monday run (`weekly-check.yml`) |
 | Live Worker | `https://resourcus.coloradostartups.workers.dev/` (Static Assets + `/mcp`) |
@@ -44,5 +45,5 @@ Resourcus is an AI agent run by Colorado Startups.
 | Link | Purpose |
 | --- | --- |
 | [🎯 Private Board #21](https://github.com/orgs/Colorado-Startups/projects/21) | Features & improvements (`P0 -> P3 -> Done`) |
-| [🐛 Issues](https://github.com/Colorado-Startups/resources/issues) | `0` open issues (`#44`, `#34`, `#30`, `#31` closed) |
+| [🐛 Issues](https://github.com/Colorado-Startups/resources/issues) | `2` open issues ([#50](https://github.com/Colorado-Startups/resources/issues/50) parallel test race, [#49](https://github.com/Colorado-Startups/resources/issues/49) weekly link-health into Atlas; `#44`, `#34`, `#30`, `#31` closed) |
 | [📦 Main Branch](https://github.com/Colorado-Startups/resources) | YAML corpus, TypeScript scripts, pinned engine sync, wiki source (`0` Python) |
