@@ -3,7 +3,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { buildDirectory, duplicateDomains, duplicateUrls, loadJson, loadResources, resourceFiles, ROOT, TAXONOMY_PATH, unannotatedDuplicateDomains } from "./build_bundle.ts";
 import {
   canonicalDomain,
@@ -21,7 +23,7 @@ import {
 } from "./resource_lib.ts";
 import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
 import { classifyStatus } from "./check_links.ts";
-import { EXPECTED_UPSTREAM_REPO, loadProductLock, PRODUCT_LOCK_SCHEMA, verifyUpstreamSync } from "./sync_upstream.ts";
+import { EXPECTED_UPSTREAM_REPO, loadProductLock, PRODUCT_LOCK_SCHEMA, syncUpstream, UPSTREAM_DIR, verifyUpstreamSync } from "./sync_upstream.ts";
 
 describe("Colorado Startup Resources corpus and safety", () => {
   const taxonomy = loadJson<TaxonomyDoc>(TAXONOMY_PATH);
@@ -234,6 +236,10 @@ describe("Colorado Startup Resources corpus and safety", () => {
     }
     assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
     assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
+    assert.ok(
+      appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp"'),
+      "app.js should route .github.io MCP setup to live Resourcus endpoint while keeping Worker origin + /mcp",
+    );
     assert.ok(html.includes('id="atlas-hud"'), "missing upstream Atlas HUD container");
     assert.ok(html.includes("Coverage Matrix"), "missing upstream Coverage Matrix");
     assert.ok(html.includes("60-Second Micro-Bounties"), "missing upstream Micro-Bounties");
@@ -256,6 +262,46 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.match(lock.commit, /^[0-9a-f]{40}$/);
     const sync = verifyUpstreamSync(ROOT);
     assert.equal(sync.ok, true, sync.errors.join("; "));
+    assert.equal(sync.dirty, false);
+
+    // Dirty .upstream checkout must never be overwritten without explicit force
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "resourcus-sync-dirty-"));
+    try {
+      const upstreamRepo = path.join(tmpRoot, UPSTREAM_DIR);
+      fs.mkdirSync(path.join(upstreamRepo, "packages", "core"), { recursive: true });
+      for (const rel of ["bundle.ts", "atlas.ts", "yaml.ts"]) {
+        fs.writeFileSync(path.join(upstreamRepo, "packages", "core", rel), "// stub\n", "utf8");
+      }
+      execFileSync("git", ["init"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["config", "user.name", "Test"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["add", "."], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["commit", "-m", "init"], { cwd: upstreamRepo, stdio: "pipe" });
+      const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: upstreamRepo, encoding: "utf8" }).trim();
+      fs.writeFileSync(path.join(upstreamRepo, ".synced-commit"), `${head}\n`, "utf8");
+      fs.writeFileSync(
+        path.join(tmpRoot, "product.lock"),
+        JSON.stringify({
+          schema: PRODUCT_LOCK_SCHEMA,
+          repo: EXPECTED_UPSTREAM_REPO,
+          ref: "main",
+          commit: head,
+          updated_at: "2026-12-23T00:00:00Z",
+        }),
+        "utf8",
+      );
+      fs.writeFileSync(path.join(upstreamRepo, "packages", "core", "bundle.ts"), "// local edit\n", "utf8");
+      const dirtyCheck = verifyUpstreamSync(tmpRoot);
+      assert.equal(dirtyCheck.ok, false);
+      assert.equal(dirtyCheck.dirty, true);
+      assert.throws(() => syncUpstream(tmpRoot), /uncommitted local edits/);
+      assert.equal(
+        fs.readFileSync(path.join(upstreamRepo, "packages", "core", "bundle.ts"), "utf8"),
+        "// local edit\n",
+      );
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
 
     const buildSrc = fs.readFileSync(path.join(ROOT, "scripts", "build_bundle.ts"), "utf8");
     for (const removed of ["function renderStaticHtml", "function renderStaticCss", "function renderStaticAppJs"]) {

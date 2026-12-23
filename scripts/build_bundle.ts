@@ -251,7 +251,12 @@ function normalizeSubpathAssetUrls(content: string, kind: "html" | "js"): string
       .replaceAll('href="/resources-ai.md"', 'href="resources-ai.md"')
       .replaceAll('src="/app.js"', 'src="app.js"');
   }
-  return content.replaceAll('fetch("/resources.json")', 'fetch("resources.json")');
+  return content
+    .replaceAll('fetch("/resources.json")', 'fetch("resources.json")')
+    .replaceAll(
+      'const mcpUrl = location.origin + "/mcp";',
+      'const mcpUrl = location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp";',
+    );
 }
 
 interface UpstreamAtlasModule {
@@ -283,7 +288,7 @@ export async function buildDirectory(options: { root?: string; write?: boolean; 
   const writeFiles = options.write ?? !options.checkOnly;
 
   let syncCheck = verifyUpstreamSync(root);
-  if (!syncCheck.ok && writeFiles && !fs.existsSync(path.join(root, UPSTREAM_DIR))) {
+  if (!syncCheck.ok && writeFiles && !syncCheck.dirty) {
     try {
       syncUpstream(root);
       syncCheck = verifyUpstreamSync(root);

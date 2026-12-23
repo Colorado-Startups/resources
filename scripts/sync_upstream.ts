@@ -30,6 +30,7 @@ export interface ProductLock {
 export interface UpstreamVerifyResult {
   ok: boolean;
   commit: string;
+  dirty: boolean;
   errors: string[];
 }
 
@@ -68,11 +69,12 @@ export function loadProductLock(root = ROOT): ProductLock {
 
 export function verifyUpstreamSync(root = ROOT): UpstreamVerifyResult {
   const errors: string[] = [];
+  let dirty = false;
   let lock: ProductLock;
   try {
     lock = loadProductLock(root);
   } catch (err) {
-    return { ok: false, commit: "", errors: [err instanceof Error ? err.message : String(err)] };
+    return { ok: false, commit: "", dirty: false, errors: [err instanceof Error ? err.message : String(err)] };
   }
 
   const upstreamDir = path.join(root, UPSTREAM_DIR);
@@ -80,7 +82,7 @@ export function verifyUpstreamSync(root = ROOT): UpstreamVerifyResult {
 
   if (!fs.existsSync(upstreamDir)) {
     errors.push(`${UPSTREAM_DIR}/ directory is missing; run node scripts/sync_upstream.ts`);
-    return { ok: false, commit: lock.commit, errors };
+    return { ok: false, commit: lock.commit, dirty: false, errors };
   }
 
   if (!fs.existsSync(readyPath)) {
@@ -114,6 +116,7 @@ export function verifyUpstreamSync(root = ROOT): UpstreamVerifyResult {
         encoding: "utf8",
       }).trim();
       if (status.length > 0) {
+        dirty = true;
         errors.push(`${UPSTREAM_DIR} has uncommitted local drift:\n${status}`);
       }
     } catch (err) {
@@ -121,35 +124,46 @@ export function verifyUpstreamSync(root = ROOT): UpstreamVerifyResult {
     }
   }
 
-  return { ok: errors.length === 0, commit: lock.commit, errors };
+  return { ok: errors.length === 0, commit: lock.commit, dirty, errors };
 }
 
-export function syncUpstream(root = ROOT, options: { localPath?: string } = {}): ProductLock {
+export function syncUpstream(root = ROOT, options: { localPath?: string; force?: boolean } = {}): ProductLock {
   const lock = loadProductLock(root);
-  if (verifyUpstreamSync(root).ok) {
+  const current = verifyUpstreamSync(root);
+  if (current.ok) {
     return lock;
+  }
+  if (current.dirty && !options.force) {
+    throw new Error(`${UPSTREAM_DIR} has uncommitted local edits; stash/remove them or re-run with --force`);
   }
 
   const upstreamDir = path.join(root, UPSTREAM_DIR);
-  const readyPath = path.join(upstreamDir, ".synced-commit");
+  const tmpDir = path.join(root, `${UPSTREAM_DIR}.tmp-${process.pid}`);
+  const readyPath = path.join(tmpDir, ".synced-commit");
   const candidateLocal = options.localPath ?? process.env.RESOURZEUS_LOCAL_PATH ?? "";
   const repoUrl =
     candidateLocal && fs.existsSync(candidateLocal)
       ? path.resolve(candidateLocal)
       : `https://github.com/${lock.repo}.git`;
 
-  fs.rmSync(upstreamDir, { recursive: true, force: true });
-  fs.mkdirSync(upstreamDir, { recursive: true });
-  execFileSync("git", ["init"], { cwd: upstreamDir, stdio: "inherit" });
-  execFileSync("git", ["remote", "add", "origin", repoUrl], { cwd: upstreamDir, stdio: "inherit" });
-  execFileSync("git", ["fetch", "--depth", "1", "origin", lock.commit], { cwd: upstreamDir, stdio: "inherit" });
-  execFileSync("git", ["checkout", "--detach", "FETCH_HEAD"], { cwd: upstreamDir, stdio: "inherit" });
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+  try {
+    fs.mkdirSync(tmpDir, { recursive: true });
+    execFileSync("git", ["init"], { cwd: tmpDir, stdio: "inherit" });
+    execFileSync("git", ["remote", "add", "origin", repoUrl], { cwd: tmpDir, stdio: "inherit" });
+    execFileSync("git", ["fetch", "--depth", "1", "origin", lock.commit], { cwd: tmpDir, stdio: "inherit" });
+    execFileSync("git", ["checkout", "--detach", "FETCH_HEAD"], { cwd: tmpDir, stdio: "inherit" });
 
-  const resolvedHead = execFileSync("git", ["rev-parse", "HEAD"], { cwd: upstreamDir, encoding: "utf8" }).trim();
-  if (resolvedHead !== lock.commit) {
-    throw new Error(`Checked out ${resolvedHead}, expected ${lock.commit}`);
+    const resolvedHead = execFileSync("git", ["rev-parse", "HEAD"], { cwd: tmpDir, encoding: "utf8" }).trim();
+    if (resolvedHead !== lock.commit) {
+      throw new Error(`Checked out ${resolvedHead}, expected ${lock.commit}`);
+    }
+    fs.writeFileSync(readyPath, `${lock.commit}\n`, "utf8");
+    fs.rmSync(upstreamDir, { recursive: true, force: true });
+    fs.renameSync(tmpDir, upstreamDir);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
-  fs.writeFileSync(readyPath, `${lock.commit}\n`, "utf8");
   return lock;
 }
 
@@ -164,7 +178,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
       console.log(`upstream: clean (${EXPECTED_UPSTREAM_REPO}@${result.commit})`);
     }
   } else {
-    const lock = syncUpstream(ROOT);
+    const lock = syncUpstream(ROOT, { force: args.includes("--force") });
     console.log(`Synced ${lock.repo}@${lock.commit}`);
   }
 }
