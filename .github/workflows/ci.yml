@@ -24,7 +24,8 @@ jobs:
         node scripts/sync_upstream.ts --check
         node scripts/build_bundle.ts --check
         node scripts/build_bundle.ts
-        node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
+        node --test --test-concurrency=1 scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
+        node scripts/fetch_link_health.ts --dry-run
         node scripts/check_links.ts --dry-run --limit 5
         node scripts/harvest.ts --dry-run
       standard: bash tools/secret_scan.sh

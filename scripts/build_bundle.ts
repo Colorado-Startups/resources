@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Pure Node 24+ TypeScript compiler for Colorado Startup Resources + Resourcus Static Assets & Atlas.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,6 +31,152 @@ import { syncUpstream, UPSTREAM_DIR, verifyUpstreamSync } from "./sync_upstream.
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const TAXONOMY_PATH = path.join(ROOT, "taxonomy.json");
 export const DATA_DIR = path.join(ROOT, "data", "resources");
+export const LINK_HEALTH_SCHEMA = "colorado-startups.resources.link-health/v1";
+export const DEFAULT_LINK_HEALTH_MAX_AGE_DAYS = 14;
+
+const DAY_MS = 86_400_000;
+const LINK_STATES = new Set(["ok", "redirected", "blocked", "dead", "unreachable"]);
+
+export interface LinkHealthProbe {
+  id: string;
+  url: string;
+  status: number;
+  method: "HEAD" | "GET";
+  state: "ok" | "redirected" | "blocked" | "dead" | "unreachable";
+  redirected_to?: string;
+  cross_host_redirect?: boolean;
+  error?: string;
+}
+
+export interface LinkHealthReport {
+  schema: string;
+  generated_at: string;
+  fail_open: boolean;
+  checked: number;
+  counts: Record<string, number>;
+  results: LinkHealthProbe[];
+}
+
+export function writeFileAtomic(filePath: string, content: string): void {
+  const dir = path.dirname(filePath);
+  fs.mkdirSync(dir, { recursive: true });
+  const tmpPath = path.join(dir, `.${path.basename(filePath)}.${process.pid}.${crypto.randomBytes(6).toString("hex")}.tmp`);
+  try {
+    fs.writeFileSync(tmpPath, content, "utf8");
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      fs.rmSync(tmpPath, { force: true });
+    } catch {
+      // Ignore cleanup error and rethrow the original write/rename failure.
+    }
+    throw err;
+  }
+}
+
+export function parseLinkHealthMaxAgeDays(raw?: string | number): number {
+  if (raw === undefined || raw === "") return DEFAULT_LINK_HEALTH_MAX_AGE_DAYS;
+  const value = typeof raw === "number" ? raw : Number(raw);
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`Invalid link-health max age days: ${JSON.stringify(raw)} (expected a positive number)`);
+  }
+  return value;
+}
+
+function isLinkHealthProbe(entry: unknown): entry is LinkHealthProbe {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
+  const rec = entry as Record<string, unknown>;
+  return (
+    typeof rec.id === "string" &&
+    rec.id.length > 0 &&
+    typeof rec.url === "string" &&
+    rec.url.length > 0 &&
+    typeof rec.status === "number" &&
+    Number.isFinite(rec.status) &&
+    (rec.method === "HEAD" || rec.method === "GET") &&
+    typeof rec.state === "string" &&
+    LINK_STATES.has(rec.state)
+  );
+}
+
+export function validateLinkHealthReport(
+  raw: unknown,
+  options: { maxAgeDays?: number; nowDate?: Date } = {},
+): { ok: true; report: LinkHealthReport; ageDays: number } | { ok: false; reason: string } {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, reason: "link-health payload is not a JSON object" };
+  }
+  const doc = raw as Record<string, unknown>;
+  if (doc.schema !== LINK_HEALTH_SCHEMA) {
+    return { ok: false, reason: `unexpected schema ${JSON.stringify(doc.schema)} (expected ${LINK_HEALTH_SCHEMA})` };
+  }
+  if (typeof doc.generated_at !== "string") {
+    return { ok: false, reason: "missing or invalid generated_at timestamp" };
+  }
+  const generatedMs = Date.parse(doc.generated_at);
+  if (!Number.isFinite(generatedMs)) {
+    return { ok: false, reason: `unparseable generated_at timestamp ${JSON.stringify(doc.generated_at)}` };
+  }
+  if (!Array.isArray(doc.results)) {
+    return { ok: false, reason: "missing results array" };
+  }
+
+  const nowMs = (options.nowDate ?? new Date()).getTime();
+  const ageMs = nowMs - generatedMs;
+  const maxAgeDays = options.maxAgeDays ?? DEFAULT_LINK_HEALTH_MAX_AGE_DAYS;
+  if (ageMs < -DAY_MS) {
+    return { ok: false, reason: "generated_at is more than 1 day in the future" };
+  }
+  if (ageMs > maxAgeDays * DAY_MS) {
+    return {
+      ok: false,
+      reason: `stale link-health report (age ${(ageMs / DAY_MS).toFixed(1)} days > max ${maxAgeDays} days)`,
+    };
+  }
+
+  const results = doc.results.filter(isLinkHealthProbe);
+  const counts: Record<string, number> = { ok: 0, redirected: 0, blocked: 0, dead: 0, unreachable: 0 };
+  for (const probe of results) counts[probe.state] = (counts[probe.state] ?? 0) + 1;
+  return {
+    ok: true,
+    ageDays: Math.max(0, ageMs / DAY_MS),
+    report: {
+      schema: LINK_HEALTH_SCHEMA,
+      generated_at: doc.generated_at,
+      fail_open: doc.fail_open !== false,
+      checked: results.length,
+      counts,
+      results,
+    },
+  };
+}
+
+export function filterFreshLinkHealth(
+  raw: unknown,
+  records: readonly Pick<EnrichedResource, "id" | "url">[],
+  options: { maxAgeDays?: number; nowDate?: Date } = {},
+): { report: LinkHealthReport | null; reason?: string; matchedCount: number } {
+  const validated = validateLinkHealthReport(raw, options);
+  if (!validated.ok) return { report: null, reason: validated.reason, matchedCount: 0 };
+
+  const byId = new Map(records.map((r) => [r.id, canonicalUrl(r.url) || r.url]));
+  const matched = validated.report.results.filter((probe) => {
+    const expectedUrl = byId.get(probe.id);
+    if (!expectedUrl) return false;
+    return (canonicalUrl(probe.url) || probe.url) === expectedUrl;
+  });
+  const counts: Record<string, number> = { ok: 0, redirected: 0, blocked: 0, dead: 0, unreachable: 0 };
+  for (const probe of matched) counts[probe.state] = (counts[probe.state] ?? 0) + 1;
+  return {
+    report: {
+      ...validated.report,
+      checked: matched.length,
+      counts,
+      results: matched,
+    },
+    matchedCount: matched.length,
+  };
+}
 
 export function loadJson<T>(filePath: string): T {
   return JSON.parse(fs.readFileSync(filePath, "utf8")) as T;
@@ -281,7 +428,16 @@ interface UpstreamBundleModule {
   };
 }
 
-export async function buildDirectory(options: { root?: string; write?: boolean; checkOnly?: boolean } = {}): Promise<number> {
+export async function buildDirectory(
+  options: {
+    root?: string;
+    write?: boolean;
+    checkOnly?: boolean;
+    linkHealthPath?: string;
+    linkHealthMaxAgeDays?: number;
+    nowDate?: Date;
+  } = {},
+): Promise<number> {
   const root = options.root ?? ROOT;
   const taxPath = path.join(root, "taxonomy.json");
   const dataDir = path.join(root, "data", "resources");
@@ -414,10 +570,34 @@ export async function buildDirectory(options: { root?: string; write?: boolean; 
   try {
     fs.copyFileSync(path.join(root, "resourzeus.config.yaml"), path.join(stagingDir, "resourzeus.config.yaml"));
     fs.copyFileSync(taxPath, path.join(stagingDir, "taxonomy.json"));
-    const linkHealthPath = path.join(root, "dist", "link-health.json");
-    if (fs.existsSync(linkHealthPath)) {
-      fs.mkdirSync(path.join(stagingDir, "dist"), { recursive: true });
-      fs.copyFileSync(linkHealthPath, path.join(stagingDir, "dist", "link-health.json"));
+    const linkHealthFile = options.linkHealthPath ?? path.join(root, "dist", "link-health.json");
+    const maxAgeDays = options.linkHealthMaxAgeDays ?? parseLinkHealthMaxAgeDays(process.env.LINK_HEALTH_MAX_AGE_DAYS);
+    if (fs.existsSync(linkHealthFile)) {
+      let parsed: unknown = null;
+      let parseErr: string | undefined;
+      try {
+        parsed = JSON.parse(fs.readFileSync(linkHealthFile, "utf8"));
+      } catch (err) {
+        parseErr = err instanceof Error ? err.message : String(err);
+      }
+      if (parseErr) {
+        console.log(`link-health: ignored (invalid JSON: ${parseErr})`);
+      } else {
+        const filtered = filterFreshLinkHealth(parsed, records, { maxAgeDays, nowDate: options.nowDate });
+        if (filtered.report) {
+          fs.mkdirSync(path.join(stagingDir, "dist"), { recursive: true });
+          fs.writeFileSync(
+            path.join(stagingDir, "dist", "link-health.json"),
+            `${JSON.stringify(filtered.report, null, 2)}\n`,
+            "utf8",
+          );
+          console.log(
+            `link-health: applied ${filtered.matchedCount} matching probe(s) from ${filtered.report.generated_at} (dead=${filtered.report.counts.dead ?? 0}, redirected=${filtered.report.counts.redirected ?? 0}, unreachable=${filtered.report.counts.unreachable ?? 0}, max_age_days=${maxAgeDays})`,
+          );
+        } else {
+          console.log(`link-health: ignored (${filtered.reason ?? "invalid JSON"})`);
+        }
+      }
     }
     for (const rec of records) {
       const stageDir = path.join(stagingDir, "data", "resources", rec.stage);
@@ -459,20 +639,20 @@ export async function buildDirectory(options: { root?: string; write?: boolean; 
   const atlasText = `${JSON.stringify(upstreamAtlasReport, null, 2)}\n`;
   const aiText = renderAiMarkdown(bundle, categoriesDoc);
 
-  fs.writeFileSync(path.join(distDir, "resources.json"), resText, "utf8");
-  fs.writeFileSync(path.join(distDir, "categories.json"), catText, "utf8");
-  fs.writeFileSync(path.join(distDir, "atlas.json"), atlasText, "utf8");
-  fs.writeFileSync(path.join(distDir, "resources-ai.md"), aiText, "utf8");
+  writeFileAtomic(path.join(distDir, "resources.json"), resText);
+  writeFileAtomic(path.join(distDir, "categories.json"), catText);
+  writeFileAtomic(path.join(distDir, "atlas.json"), atlasText);
+  writeFileAtomic(path.join(distDir, "resources-ai.md"), aiText);
 
-  fs.writeFileSync(path.join(pubDir, "resources.json"), resText, "utf8");
-  fs.writeFileSync(path.join(pubDir, "categories.json"), catText, "utf8");
-  fs.writeFileSync(path.join(pubDir, "atlas.json"), atlasText, "utf8");
-  fs.writeFileSync(path.join(pubDir, "resources-ai.md"), aiText, "utf8");
-  fs.writeFileSync(path.join(pubDir, "styles.css"), stylesCss, "utf8");
-  fs.writeFileSync(path.join(pubDir, "app.js"), appJs, "utf8");
-  fs.writeFileSync(path.join(pubDir, "favicon.svg"), faviconSvg, "utf8");
-  fs.writeFileSync(path.join(pubDir, "index.html"), indexHtml, "utf8");
-  fs.writeFileSync(
+  writeFileAtomic(path.join(pubDir, "resources.json"), resText);
+  writeFileAtomic(path.join(pubDir, "categories.json"), catText);
+  writeFileAtomic(path.join(pubDir, "atlas.json"), atlasText);
+  writeFileAtomic(path.join(pubDir, "resources-ai.md"), aiText);
+  writeFileAtomic(path.join(pubDir, "styles.css"), stylesCss);
+  writeFileAtomic(path.join(pubDir, "app.js"), appJs);
+  writeFileAtomic(path.join(pubDir, "favicon.svg"), faviconSvg);
+  writeFileAtomic(path.join(pubDir, "index.html"), indexHtml);
+  writeFileAtomic(
     path.join(pubDir, "_headers"),
     [
       "/*",
@@ -490,12 +670,10 @@ export async function buildDirectory(options: { root?: string; write?: boolean; 
       "  Access-Control-Allow-Origin: *",
       "",
     ].join("\n"),
-    "utf8",
   );
-  fs.writeFileSync(
+  writeFileAtomic(
     path.join(pubDir, "sitemap.xml"),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://coloradostartups.org/ecosystem-canvas/</loc></url>\n  <url><loc>https://resourcus.coloradostartups.workers.dev/</loc></url>\n</urlset>\n',
-    "utf8",
   );
   console.log("wrote: dist/categories.json, dist/resources-ai.md, dist/resources.json, dist/atlas.json, dist/public/*");
   console.log("bundle: clean");

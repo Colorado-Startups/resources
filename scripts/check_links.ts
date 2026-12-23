@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { writeFileAtomic } from "./build_bundle.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const inputPath = path.join(root, "dist", "resources.json");
@@ -126,11 +127,9 @@ async function main(): Promise<void> {
   const results = await mapLimit(live, 8, probe);
   const counts = { ok: 0, redirected: 0, blocked: 0, dead: 0, unreachable: 0 };
   for (const r of results) counts[r.state] += 1;
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(
+  writeFileAtomic(
     outputPath,
     `${JSON.stringify({ schema: "colorado-startups.resources.link-health/v1", generated_at: new Date().toISOString(), fail_open: true, checked: results.length, counts, results }, null, 2)}\n`,
-    "utf8",
   );
   console.log(`link check: checked=${results.length} ok=${counts.ok} redirected=${counts.redirected} blocked=${counts.blocked} dead=${counts.dead} unreachable=${counts.unreachable}`);
 }

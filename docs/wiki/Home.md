@@ -24,7 +24,7 @@ flowchart LR
 | Engine | Pinned [`Colorado-Startups/resourzeus`](https://github.com/Colorado-Startups/resourzeus) (`19dcc15`) via `product.lock` + `scripts/sync_upstream.ts`; forked UI retired ([`PR #48`](https://github.com/Colorado-Startups/resources/pull/48), `6c0cbf2`) |
 | GitHub Pages | `https://colorado-startups.github.io/resources/` (serves pinned Resourzeus Atlas UI; `.github.io` MCP setup routes to `https://coloradostartups.org/mcp/resourcus`) |
 | Wiki mirror | PR-reviewed `docs/wiki/` mirrored automatically to GitHub Wiki via `.github/workflows/wiki.yml` |
-| Freshness check | Weekly Monday run (`weekly-check.yml`) |
+| Freshness check | Weekly Monday run (`weekly-check.yml`); fresh `link-health.json` artifact feeds Pages & Worker Atlas builds via `scripts/fetch_link_health.ts` (14-day window) |
 | Live Worker | `https://resourcus.coloradostartups.workers.dev/` (Static Assets + `/mcp`) |
 | Named MCP | `https://resourzeus.coloradostartups.org/mcp` (`1.0.1` live & Official MCP Registry) & `https://coloradostartups.org/mcp/resourcus` |
 
@@ -45,5 +45,5 @@ Resourcus is an AI agent run by Colorado Startups.
 | Link | Purpose |
 | --- | --- |
 | [🎯 Private Board #21](https://github.com/orgs/Colorado-Startups/projects/21) | Features & improvements (`P0 -> P3 -> Done`) |
-| [🐛 Issues](https://github.com/Colorado-Startups/resources/issues) | `2` open issues ([#50](https://github.com/Colorado-Startups/resources/issues/50) parallel test race, [#49](https://github.com/Colorado-Startups/resources/issues/49) weekly link-health into Atlas; `#44`, `#34`, `#30`, `#31` closed) |
+| [🐛 Issues](https://github.com/Colorado-Startups/resources/issues) | `0` open issues (`#50` atomic writes & serial tests, `#49` weekly link-health into Atlas, `#44`, `#34`, `#30`, `#31` closed) |
 | [📦 Main Branch](https://github.com/Colorado-Startups/resources) | YAML corpus, TypeScript scripts, pinned engine sync, wiki source (`0` Python) |
