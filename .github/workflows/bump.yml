@@ -70,5 +70,8 @@ jobs:
           '
           git add product.lock
           git commit -s -m "chore(lock): bump upstream resourzeus to ${LATEST:0:7}"
-          git push origin "$BRANCH"
+          # Single quotes defer expansion until git asks for credentials.
+          # shellcheck disable=SC2016
+          helper='!f() { if [ "$1" = get ]; then printf "username=x-access-token\npassword=%s\n" "$GH_TOKEN"; fi; }; f'
+          git -c credential.helper="$helper" push origin "$BRANCH"
           gh pr create --base main --draft --title "chore(lock): bump upstream resourzeus to ${LATEST:0:7}" --body "Updates \`product.lock\` to \`Colorado-Startups/resourzeus@${LATEST}\`."
