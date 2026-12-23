@@ -295,7 +295,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
         address: "300 Hap Court, Olathe, Colorado 81425",
         lat: 38.606867,
         lon: -107.988123,
-        geo_source: "https://region10.net/businesses-resources/business-cultivator/",
+        geo_source: "https://region10.net/contact/",
       },
       {
         id: "new-venture-challenge",
