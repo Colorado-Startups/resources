@@ -101,6 +101,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
       ["Meridian", "denver-metro", "aero-plateau"],
       ["Mountain Village", "southwest-colorado", "therma-caldera"],
       ["Nederland", "boulder-valley", "photon-mountain"],
+      ["Olathe", "western-slope", "helios-mesa"],
       ["Orchard Mesa", "western-slope", "helios-mesa"],
       ["Parachute", "western-slope", "helios-mesa"],
       ["Parker", "denver-metro", "aero-plateau"],
@@ -252,5 +253,83 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.equal(classifyStatus(429), "blocked");
     assert.equal(classifyStatus(404), "dead");
     assert.equal(classifyStatus(500), "dead");
+  });
+
+  it("keeps geocoding, city, and geo_source fixes from #44 accurate", () => {
+    const byId = new Map(records.map((r) => [r.id, r]));
+    for (const id of [
+      "vc-minute-podcast",
+      "innosphere-news",
+      "startuptree",
+      "colorado-state-university-venture-validator",
+    ]) {
+      const rec = byId.get(id);
+      assert.ok(rec, `missing ${id}`);
+      assert.equal(rec.city, "online", `${id} should be online`);
+      assert.equal(rec.address, undefined, `${id} should omit address`);
+      assert.equal(rec.lat, undefined, `${id} should omit lat`);
+      assert.equal(rec.lon, undefined, `${id} should omit lon`);
+      assert.equal(rec.geo_source, undefined, `${id} should omit geo_source`);
+    }
+
+    const expectedPhysical = [
+      {
+        id: "industry",
+        city: "Denver",
+        address: "3827 Lafayette St, Denver, Colorado 80205",
+        lat: 39.769908,
+        lon: -104.970047,
+        geo_source: "https://www.industryoffice.com/rinostation",
+      },
+      {
+        id: "colorado-springs-economic-development",
+        city: "Colorado Springs",
+        address: "30 S. Nevada Avenue, Suite 604, Colorado Springs, Colorado 80903",
+        lat: 38.833341,
+        lon: -104.82188,
+        geo_source: "https://coloradosprings.gov/economic-development",
+      },
+      {
+        id: "the-business-cultivator",
+        city: "Olathe",
+        address: "300 Hap Court, Olathe, Colorado 81425",
+        lat: 38.606867,
+        lon: -107.988123,
+        geo_source: "https://region10.net/businesses-resources/business-cultivator/",
+      },
+      {
+        id: "new-venture-challenge",
+        city: "Boulder",
+        address: "4845 Pearl East Circle, Suite 300, Boulder, Colorado 80301",
+        lat: 40.021253,
+        lon: -105.239681,
+        geo_source: "https://www.colorado.edu/nvc/",
+      },
+      {
+        id: "farm-credit-of-southern-colorado",
+        city: "Colorado Springs",
+        address: "5110 Edison Avenue, Colorado Springs, Colorado 80915",
+        lat: 38.83988,
+        lon: -104.732917,
+        geo_source: "https://aglending.com/contact-us/",
+      },
+      {
+        id: "rubicon-technology-partners",
+        city: "Boulder",
+        address: "1470 Walnut Street, Suite 400, Boulder, Colorado 80302",
+        lat: 40.01755,
+        lon: -105.276085,
+        geo_source: "https://www.rubicontp.com/contact/",
+      },
+    ];
+    for (const exp of expectedPhysical) {
+      const rec = byId.get(exp.id);
+      assert.ok(rec, `missing ${exp.id}`);
+      assert.equal(rec.city, exp.city, `${exp.id} city`);
+      assert.equal(rec.address, exp.address, `${exp.id} address`);
+      assert.equal(rec.lat, exp.lat, `${exp.id} lat`);
+      assert.equal(rec.lon, exp.lon, `${exp.id} lon`);
+      assert.equal(rec.geo_source, exp.geo_source, `${exp.id} geo_source`);
+    }
   });
 });

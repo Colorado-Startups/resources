@@ -3,7 +3,7 @@ name: "Colorado State University Venture Validator"
 url: "https://biz.colostate.edu/resources/centers-institutes/entrepreneurship/venture-validator"
 stage: idea
 substage: validate
-city: "Fort Collins"
+city: online
 type: event
 description: "A free virtual cohort at Colorado State University. New founders test their idea there. Customer interviews and competitor research are the tools."
 tags:
@@ -11,7 +11,3 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
-address: "501 W Laurel Street, Fort Collins, Colorado 80523"
-lat: 40.578096
-lon: -105.084421
-geo_source: "https://biz.colostate.edu/resources/centers-institutes/entrepreneurship/venture-validator"
