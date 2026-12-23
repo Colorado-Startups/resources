@@ -3,7 +3,7 @@ name: "VC Minute (podcast)"
 url: "https://springtimeventures.com/vc-minute"
 stage: idea
 substage: educate
-city: Denver
+city: online
 type: media
 description: "Podcast with quick advice to help startup founders raise money."
 tags:
@@ -11,7 +11,3 @@ tags:
 source: canvas-2026
 status: active
 last_checked: "2026-12-22"
-address: "1962 Blake Street, Suite 200, Denver, Colorado 80202"
-lat: 39.753919
-lon: -104.99469
-geo_source: "https://springtimeventures.com/vc-minute/"

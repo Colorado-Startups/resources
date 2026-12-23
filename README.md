@@ -9,7 +9,7 @@
 | --- | ---: |
 | Cataloged resources | 834 |
 | Active resources | 761 (`91.2%`) |
-| Geocoded active physical | 497 / 621 (`80.03%`; `140` statewide or online) |
+| Geocoded active physical | 493 / 617 (`79.90%`; `144` statewide or online) |
 | In review | 0 |
 | Retired records kept for history | 73 |
 | Documented shared-domain hosts | 30 (`0` unannotated warnings) |
