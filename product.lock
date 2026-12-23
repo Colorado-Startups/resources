@@ -1,6 +1,7 @@
 {
-  "schema": "colorado-startups.resourzeus.product-lock/v1",
-  "engine": "Colorado-Startups/resourzeus",
-  "ref": "4cf437336b3ef1fcf23642950325f722c68950b6",
-  "updated": "2026-12-12"
+  "schema": "colorado-startups.product-lock/v1",
+  "repo": "Colorado-Startups/resourzeus",
+  "ref": "main",
+  "commit": "19dcc15b5ffd07ae1791328b2897da3753b2cbd2",
+  "updated_at": "2026-12-23T15:47:00Z"
 }

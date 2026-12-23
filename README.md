@@ -41,9 +41,11 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 flowchart LR
   A["834 YAML records<br>data/resources (761 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 30 shared hosts"] --> B
+  E0["Pinned resourzeus engine<br>product.lock + sync_upstream.ts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
-  B --> D["dist/public/<br>Cloudflare Static Assets"]
+  B --> D["dist/public/<br>Upstream Atlas UI + Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
+  DW["docs/wiki/ (PR-reviewed)"] -->|"wiki.yml"| GW["GitHub Wiki mirror"]
   C --> R["Resourcus MCP<br>Streamable HTTP /mcp"]
   R --> X["Approved AI desktop clients"]
   C --> W["8 Colorado Startups Sites<br/>coloradostartups.org + 7 .co hubs"]
@@ -284,6 +286,8 @@ The runner reads `dist/resources.json` and exposes the five Resourcus MCP tools 
 ```bash
 node tools/checks.ts --self-test
 node tools/checks.ts
+node scripts/sync_upstream.ts
+node scripts/sync_upstream.ts --check
 node scripts/build_bundle.ts --check
 node scripts/build_bundle.ts
 node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.ts
@@ -302,7 +306,8 @@ node scripts/harvest.ts --dry-run
 | Item | Terms |
 | --- | --- |
 | Data | CC BY 4.0. See `LICENSES/CC-BY-4.0.txt`. Credit Colorado Startups and link `https://coloradostartups.org/data/`. |
-| Engine modules | Apache 2.0 from `Colorado-Startups/resourzeus`. See `LICENSES/Apache-2.0.txt` and `NOTICE`. |
+| Engine modules | Apache 2.0 pinned from `Colorado-Startups/resourzeus` via `product.lock` and `scripts/sync_upstream.ts`. See `LICENSES/Apache-2.0.txt` and `NOTICE`. |
+| Wiki mirror | PR-reviewed `docs/wiki/` mirrored to the GitHub Wiki by `.github/workflows/wiki.yml`. |
 | Code | `CC0-1.0 OR 0BSD`. See `LICENSE` and `LICENSES/0BSD.txt`. |
 | Everything else | CC0 1.0. See `LICENSE`. |
 | AI agent | Resourcus is an AI agent run by Colorado Startups. |

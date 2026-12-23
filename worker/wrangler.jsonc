@@ -9,7 +9,7 @@
     "run_worker_first": ["/mcp", "/mcp/", "/favicon.ico"]
   },
   "build": {
-    "command": "node ../scripts/build_bundle.ts"
+    "command": "node ../scripts/sync_upstream.ts && node ../scripts/build_bundle.ts"
   },
   "observability": {
     "enabled": true,

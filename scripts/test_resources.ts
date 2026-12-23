@@ -3,7 +3,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { buildDirectory, duplicateDomains, duplicateUrls, loadJson, loadResources, resourceFiles, ROOT, TAXONOMY_PATH, unannotatedDuplicateDomains } from "./build_bundle.ts";
 import {
   canonicalDomain,
@@ -21,6 +23,7 @@ import {
 } from "./resource_lib.ts";
 import { parseArgs as parseHarvestArgs, validateSources } from "./harvest.ts";
 import { classifyStatus } from "./check_links.ts";
+import { EXPECTED_UPSTREAM_REPO, loadProductLock, PRODUCT_LOCK_SCHEMA, syncUpstream, UPSTREAM_DIR, verifyUpstreamSync } from "./sync_upstream.ts";
 
 describe("Colorado Startup Resources corpus and safety", () => {
   const taxonomy = loadJson<TaxonomyDoc>(TAXONOMY_PATH);
@@ -33,17 +36,19 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.equal(files.length, records.length);
   });
 
-  it("writes dist bundle & public static assets with exact baseline counts", () => {
-    const code = buildDirectory({ write: true });
+  it("writes dist bundle & public static assets with exact baseline counts", async () => {
+    const code = await buildDirectory({ write: true });
     assert.equal(code, 0);
     const bundle = loadJson<{
       count: number;
       active_count: number;
       counts: { corridor: Record<string, number>; category: Record<string, number> };
+      resources: Array<{ quality_tier?: string }>;
     }>(path.join(ROOT, "dist", "resources.json"));
     assert.equal(bundle.count, records.length);
     assert.ok(bundle.active_count >= 500);
     assert.equal(new Set(Object.keys(bundle.counts.corridor)).size, EXPECTED_CORRIDORS.size);
+    assert.ok(bundle.resources.every((r) => typeof r.quality_tier === "string" && r.quality_tier.length > 0));
     assert.ok(fs.existsSync(path.join(ROOT, "dist", "categories.json")));
     assert.ok(fs.existsSync(path.join(ROOT, "dist", "atlas.json")));
     assert.ok(fs.existsSync(path.join(ROOT, "dist", "resources-ai.md")));
@@ -221,16 +226,104 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(validateRecord(spaceSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
   });
 
-  it("uses relative feed URLs in dist/public for GitHub Pages subpath hosting", () => {
-    assert.equal(buildDirectory({ write: true }), 0);
+  it("uses relative feed URLs and pinned Resourzeus Atlas UI in dist/public", async () => {
+    assert.equal(await buildDirectory({ write: true }), 0);
     const html = fs.readFileSync(path.join(ROOT, "dist", "public", "index.html"), "utf8");
     const appJs = fs.readFileSync(path.join(ROOT, "dist", "public", "app.js"), "utf8");
-    for (const feed of ["resources.json", "categories.json", "atlas.json", "resources-ai.md"]) {
-      assert.equal(html.includes(`"/${feed}"`), false, `unexpected root-relative /${feed} in index.html`);
-      assert.ok(html.includes(`"${feed}"`), `missing relative ${feed} in index.html`);
+    for (const asset of ["resources.json", "resources-ai.md", "styles.css", "app.js", "favicon.svg"]) {
+      assert.equal(html.includes(`"/${asset}"`), false, `unexpected root-relative /${asset} in index.html`);
+      assert.ok(html.includes(`"${asset}"`), `missing relative ${asset} in index.html`);
     }
     assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
     assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
+    assert.ok(
+      appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp"'),
+      "app.js should route .github.io MCP setup to live Resourcus endpoint while keeping Worker origin + /mcp",
+    );
+    assert.ok(html.includes('id="atlas-hud"'), "missing upstream Atlas HUD container");
+    assert.ok(html.includes("Coverage Matrix"), "missing upstream Coverage Matrix");
+    assert.ok(html.includes("60-Second Micro-Bounties"), "missing upstream Micro-Bounties");
+    assert.ok(html.includes('id="ai-dialog"'), "missing upstream Connect AI Desktop dialog");
+    assert.ok(
+      html.includes("https://github.com/Colorado-Startups/resources/issues/new"),
+      "micro-bounty links should target Colorado-Startups/resources/issues/new",
+    );
+    const pubCategories = loadJson<Record<string, unknown>>(path.join(ROOT, "dist", "public", "categories.json"));
+    const pubAtlas = loadJson<{ schema: string; covered_cells: number }>(path.join(ROOT, "dist", "public", "atlas.json"));
+    assert.ok(pubCategories && typeof pubCategories === "object");
+    assert.equal(pubAtlas.schema, "colorado-startups.resourzeus.atlas/v1");
+    assert.ok(pubAtlas.covered_cells > 0);
+  });
+
+  it("pins upstream resourzeus engine cleanly, retires forked UI, and configures wiki mirror", () => {
+    const lock = loadProductLock(ROOT);
+    assert.equal(lock.schema, PRODUCT_LOCK_SCHEMA);
+    assert.equal(lock.repo, EXPECTED_UPSTREAM_REPO);
+    assert.match(lock.commit, /^[0-9a-f]{40}$/);
+    const sync = verifyUpstreamSync(ROOT);
+    assert.equal(sync.ok, true, sync.errors.join("; "));
+    assert.equal(sync.dirty, false);
+
+    // Dirty .upstream checkout must never be overwritten without explicit force
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "resourcus-sync-dirty-"));
+    try {
+      const upstreamRepo = path.join(tmpRoot, UPSTREAM_DIR);
+      fs.mkdirSync(path.join(upstreamRepo, "packages", "core"), { recursive: true });
+      for (const rel of ["bundle.ts", "atlas.ts", "yaml.ts"]) {
+        fs.writeFileSync(path.join(upstreamRepo, "packages", "core", rel), "// stub\n", "utf8");
+      }
+      execFileSync("git", ["init"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["config", "user.name", "Test"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["config", "user.email", "test@example.com"], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["add", "."], { cwd: upstreamRepo, stdio: "pipe" });
+      execFileSync("git", ["commit", "-m", "init"], { cwd: upstreamRepo, stdio: "pipe" });
+      const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: upstreamRepo, encoding: "utf8" }).trim();
+      fs.writeFileSync(path.join(upstreamRepo, ".synced-commit"), `${head}\n`, "utf8");
+      fs.writeFileSync(
+        path.join(tmpRoot, "product.lock"),
+        JSON.stringify({
+          schema: PRODUCT_LOCK_SCHEMA,
+          repo: EXPECTED_UPSTREAM_REPO,
+          ref: "main",
+          commit: head,
+          updated_at: "2026-12-23T00:00:00Z",
+        }),
+        "utf8",
+      );
+      fs.writeFileSync(path.join(upstreamRepo, "packages", "core", "bundle.ts"), "// local edit\n", "utf8");
+      const dirtyCheck = verifyUpstreamSync(tmpRoot);
+      assert.equal(dirtyCheck.ok, false);
+      assert.equal(dirtyCheck.dirty, true);
+      assert.throws(() => syncUpstream(tmpRoot), /uncommitted local edits/);
+      assert.equal(
+        fs.readFileSync(path.join(upstreamRepo, "packages", "core", "bundle.ts"), "utf8"),
+        "// local edit\n",
+      );
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+
+    const buildSrc = fs.readFileSync(path.join(ROOT, "scripts", "build_bundle.ts"), "utf8");
+    for (const removed of ["function renderStaticHtml", "function renderStaticCss", "function renderStaticAppJs"]) {
+      assert.equal(buildSrc.includes(removed), false, `expected retired forked UI helper ${removed} to be removed`);
+    }
+    const workerSrc = fs.readFileSync(path.join(ROOT, "worker", "src", "index.ts"), "utf8");
+    assert.equal(workerSrc.includes("function renderHtml"), false, "expected retired worker renderHtml to be removed");
+
+    const wikiHome = fs.readFileSync(path.join(ROOT, "docs", "wiki", "Home.md"), "utf8");
+    const wikiSidebar = fs.readFileSync(path.join(ROOT, "docs", "wiki", "_Sidebar.md"), "utf8");
+    const wikiWorkflow = fs.readFileSync(path.join(ROOT, ".github", "workflows", "wiki.yml"), "utf8");
+    for (const [label, text] of [
+      ["docs/wiki/Home.md", wikiHome],
+      ["docs/wiki/_Sidebar.md", wikiSidebar],
+      [".github/workflows/wiki.yml", wikiWorkflow],
+    ] as const) {
+      assert.equal(text.includes("\u2014"), false, `${label} must not contain em dash`);
+      assert.equal(text.includes("\u2013"), false, `${label} must not contain en dash`);
+    }
+    assert.ok(wikiWorkflow.includes("docs/wiki/Home.md"), "wiki.yml missing Home.md guard");
+    assert.ok(wikiWorkflow.includes("live-only"), "wiki.yml missing live-only page guard");
+    assert.ok(wikiWorkflow.includes("persist-credentials: false"), "wiki.yml must disable persisted checkout credentials");
   });
 
   it("resolves review triage (>= 85% active) and leaves zero unannotated duplicate-domain warnings", () => {
