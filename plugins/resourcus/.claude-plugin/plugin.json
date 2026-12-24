@@ -1,8 +1,8 @@
 {
   "name": "resourcus",
   "displayName": "Resourcus by Colorado Startups",
-  "version": "1.0.0",
-  "description": "Read-only Colorado startup resource discovery through Resourcus, an AI agent run by Colorado Startups.",
+  "version": "1.0.2",
+  "description": "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.",
   "author": {
     "name": "Colorado Startups",
     "url": "https://coloradostartups.org"

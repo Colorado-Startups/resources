@@ -2,4 +2,4 @@ name: "Colorado Startup Resources"
 topic: startups
 repo_url: "https://github.com/Colorado-Startups/resources"
 public_url: "https://resourcus.coloradostartups.workers.dev"
-attribution: "Resourcus is an AI agent run by Colorado Startups."
+attribution: "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it."

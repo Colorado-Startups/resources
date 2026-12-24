@@ -8,7 +8,7 @@ flowchart LR
   V --> B
   B --> W["Static Assets CDN + Pages<br/>resourcus.coloradostartups.workers.dev"]
   V --> M["Resourcus MCP<br/>https://resourzeus.coloradostartups.org/mcp"]
-  V --> O["Official MCP Registry<br/>io.github.Colorado-Startups/resourcus@1.0.1"]
+  V --> O["Official MCP Registry<br/>io.github.Colorado-Startups/resourcus@1.0.2"]
   D["docs/wiki/ (PR-reviewed)"] -->|"wiki.yml"| K["GitHub Wiki Mirror"]
 ```
 
@@ -26,11 +26,11 @@ flowchart LR
 | Wiki mirror | PR-reviewed `docs/wiki/` mirrored automatically to GitHub Wiki via `.github/workflows/wiki.yml` |
 | Freshness check | Weekly Monday run (`weekly-check.yml`); fresh `link-health.json` artifact feeds Pages & Worker Atlas builds via `scripts/fetch_link_health.ts` (14-day window) |
 | Live Worker | `https://resourcus.coloradostartups.workers.dev/` (Static Assets + `/mcp`) |
-| Named MCP | `https://resourzeus.coloradostartups.org/mcp` (`1.0.1` live & Official MCP Registry) & `https://coloradostartups.org/mcp/resourcus` |
+| Named MCP | `https://resourzeus.coloradostartups.org/mcp` (`1.0.2` target & Official MCP Registry) & `https://coloradostartups.org/mcp/resourcus` |
 
 ## 🤖 Resourcus MCP (`READ_ONLY`)
 
-Resourcus is an AI agent run by Colorado Startups.
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)).
 
 | Tool | Purpose |
 | --- | --- |

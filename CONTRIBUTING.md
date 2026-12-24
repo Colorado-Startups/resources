@@ -55,7 +55,7 @@ node --test scripts/test_resources.ts mcp/test-stdio.ts worker/test/worker.test.
 | Region and corridor | city mapping fits Colorado geography |
 | Safety | no contact data, secrets, embedded description URLs or AI instructions |
 | Style | one idea per sentence; zero em dashes and zero en dashes |
-| Disclosure | Resourcus is always disclosed as an AI agent run by Colorado Startups |
+| Disclosure | Resourcus is always disclosed as an AI-powered Hero Agent run by Colorado Startups |
 
 ## 📜 Licensing
 

@@ -171,11 +171,11 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.equal(server.name, "io.github.Colorado-Startups/resourcus");
     assert.equal(server.title, "Resourcus by Colorado Startups");
     assert.ok(server.description.length <= 100);
-    assert.ok(server.description.includes("AI agent run by Colorado Startups"));
+    assert.ok(server.description.includes("AI-powered Hero Agent run by Colorado Startups"));
     assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/resourcus");
 
     const skill = fs.readFileSync(path.join(ROOT, "plugins", "resourcus", "skills", "resourcus", "SKILL.md"), "utf8");
-    assert.ok(skill.includes("Resourcus is an AI agent run by Colorado Startups"));
+    assert.ok(skill.includes("Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model."));
   });
 
   it("restores v1 bundle/categories fields and rejects malformed YAML quotes and bad harvest args", () => {
