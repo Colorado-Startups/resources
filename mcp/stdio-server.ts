@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Offline Resourcus MCP stdio runner in Node 24 TypeScript.
-// Resourcus is an AI agent run by Colorado Startups.
+// Resourcus is an AI-powered Hero Agent run by Colorado Startups.
 import fs from "node:fs";
 import path from "node:path";
 import readline from "node:readline";

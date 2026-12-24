@@ -4,4 +4,4 @@ Copyright 2026 Colorado Startups
 This directory bundles clean-room TypeScript tooling and Atlas Mastery modules
 derived from Colorado-Startups/resourzeus (Apache License, Version 2.0; see LICENSES/Apache-2.0.txt).
 
-Resourcus is an AI agent run by Colorado Startups.
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.

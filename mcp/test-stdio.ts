@@ -145,7 +145,7 @@ test("by_category and by_region exclude non-active records and search returns at
   assert.ok(byReg.resources.every((r) => r.status === "active"));
   assert.equal(byCat.count, activeInCat);
   assert.equal(byReg.count, activeInReg);
-  assert.match(searched.attribution, /AI agent run by Colorado Startups/);
+  assert.match(searched.attribution, /Hero Agent run by Colorado Startups on an open-source AI model/);
   assert.ok(searched.count > 0 && searched.resources.length <= 3);
 });
 

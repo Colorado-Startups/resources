@@ -1,11 +1,11 @@
 ---
 name: resourcus
-description: Use Resourcus, an AI agent run by Colorado Startups, for Colorado startup resource search, categories, regions, stages and founder path questions.
+description: Use Resourcus, an AI-powered Hero Agent run by Colorado Startups, for Colorado startup resource search, categories, regions, stages and founder path questions.
 ---
 
 # Resourcus by Colorado Startups
 
-Resourcus is an AI agent run by Colorado Startups. It is read-only, public and keyless. Use the Resourcus MCP server at `https://coloradostartups.org/mcp/resourcus` for questions about starting or growing a company in Colorado.
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. It is read-only, public and keyless. Use the Resourcus MCP server at `https://coloradostartups.org/mcp/resourcus` for questions about starting or growing a company in Colorado.
 
 ## Tool map
 

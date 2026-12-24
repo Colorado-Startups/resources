@@ -1,6 +1,6 @@
 # Agent instructions
 
-Resourcus is an AI agent run by Colorado Startups. Agents working here must preserve that disclosure wherever Resourcus appears.
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. Agents working here must preserve that disclosure wherever Resourcus appears (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)).
 
 ## Work map
 

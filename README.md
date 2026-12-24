@@ -1,7 +1,7 @@
 # Colorado Startup Resources
 
 > Public Colorado Startup Resources (CSR) catalog and Resourcus MCP for founders building in Colorado.
-> Resourcus is an AI agent run by Colorado Startups.
+> Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
 
 ## 📊 Catalog pulse
 
@@ -310,5 +310,5 @@ node scripts/harvest.ts --dry-run
 | Wiki mirror | PR-reviewed `docs/wiki/` mirrored to the GitHub Wiki by `.github/workflows/wiki.yml`. |
 | Code | `CC0-1.0 OR 0BSD`. See `LICENSE` and `LICENSES/0BSD.txt`. |
 | Everything else | CC0 1.0. See `LICENSE`. |
-| AI agent | Resourcus is an AI agent run by Colorado Startups. |
+| Hero Agent | Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. |
 | Co-development | Co-developed with the Founder Institute. |

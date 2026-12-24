@@ -2,14 +2,14 @@
 // Supports Streamable HTTP 2026-07-28 down to 2024-11-05, server/discover, and 6 read-only tools.
 
 export const MAX_RESULTS = 25;
-export const ATTRIBUTION = "Resourcus is an AI agent run by Colorado Startups.";
+export const ATTRIBUTION = "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.";
 export const SERVER_INFO = {
   name: "resourcus",
-  version: "1.0.0",
+  version: "1.0.2",
   title: "Resourcus by Colorado Startups",
 };
 export const INSTRUCTIONS =
-  "Resourcus is an AI agent run by Colorado Startups. It provides read-only public Colorado startup resource data.";
+  "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. It provides read-only public Colorado startup resource data.";
 
 export const REGION_SLUGS = [
   "denver-metro",

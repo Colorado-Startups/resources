@@ -92,7 +92,7 @@ jobs:
             ...proposals.slice(0, 30).map((p) => `| \`${p.id}\` | ${p.source} | ${p.url} |`),
             ...(proposals.length > 30 ? [`| more | ${proposals.length - 30} additional candidates | |`] : []),
             "",
-            "Resourcus is an AI agent run by Colorado Startups.",
+            "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it.",
           ];
           fs.writeFileSync("weekly-body.md", `${lines.join("\n")}\n`, "utf8");
           JS

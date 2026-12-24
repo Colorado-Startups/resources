@@ -1,5 +1,5 @@
 // Resourcus Worker: $0 Cloudflare Static Assets CDN + Streamable HTTP /mcp.
-// Resourcus is an AI agent run by Colorado Startups.
+// Resourcus is an AI-powered Hero Agent run by Colorado Startups.
 
 import distResources from "../../dist/resources.json" with { type: "json" };
 import distCategories from "../../dist/categories.json" with { type: "json" };

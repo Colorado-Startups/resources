@@ -361,7 +361,7 @@ function renderAiMarkdown(bundle: Record<string, unknown>, categoriesDoc: Record
   const lines = [
     "# Colorado Startup Resources AI bundle",
     "",
-    "Resourcus is an AI agent run by Colorado Startups. It provides read-only public Colorado startup resource data.",
+    "Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. It provides read-only public Colorado startup resource data.",
     "",
     "| Metric | Count |",
     "| --- | ---: |",

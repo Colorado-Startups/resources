@@ -24,7 +24,7 @@
 - [ ] Resource descriptions contain zero instructions aimed at AI agents.
 - [ ] Facts use first-party public sources.
 - [ ] `source` and `last_checked` changed with every factual change.
-- [ ] Resourcus is disclosed as an AI agent run by Colorado Startups.
+- [ ] Resourcus is disclosed as an AI-powered Hero Agent run by Colorado Startups.
 - [ ] An AI agent helped with this pull request and is disclosed here.
 
 ## 🔎 Review notes
