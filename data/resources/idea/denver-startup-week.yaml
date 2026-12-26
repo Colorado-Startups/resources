@@ -1,16 +1,16 @@
 id: denver-startup-week
-name: "Denver Startup Week"
+name: "Colorado Startup Week"
 url: "https://www.costartupweek.com/"
 stage: idea
 substage: educate
 city: Denver
 type: event
-description: "Startup week or weekend in Denver. Listed in the Ecosystem Canvas for founders at the idea stage."
+description: "Annual startup week in Denver, formerly Denver Startup Week."
 tags:
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-12-22"
+last_checked: "2026-12-26"
 address: "930 15th St, Denver, Colorado 80202"
 lat: 39.745761
 lon: -104.995496

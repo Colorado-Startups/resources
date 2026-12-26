@@ -1,6 +1,6 @@
 id: fort-collins-creator-hub
 name: Fort Collins Creator Hub
-url: http://www.fortcollinscreatorhub.org/
+url: "https://www.fortcollinscreatorhub.org/"
 stage: idea
 substage: validate
 city: Fort Collins
@@ -10,7 +10,7 @@ tags:
   - hackathon
 source: canvas-2026
 status: active
-last_checked: "2026-11-02"
+last_checked: "2026-12-26"
 address: "1304 Duff Dr #11, Fort Collins, Colorado 80524"
 lat: 40.590357
 lon: -105.052414
