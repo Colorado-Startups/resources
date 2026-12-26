@@ -1,16 +1,16 @@
 id: fort-collins-startup-week
-name: "Fort Collins Startup Week"
-url: "https://startupfoco.com/"
+name: "Founded in FoCo"
+url: "https://foundedinfoco.com/"
 stage: idea
 substage: educate
 city: "Fort Collins"
 type: event
-description: "Startup week or weekend in Fort Collins."
+description: "Annual startup week in Fort Collins, formerly Fort Collins Startup Week."
 tags:
   - events
 source: canvas-2026
 status: active
-last_checked: "2026-12-22"
+last_checked: "2026-12-26"
 address: "1200 Raintree Dr, Fort Collins, Colorado 80526"
 lat: 40.555928
 lon: -105.097944

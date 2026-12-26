@@ -1,6 +1,6 @@
 id: colorado-office-of-information-technology
 name: Colorado Office of Information Technology
-url: http://www.oit.state.co.us/
+url: "https://oit.colorado.gov/"
 stage: support
 substage: organizations
 city: statewide
@@ -10,4 +10,4 @@ tags:
   - economic-development
 source: canvas-2026
 status: active
-last_checked: "2026-10-18"
+last_checked: "2026-12-26"
