@@ -403,7 +403,9 @@ function normalizeSubpathAssetUrls(content: string, kind: "html" | "js"): string
     .replaceAll(
       'const mcpUrl = location.origin + "/mcp";',
       'const mcpUrl = location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp";',
-    );
+    )
+    .replaceAll("{ mcpServers: { knowstor:", "{ mcpServers: { resourcus:")
+    .replaceAll("{ mcpServers: { resourzeus:", "{ mcpServers: { resourcus:");
 }
 
 interface UpstreamAtlasModule {

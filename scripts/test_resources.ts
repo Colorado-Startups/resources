@@ -257,6 +257,10 @@ describe("Colorado Startup Resources corpus and safety", () => {
       appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp"'),
       "app.js should route .github.io MCP setup to live Resourcus endpoint while keeping Worker origin + /mcp",
     );
+    assert.ok(
+      appJs.includes("{ mcpServers: { resourcus:"),
+      "app.js MCP setup snippet must use mcpServers.resourcus so it does not overwrite standalone Knowstor",
+    );
     assert.ok(html.includes('id="atlas-hud"'), "missing upstream Atlas HUD container");
     assert.ok(html.includes("Coverage Matrix"), "missing upstream Coverage Matrix");
     assert.ok(html.includes("60-Second Micro-Bounties"), "missing upstream Micro-Bounties");
