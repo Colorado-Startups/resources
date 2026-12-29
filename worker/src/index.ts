@@ -170,7 +170,7 @@ export function createWorkerApp(
 
       if (url.pathname === "/" && request.method === "GET") {
         return new Response(
-          "Static UI requires env.ASSETS built from pinned Colorado-Startups/resourzeus.",
+          "Static UI requires env.ASSETS built from pinned Colorado-Startups/knowstor.",
           {
             status: 503,
             headers: {

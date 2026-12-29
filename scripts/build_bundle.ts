@@ -403,7 +403,9 @@ function normalizeSubpathAssetUrls(content: string, kind: "html" | "js"): string
     .replaceAll(
       'const mcpUrl = location.origin + "/mcp";',
       'const mcpUrl = location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp";',
-    );
+    )
+    .replaceAll("{ mcpServers: { knowstor:", "{ mcpServers: { resourcus:")
+    .replaceAll("{ mcpServers: { resourzeus:", "{ mcpServers: { resourcus:");
 }
 
 interface UpstreamAtlasModule {
@@ -561,14 +563,14 @@ export async function buildDirectory(
     ),
   };
 
-  const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), "resourzeus-ui-"));
+  const stagingDir = fs.mkdtempSync(path.join(os.tmpdir(), "knowstor-ui-"));
   let upstreamAtlasReport: Record<string, unknown>;
   let indexHtml: string;
   let stylesCss: string;
   let appJs: string;
   let faviconSvg: string;
   try {
-    fs.copyFileSync(path.join(root, "resourzeus.config.yaml"), path.join(stagingDir, "resourzeus.config.yaml"));
+    fs.copyFileSync(path.join(root, "knowstor.config.yaml"), path.join(stagingDir, "knowstor.config.yaml"));
     fs.copyFileSync(taxPath, path.join(stagingDir, "taxonomy.json"));
     const linkHealthFile = options.linkHealthPath ?? path.join(root, "dist", "link-health.json");
     const maxAgeDays = options.linkHealthMaxAgeDays ?? parseLinkHealthMaxAgeDays(process.env.LINK_HEALTH_MAX_AGE_DAYS);

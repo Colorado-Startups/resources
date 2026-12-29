@@ -243,7 +243,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.ok(validateRecord(spaceSource, "idea/example-resource.yaml", taxonomy).errors.some((e) => e.includes("geo_source")));
   });
 
-  it("uses relative feed URLs and pinned Resourzeus Atlas UI in dist/public", async () => {
+  it("uses relative feed URLs and pinned Knowstor Atlas UI in dist/public", async () => {
     assert.equal(await buildDirectory({ write: true }), 0);
     const html = fs.readFileSync(path.join(ROOT, "dist", "public", "index.html"), "utf8");
     const appJs = fs.readFileSync(path.join(ROOT, "dist", "public", "app.js"), "utf8");
@@ -257,6 +257,10 @@ describe("Colorado Startup Resources corpus and safety", () => {
       appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp"'),
       "app.js should route .github.io MCP setup to live Resourcus endpoint while keeping Worker origin + /mcp",
     );
+    assert.ok(
+      appJs.includes("{ mcpServers: { resourcus:"),
+      "app.js MCP setup snippet must use mcpServers.resourcus so it does not overwrite standalone Knowstor",
+    );
     assert.ok(html.includes('id="atlas-hud"'), "missing upstream Atlas HUD container");
     assert.ok(html.includes("Coverage Matrix"), "missing upstream Coverage Matrix");
     assert.ok(html.includes("60-Second Micro-Bounties"), "missing upstream Micro-Bounties");
@@ -268,11 +272,11 @@ describe("Colorado Startup Resources corpus and safety", () => {
     const pubCategories = loadJson<Record<string, unknown>>(path.join(ROOT, "dist", "public", "categories.json"));
     const pubAtlas = loadJson<{ schema: string; covered_cells: number }>(path.join(ROOT, "dist", "public", "atlas.json"));
     assert.ok(pubCategories && typeof pubCategories === "object");
-    assert.equal(pubAtlas.schema, "colorado-startups.resourzeus.atlas/v1");
+    assert.equal(pubAtlas.schema, "colorado-startups.knowstor.atlas/v1");
     assert.ok(pubAtlas.covered_cells > 0);
   });
 
-  it("pins upstream resourzeus engine cleanly, retires forked UI, and configures wiki mirror", () => {
+  it("pins upstream knowstor engine cleanly, retires forked UI, and configures wiki mirror", () => {
     const lock = loadProductLock(ROOT);
     assert.equal(lock.schema, PRODUCT_LOCK_SCHEMA);
     assert.equal(lock.repo, EXPECTED_UPSTREAM_REPO);
@@ -509,7 +513,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
       fs.writeFileSync(path.join(tmpRoot, ".gitignore"), ".upstream/\ndist/\n", "utf8");
       execFileSync("git", ["init"], { cwd: tmpRoot, stdio: "pipe" });
       fs.copyFileSync(path.join(ROOT, "product.lock"), path.join(tmpRoot, "product.lock"));
-      fs.copyFileSync(path.join(ROOT, "resourzeus.config.yaml"), path.join(tmpRoot, "resourzeus.config.yaml"));
+      fs.copyFileSync(path.join(ROOT, "knowstor.config.yaml"), path.join(tmpRoot, "knowstor.config.yaml"));
       fs.copyFileSync(path.join(ROOT, "taxonomy.json"), path.join(tmpRoot, "taxonomy.json"));
       fs.symlinkSync(path.join(ROOT, UPSTREAM_DIR), path.join(tmpRoot, UPSTREAM_DIR));
 

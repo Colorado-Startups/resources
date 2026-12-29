@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Pure Node 24+ TypeScript upstream sync and zero-drift verifier for pinned Colorado-Startups/resourzeus.
+// Pure Node 24+ TypeScript upstream sync and zero-drift verifier for pinned Colorado-Startups/knowstor.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const PRODUCT_LOCK_SCHEMA = "colorado-startups.product-lock/v1";
-export const EXPECTED_UPSTREAM_REPO = "Colorado-Startups/resourzeus";
+export const EXPECTED_UPSTREAM_REPO = "Colorado-Startups/knowstor";
 export const UPSTREAM_DIR = ".upstream";
 
 const COMMIT_RE = /^[0-9a-f]{40}$/;
@@ -140,7 +140,7 @@ export function syncUpstream(root = ROOT, options: { localPath?: string; force?:
   const upstreamDir = path.join(root, UPSTREAM_DIR);
   const tmpDir = path.join(root, `${UPSTREAM_DIR}.tmp-${process.pid}`);
   const readyPath = path.join(tmpDir, ".synced-commit");
-  const candidateLocal = options.localPath ?? process.env.RESOURZEUS_LOCAL_PATH ?? "";
+  const candidateLocal = options.localPath || process.env.KNOWSTOR_LOCAL_PATH || process.env.RESOURZEUS_LOCAL_PATH || "";
   const repoUrl =
     candidateLocal && fs.existsSync(candidateLocal)
       ? path.resolve(candidateLocal)
