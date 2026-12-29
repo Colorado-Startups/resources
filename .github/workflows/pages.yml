@@ -9,7 +9,7 @@ on:
       - "taxonomy.json"
       - "sources.yaml"
       - "product.lock"
-      - "resourzeus.config.yaml"
+      - "knowstor.config.yaml"
       - "scripts/**"
       - ".github/workflows/pages.yml"
   workflow_run:

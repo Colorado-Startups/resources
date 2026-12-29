@@ -7,7 +7,7 @@
 - [📦 Code & Pure TS Docs](https://github.com/Colorado-Startups/resources)
 - [🌐 Live Worker](https://resourcus.coloradostartups.workers.dev/)
 - [🔌 Resourcus MCP](https://coloradostartups.org/connect/#resourcus)
-- [⚡ Engine: Resourzeus](https://github.com/Colorado-Startups/resourzeus/wiki)
+- [⚡ Engine: Knowstor](https://github.com/Colorado-Startups/knowstor/wiki)
 
 ## 🏛️ Ecosystem Hubs
 - [🏔️ Website](https://github.com/Colorado-Startups/website/wiki)

@@ -42,7 +42,7 @@ function createAssetsEnv(dir = pubDir) {
   };
 }
 
-test("worker serves pinned Resourzeus Atlas UI via env.ASSETS and open data feeds", async () => {
+test("worker serves pinned Knowstor Atlas UI via env.ASSETS and open data feeds", async () => {
   const app = createWorkerApp(distResources, distCategories);
   const assetsEnv = createAssetsEnv();
   const res = await app.fetch(new Request("https://resources.example.com/"), assetsEnv);

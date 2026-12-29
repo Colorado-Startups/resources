@@ -41,7 +41,7 @@ The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin`
 flowchart LR
   A["832 YAML records<br>data/resources (758 active)"] --> B["TypeScript validator<br>tools/checks.ts + schema"]
   T["taxonomy.json<br>10 cat + 4 stages + 14 reg + 30 shared hosts"] --> B
-  E0["Pinned resourzeus engine<br>product.lock + sync_upstream.ts"] --> B
+  E0["Pinned knowstor engine<br>product.lock + sync_upstream.ts"] --> B
   B --> C["dist/resources.json<br>AI-ready bundle"]
   B --> D["dist/public/<br>Upstream Atlas UI + Static Assets"]
   B --> E["dist/resources-ai.md<br>Markdown corpus"]
@@ -306,7 +306,7 @@ node scripts/harvest.ts --dry-run
 | Item | Terms |
 | --- | --- |
 | Data | CC BY 4.0. See `LICENSES/CC-BY-4.0.txt`. Credit Colorado Startups and link `https://coloradostartups.org/data/`. |
-| Engine modules | Apache 2.0 pinned from `Colorado-Startups/resourzeus` via `product.lock` and `scripts/sync_upstream.ts`. See `LICENSES/Apache-2.0.txt` and `NOTICE`. |
+| Engine modules | Apache 2.0 pinned from `Colorado-Startups/knowstor` via `product.lock` and `scripts/sync_upstream.ts`. See `LICENSES/Apache-2.0.txt` and `NOTICE`. |
 | Wiki mirror | PR-reviewed `docs/wiki/` mirrored to the GitHub Wiki by `.github/workflows/wiki.yml`. |
 | Code | `CC0-1.0 OR 0BSD`. See `LICENSE` and `LICENSES/0BSD.txt`. |
 | Everything else | CC0 1.0. See `LICENSE`. |
