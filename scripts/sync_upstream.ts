@@ -140,7 +140,7 @@ export function syncUpstream(root = ROOT, options: { localPath?: string; force?:
   const upstreamDir = path.join(root, UPSTREAM_DIR);
   const tmpDir = path.join(root, `${UPSTREAM_DIR}.tmp-${process.pid}`);
   const readyPath = path.join(tmpDir, ".synced-commit");
-  const candidateLocal = options.localPath ?? process.env.KNOWSTOR_LOCAL_PATH ?? process.env.RESOURZEUS_LOCAL_PATH ?? "";
+  const candidateLocal = options.localPath || process.env.KNOWSTOR_LOCAL_PATH || process.env.RESOURZEUS_LOCAL_PATH || "";
   const repoUrl =
     candidateLocal && fs.existsSync(candidateLocal)
       ? path.resolve(candidateLocal)
