@@ -68,12 +68,12 @@ export const EXPECTED_REGIONS = new Set([
 
 export const EXPECTED_NAMED_CORRIDORS: Record<string, readonly [string, string, string]> = {
   "photon-mountain": ["Photon Mountain", "photonmountain.co", "Boulder, Golden, Arvada, Denver"],
-  "space-peak": ["Space Peak", "spacepeak.co", "Colorado Springs, Fountain"],
-  "fusion-canyon": ["Fusion Canyon", "fusioncanyon.co", "Fort Collins, Loveland, Windsor"],
-  "genome-basin": ["Genome Basin", "genomebasin.co", "Fitzsimons / CU Anschutz west toward central Denver"],
-  "aero-plateau": ["Aero Plateau", "aeroplateau.co", "DIA / CASP through Aurora to Centennial Airport"],
-  "therma-caldera": ["Therma Caldera", "thermacaldera.co", "Durango / Southwest Colorado"],
-  "helios-mesa": ["Helios Mesa", "heliosmesa.co", "Grand Junction / Fruita / Palisade"],
+  "fluxon-ridge": ["Fluxon Ridge", "fluxon-ridge.coloradostartups.org", "Colorado Springs, Fountain"],
+  "plasma-prairie": ["Plasma Prairie", "plasma-prairie.coloradostartups.org", "Fort Collins, Loveland, Windsor"],
+  "neuron-basin": ["Neuron Basin", "neuron-basin.coloradostartups.org", "Fitzsimons / CU Anschutz west toward central Denver"],
+  "graviton-upland": ["Graviton Upland", "graviton-upland.coloradostartups.org", "DIA / CASP through Aurora to Centennial Airport"],
+  "therma-mesa": ["Therma Mesa", "thermamesa.co", "Durango / Southwest Colorado"],
+  "zeolite-plateau": ["Zeolite Plateau", "zeolite-plateau.coloradostartups.org", "Grand Junction / Fruita / Palisade"],
 };
 
 export const EXPECTED_CORRIDORS = new Set<string>([

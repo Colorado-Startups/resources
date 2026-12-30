@@ -297,39 +297,39 @@
       "geography": "Boulder, Golden, Arvada, Denver",
       "summary": "Boulder, Golden, Arvada and Denver."
     },
-    "space-peak": {
-      "label": "Space Peak",
-      "domain": "spacepeak.co",
+    "fluxon-ridge": {
+      "label": "Fluxon Ridge",
+      "domain": "fluxon-ridge.coloradostartups.org",
       "geography": "Colorado Springs, Fountain",
       "summary": "Colorado Springs and Fountain."
     },
-    "fusion-canyon": {
-      "label": "Fusion Canyon",
-      "domain": "fusioncanyon.co",
+    "plasma-prairie": {
+      "label": "Plasma Prairie",
+      "domain": "plasma-prairie.coloradostartups.org",
       "geography": "Fort Collins, Loveland, Windsor",
       "summary": "Fort Collins, Loveland and Windsor."
     },
-    "genome-basin": {
-      "label": "Genome Basin",
-      "domain": "genomebasin.co",
+    "neuron-basin": {
+      "label": "Neuron Basin",
+      "domain": "neuron-basin.coloradostartups.org",
       "geography": "Fitzsimons / CU Anschutz west toward central Denver",
       "summary": "Fitzsimons and CU Anschutz west toward central Denver."
     },
-    "aero-plateau": {
-      "label": "Aero Plateau",
-      "domain": "aeroplateau.co",
+    "graviton-upland": {
+      "label": "Graviton Upland",
+      "domain": "graviton-upland.coloradostartups.org",
       "geography": "DIA / CASP through Aurora to Centennial Airport",
       "summary": "DIA and CASP through Aurora to Centennial Airport."
     },
-    "therma-caldera": {
-      "label": "Therma Caldera",
-      "domain": "thermacaldera.co",
+    "therma-mesa": {
+      "label": "Therma Mesa",
+      "domain": "thermamesa.co",
       "geography": "Durango / Southwest Colorado",
       "summary": "Durango and Southwest Colorado."
     },
-    "helios-mesa": {
-      "label": "Helios Mesa",
-      "domain": "heliosmesa.co",
+    "zeolite-plateau": {
+      "label": "Zeolite Plateau",
+      "domain": "zeolite-plateau.coloradostartups.org",
       "geography": "Grand Junction / Fruita / Palisade",
       "summary": "Grand Junction, Fruita, Palisade, and the Western Slope."
     },
@@ -348,62 +348,62 @@
       "corridor": "photon-mountain",
       "city_corridors": {
         "aurora": [
-          "genome-basin",
-          "aero-plateau"
+          "neuron-basin",
+          "graviton-upland"
         ],
         "centennial": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "englewood": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "lone tree": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "watkins": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "greenwood village": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "parker": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "littleton": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "highlands ranch": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "castle rock": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "bennett": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "foxfield": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "dove valley": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "inverness": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "meridian": [
-          "aero-plateau"
+          "graviton-upland"
         ],
         "glendale": [
-          "genome-basin"
+          "neuron-basin"
         ],
         "cherry hills village": [
-          "genome-basin"
+          "neuron-basin"
         ],
         "sheridan": [
-          "genome-basin"
+          "neuron-basin"
         ],
         "commerce city": [
-          "genome-basin"
+          "neuron-basin"
         ]
       },
       "cities": [
@@ -455,7 +455,7 @@
     },
     "northern-colorado": {
       "label": "Northern Colorado",
-      "corridor": "fusion-canyon",
+      "corridor": "plasma-prairie",
       "cities": [
         "Fort Collins",
         "Loveland",
@@ -471,7 +471,7 @@
     },
     "pikes-peak": {
       "label": "Pikes Peak",
-      "corridor": "space-peak",
+      "corridor": "fluxon-ridge",
       "cities": [
         "Colorado Springs",
         "Fountain",
@@ -484,7 +484,7 @@
     },
     "western-slope": {
       "label": "Western Slope",
-      "corridor": "helios-mesa",
+      "corridor": "zeolite-plateau",
       "cities": [
         "Grand Junction",
         "Fruita",
@@ -523,7 +523,7 @@
     },
     "southwest-colorado": {
       "label": "Southwest Colorado",
-      "corridor": "therma-caldera",
+      "corridor": "therma-mesa",
       "cities": [
         "Durango",
         "Cortez",
@@ -600,7 +600,7 @@
       "corridor": "elsewhere",
       "city_corridors": {
         "pueblo": [
-          "space-peak"
+          "fluxon-ridge"
         ]
       },
       "cities": [

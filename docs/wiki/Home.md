@@ -17,7 +17,7 @@ flowchart LR
 | Metric | State |
 | --- | --- |
 | Implementation | Pure Node.js 24+ erasable TypeScript (`0` Python files, `0` runtime npm deps) |
-| Taxonomy | `10` categories x `4` Canvas stages x `7` locked `.co` regions (`30` documented `shared_domain_hosts`, `31` `sources.yaml` entries (`28` page, `3` manual); `17` active `helios-mesa` resources) |
+| Taxonomy | `10` categories x `4` Canvas stages x `7` locked regions (`2` `.co` + `5` `.coloradostartups.org` subdomains) (`30` documented `shared_domain_hosts`, `31` `sources.yaml` entries (`28` page, `3` manual); `17` active `zeolite-plateau` resources) |
 | Catalog records | `832` total: `758` active (`91.1%`), `0` in review, `74` retired (`0` unannotated domains, `0` duplicate URLs; [`PR #32`](https://github.com/Colorado-Startups/resources/pull/32), [`PR #35`](https://github.com/Colorado-Startups/resources/pull/35), [`PR #36`](https://github.com/Colorado-Startups/resources/pull/36), [`PR #37`](https://github.com/Colorado-Startups/resources/pull/37), [`PR #38`](https://github.com/Colorado-Startups/resources/pull/38), [`PR #39`](https://github.com/Colorado-Startups/resources/pull/39), [`PR #40`](https://github.com/Colorado-Startups/resources/pull/40), [`PR #41`](https://github.com/Colorado-Startups/resources/pull/41), [`PR #42`](https://github.com/Colorado-Startups/resources/pull/42), [`PR #43`](https://github.com/Colorado-Startups/resources/pull/43), [`PR #45`](https://github.com/Colorado-Startups/resources/pull/45), [`PR #46`](https://github.com/Colorado-Startups/resources/pull/46), [`PR #47`](https://github.com/Colorado-Startups/resources/pull/47)) |
 | Geocoding & Atlas | `490 / 615` active physical geocoded (`79.67%`; `143` statewide/online); `76 / 140` category-by-region cells (`63%` endowed launch) computed by pinned upstream `knowstor` |
 | Open license | Data: `CC BY 4.0`; Engine: `Apache 2.0`; Code: `CC0-1.0 OR 0BSD`; Everything else: `CC0 1.0` |
@@ -30,7 +30,7 @@ flowchart LR
 
 ## 🤖 Resourcus MCP (`READ_ONLY`)
 
-Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it (Brand Decision 147, [`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0)).
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it (Brand Decisions 147 and 151 to 156, [`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0)).
 
 | Tool | Purpose |
 | --- | --- |

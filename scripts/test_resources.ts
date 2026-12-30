@@ -83,56 +83,56 @@ describe("Colorado Startup Resources corpus and safety", () => {
     }
   });
 
-  it("keeps all 14 regions intact including Aurora dual-corridor, Durango therma-caldera, and Western Slope helios-mesa", () => {
+  it("keeps all 14 regions intact including Aurora dual-corridor, Durango therma-mesa, and Western Slope zeolite-plateau", () => {
     assert.deepEqual(new Set(Object.keys(taxonomy.regions)), EXPECTED_REGIONS);
-    assert.equal(taxonomy.regions["southwest-colorado"]?.corridor, "therma-caldera");
-    assert.equal(taxonomy.regions["western-slope"]?.corridor, "helios-mesa");
+    assert.equal(taxonomy.regions["southwest-colorado"]?.corridor, "therma-mesa");
+    assert.equal(taxonomy.regions["western-slope"]?.corridor, "zeolite-plateau");
     assert.ok(taxonomy.regions["southwest-colorado"]?.cities.includes("Durango"));
     assert.ok(taxonomy.regions["denver-metro"]?.cities.includes("Aurora"));
-    assert.deepEqual(corridorsFor({ city: "Aurora" }, "denver-metro", taxonomy), ["genome-basin", "aero-plateau"]);
+    assert.deepEqual(corridorsFor({ city: "Aurora" }, "denver-metro", taxonomy), ["neuron-basin", "graviton-upland"]);
 
     const durango = records.filter((r) => r.city === "Durango");
     assert.ok(durango.length > 0);
-    assert.ok(durango.every((r) => r.corridor === "therma-caldera"));
+    assert.ok(durango.every((r) => r.corridor === "therma-mesa"));
 
-    const heliosActive = records.filter((r) => r.status === "active" && r.corridors.includes("helios-mesa"));
-    assert.ok(heliosActive.length >= 5, `expected >= 5 active helios-mesa resources, got ${heliosActive.length}`);
+    const heliosActive = records.filter((r) => r.status === "active" && r.corridors.includes("zeolite-plateau"));
+    assert.ok(heliosActive.length >= 5, `expected >= 5 active zeolite-plateau resources, got ${heliosActive.length}`);
 
     const cityChecks: ReadonlyArray<readonly [string, string, string]> = [
-      ["Bayfield", "southwest-colorado", "therma-caldera"],
-      ["Bennett", "denver-metro", "aero-plateau"],
-      ["Cascade", "pikes-peak", "space-peak"],
-      ["Castle Rock", "denver-metro", "aero-plateau"],
-      ["Cherry Hills Village", "denver-metro", "genome-basin"],
-      ["Clifton", "western-slope", "helios-mesa"],
-      ["Commerce City", "denver-metro", "genome-basin"],
-      ["Dolores", "southwest-colorado", "therma-caldera"],
-      ["Dove Valley", "denver-metro", "aero-plateau"],
-      ["Evans", "northern-colorado", "fusion-canyon"],
+      ["Bayfield", "southwest-colorado", "therma-mesa"],
+      ["Bennett", "denver-metro", "graviton-upland"],
+      ["Cascade", "pikes-peak", "fluxon-ridge"],
+      ["Castle Rock", "denver-metro", "graviton-upland"],
+      ["Cherry Hills Village", "denver-metro", "neuron-basin"],
+      ["Clifton", "western-slope", "zeolite-plateau"],
+      ["Commerce City", "denver-metro", "neuron-basin"],
+      ["Dolores", "southwest-colorado", "therma-mesa"],
+      ["Dove Valley", "denver-metro", "graviton-upland"],
+      ["Evans", "northern-colorado", "plasma-prairie"],
       ["Evergreen", "denver-metro", "photon-mountain"],
-      ["Foxfield", "denver-metro", "aero-plateau"],
-      ["Glendale", "denver-metro", "genome-basin"],
-      ["Greenwood Village", "denver-metro", "aero-plateau"],
-      ["Highlands Ranch", "denver-metro", "aero-plateau"],
-      ["Ignacio", "southwest-colorado", "therma-caldera"],
-      ["Inverness", "denver-metro", "aero-plateau"],
-      ["Johnstown", "northern-colorado", "fusion-canyon"],
-      ["Littleton", "denver-metro", "aero-plateau"],
-      ["Loma", "western-slope", "helios-mesa"],
+      ["Foxfield", "denver-metro", "graviton-upland"],
+      ["Glendale", "denver-metro", "neuron-basin"],
+      ["Greenwood Village", "denver-metro", "graviton-upland"],
+      ["Highlands Ranch", "denver-metro", "graviton-upland"],
+      ["Ignacio", "southwest-colorado", "therma-mesa"],
+      ["Inverness", "denver-metro", "graviton-upland"],
+      ["Johnstown", "northern-colorado", "plasma-prairie"],
+      ["Littleton", "denver-metro", "graviton-upland"],
+      ["Loma", "western-slope", "zeolite-plateau"],
       ["Lyons", "boulder-valley", "photon-mountain"],
-      ["Meridian", "denver-metro", "aero-plateau"],
-      ["Mountain Village", "southwest-colorado", "therma-caldera"],
+      ["Meridian", "denver-metro", "graviton-upland"],
+      ["Mountain Village", "southwest-colorado", "therma-mesa"],
       ["Nederland", "boulder-valley", "photon-mountain"],
-      ["Olathe", "western-slope", "helios-mesa"],
-      ["Orchard Mesa", "western-slope", "helios-mesa"],
-      ["Parachute", "western-slope", "helios-mesa"],
-      ["Parker", "denver-metro", "aero-plateau"],
-      ["Pueblo", "south-central", "space-peak"],
-      ["Redlands", "western-slope", "helios-mesa"],
-      ["Rico", "southwest-colorado", "therma-caldera"],
-      ["Security-Widefield", "pikes-peak", "space-peak"],
-      ["Sheridan", "denver-metro", "genome-basin"],
-      ["Silt", "western-slope", "helios-mesa"],
+      ["Olathe", "western-slope", "zeolite-plateau"],
+      ["Orchard Mesa", "western-slope", "zeolite-plateau"],
+      ["Parachute", "western-slope", "zeolite-plateau"],
+      ["Parker", "denver-metro", "graviton-upland"],
+      ["Pueblo", "south-central", "fluxon-ridge"],
+      ["Redlands", "western-slope", "zeolite-plateau"],
+      ["Rico", "southwest-colorado", "therma-mesa"],
+      ["Security-Widefield", "pikes-peak", "fluxon-ridge"],
+      ["Sheridan", "denver-metro", "neuron-basin"],
+      ["Silt", "western-slope", "zeolite-plateau"],
       ["Wheat Ridge", "denver-metro", "photon-mountain"],
     ];
     for (const [city, expectedRegion, expectedCorridor] of cityChecks) {
@@ -189,7 +189,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
       regions: Record<string, { city_corridors?: Record<string, string[]> }>;
     }>(path.join(ROOT, "dist", "categories.json"));
     assert.ok(Array.isArray(categories.category_priority) && categories.category_priority.length === 10);
-    assert.deepEqual(categories.regions["denver-metro"]?.city_corridors?.aurora, ["genome-basin", "aero-plateau"]);
+    assert.deepEqual(categories.regions["denver-metro"]?.city_corridors?.aurora, ["neuron-basin", "graviton-upland"]);
 
     assert.throws(() => parseResourceYaml('name: "bad \\q"\n', "test.yaml"), ResourceFormatError);
     assert.throws(() => parseResourceYaml('name: "a" "b"\n', "test.yaml"), ResourceFormatError);
