@@ -71,9 +71,9 @@ test("worker serves pinned Knowstor Atlas UI via env.ASSETS and open data feeds"
   assert.equal(jsonRes.status, 200);
   const data = (await jsonRes.json()) as { count: number; counts: { corridor: Record<string, number> } };
   assert.ok(data.count > 500);
-  assert.ok(data.counts.corridor["genome-basin"] >= 3);
-  assert.ok(data.counts.corridor["aero-plateau"] >= 7);
-  assert.ok(data.counts.corridor["therma-caldera"] >= 5);
+  assert.ok(data.counts.corridor["neuron-basin"] >= 3);
+  assert.ok(data.counts.corridor["graviton-upland"] >= 7);
+  assert.ok(data.counts.corridor["therma-mesa"] >= 5);
 
   const catRes = await app.fetch(new Request("https://resources.example.com/categories.json"), assetsEnv);
   assert.equal(catRes.status, 200);
@@ -88,8 +88,8 @@ test("worker serves pinned Knowstor Atlas UI via env.ASSETS and open data feeds"
   assert.match(mdText, /\| `programs` \|/);
   const fitzLine = mdText.split("\n").find((line) => line.includes("| fitzsimons-innovation-community |"));
   assert.ok(fitzLine, "expected fitzsimons-innovation-community row in /resources-ai.md");
-  assert.match(fitzLine, /genome-basin/);
-  assert.match(fitzLine, /aero-plateau/);
+  assert.match(fitzLine, /neuron-basin/);
+  assert.match(fitzLine, /graviton-upland/);
 
   const noAssetsRoot = await app.fetch(new Request("https://resources.example.com/"));
   assert.equal(noAssetsRoot.status, 503);
@@ -107,7 +107,7 @@ test("worker handles Streamable HTTP /mcp queries for all newly populated corrid
   assert.equal(disc.status, 200);
   assert.equal(((await disc.json()) as { name: string }).name, "resourcus");
 
-  for (const corridor of ["genome-basin", "aero-plateau", "therma-caldera"]) {
+  for (const corridor of ["neuron-basin", "graviton-upland", "therma-mesa"]) {
     const rpc = await app.fetch(
       new Request("https://resources.example.com/mcp", {
         method: "POST",

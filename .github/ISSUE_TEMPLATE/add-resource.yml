@@ -22,14 +22,14 @@ body:
         | Corridor slug | Domain | Geography |
         | --- | --- | --- |
         | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
-        | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-        | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-        | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
-        | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-        | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
-        | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+        | `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+        | `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+        | `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons / CU Anschutz west toward central Denver |
+        | `graviton-upland` | `graviton-upland.coloradostartups.org` | DIA / CASP through Aurora to Centennial Airport |
+        | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+        | `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction / Fruita / Palisade |
 
-        Aurora maps to both genome-basin and aero-plateau. Southwest Colorado and Durango map to therma-caldera. Western Slope maps to helios-mesa.
+        Aurora maps to both neuron-basin and graviton-upland. Southwest Colorado and Durango map to therma-mesa. Western Slope maps to zeolite-plateau.
   - type: input
     id: name
     attributes:

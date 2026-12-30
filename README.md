@@ -1,7 +1,7 @@
 # Colorado Startup Resources
 
 > Public Colorado Startup Resources (CSR) catalog and Resourcus MCP for founders building in Colorado.
-> Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it ([`Colorado-Startups/brand@v5.10.0`](https://github.com/Colorado-Startups/brand/releases/tag/v5.10.0), Decision 147).
+> Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it ([`Colorado-Startups/brand@v6.1.0`](https://github.com/Colorado-Startups/brand/releases/tag/v6.1.0), Decisions 147 and 151 to 156).
 
 ## 📊 Catalog pulse
 
@@ -24,16 +24,16 @@
 | Corridor | Slug | Domain | Geography |
 | --- | --- | --- | --- |
 | Photon Mountain | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
-| Space Peak | `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-| Fusion Canyon | `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| Genome Basin | `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
-| Aero Plateau | `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-| Therma Caldera | `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
-| Helios Mesa | `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+| Fluxon Ridge | `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+| Plasma Prairie | `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+| Neuron Basin | `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons / CU Anschutz west toward central Denver |
+| Graviton Upland | `graviton-upland` | `graviton-upland.coloradostartups.org` | DIA / CASP through Aurora to Centennial Airport |
+| Therma Mesa | `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| Zeolite Plateau | `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction / Fruita / Palisade |
 | Elsewhere in Colorado | `elsewhere` | none | Colorado communities outside the seven named corridors |
 | Statewide | `statewide` | none | statewide or online resources |
 
-The 14 Colorado resource regions stay intact. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-caldera`. Western Slope maps to `helios-mesa`.
+The 14 Colorado resource regions stay intact. Aurora maps to both `neuron-basin` and `graviton-upland`. Southwest Colorado and Durango map to `therma-mesa`. Western Slope maps to `zeolite-plateau`.
 
 ## 🗺️ Architecture
 

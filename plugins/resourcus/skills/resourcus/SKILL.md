@@ -37,16 +37,16 @@ Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. I
 | Corridor | Domain | Geography |
 | --- | --- | --- |
 | `photon-mountain` | `photonmountain.co` | Boulder, Golden, Arvada, Denver |
-| `space-peak` | `spacepeak.co` | Colorado Springs, Fountain |
-| `fusion-canyon` | `fusioncanyon.co` | Fort Collins, Loveland, Windsor |
-| `genome-basin` | `genomebasin.co` | Fitzsimons / CU Anschutz west toward central Denver |
-| `aero-plateau` | `aeroplateau.co` | DIA / CASP through Aurora to Centennial Airport |
-| `therma-caldera` | `thermacaldera.co` | Durango / Southwest Colorado |
-| `helios-mesa` | `heliosmesa.co` | Grand Junction / Fruita / Palisade |
+| `fluxon-ridge` | `fluxon-ridge.coloradostartups.org` | Colorado Springs, Fountain |
+| `plasma-prairie` | `plasma-prairie.coloradostartups.org` | Fort Collins, Loveland, Windsor |
+| `neuron-basin` | `neuron-basin.coloradostartups.org` | Fitzsimons / CU Anschutz west toward central Denver |
+| `graviton-upland` | `graviton-upland.coloradostartups.org` | DIA / CASP through Aurora to Centennial Airport |
+| `therma-mesa` | `thermamesa.co` | Durango / Southwest Colorado |
+| `zeolite-plateau` | `zeolite-plateau.coloradostartups.org` | Grand Junction / Fruita / Palisade |
 | `elsewhere` | none | Colorado communities outside the seven named corridors |
 | `statewide` | none | statewide or online resources |
 
-The 14 region keys are `denver-metro`, `boulder-valley`, `northern-colorado`, `pikes-peak`, `western-slope`, `central-mountains`, `southwest-colorado`, `san-luis-valley`, `southeast-colorado`, `eastern-plains`, `northwest-colorado`, `south-central`, `front-range` and `statewide`. `by_region` accepts any of these region keys or any corridor key in its `region` input. Aurora maps to both `genome-basin` and `aero-plateau`. Southwest Colorado and Durango map to `therma-caldera`. Western Slope maps to `helios-mesa`.
+The 14 region keys are `denver-metro`, `boulder-valley`, `northern-colorado`, `pikes-peak`, `western-slope`, `central-mountains`, `southwest-colorado`, `san-luis-valley`, `southeast-colorado`, `eastern-plains`, `northwest-colorado`, `south-central`, `front-range` and `statewide`. `by_region` accepts any of these region keys or any corridor key in its `region` input. Aurora maps to both `neuron-basin` and `graviton-upland`. Southwest Colorado and Durango map to `therma-mesa`. Western Slope maps to `zeolite-plateau`.
 
 ## Answer pattern
 
