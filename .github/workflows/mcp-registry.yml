@@ -117,31 +117,45 @@ jobs:
         run: |
           set -euo pipefail
           node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
-          const url = "https://coloradostartups.org/mcp/resourcus";
+          const url = "https://coloradostartups.org/mcp/knowstor";
           const isValidInit = (msg) => Boolean(msg?.result?.serverInfo && msg?.result?.protocolVersion);
           try {
-            const res = await fetch(url, {
-              method: "POST",
-              headers: { "content-type": "application/json", "accept": "application/json, text/event-stream" },
-              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "mcp-registry-probe", version: "1.0.0" } } }),
-              signal: AbortSignal.timeout(20_000),
-            });
-            if (!res.ok) { console.log("live=false"); process.exit(0); }
-            const ct = (res.headers.get("content-type") ?? "").toLowerCase();
-            if (ct.includes("text/event-stream")) {
-              const text = await res.text();
-              let found = false;
-              for (const line of text.split(/\r?\n/)) {
-                if (!line.startsWith("data:")) continue;
-                try {
-                  if (isValidInit(JSON.parse(line.slice(5).trim()))) { found = true; break; }
-                } catch {}
+            const [res, cardRes] = await Promise.all([
+              fetch(url, {
+                method: "POST",
+                headers: { "content-type": "application/json", "accept": "application/json, text/event-stream" },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2026-07-28", capabilities: {}, clientInfo: { name: "mcp-registry-probe", version: "1.0.0" } } }),
+                signal: AbortSignal.timeout(20_000),
+              }),
+              fetch(`${url}/server-card`, { signal: AbortSignal.timeout(20_000) }),
+            ]);
+            let postOk = false;
+            if (res.status === 401) {
+              const www = (res.headers.get("www-authenticate") ?? "").toLowerCase();
+              postOk = www.includes("bearer") && www.includes("resource_metadata=");
+            } else if (res.ok) {
+              const ct = (res.headers.get("content-type") ?? "").toLowerCase();
+              if (ct.includes("text/event-stream")) {
+                const text = await res.text();
+                for (const line of text.split(/\r?\n/)) {
+                  if (!line.startsWith("data:")) continue;
+                  try {
+                    if (isValidInit(JSON.parse(line.slice(5).trim()))) { postOk = true; break; }
+                  } catch {}
+                }
+              } else {
+                const msg = await res.json();
+                postOk = isValidInit(msg);
               }
-              console.log(`live=${found}`);
-            } else {
-              const msg = await res.json();
-              console.log(`live=${isValidInit(msg)}`);
             }
+            let cardOk = false;
+            if (cardRes.status === 200) {
+              try {
+                const card = await cardRes.json();
+                cardOk = typeof card?.name === "string" && card.name.trim().length > 0;
+              } catch {}
+            }
+            console.log(`live=${postOk && cardOk}`);
           } catch {
             console.log("live=false");
           }

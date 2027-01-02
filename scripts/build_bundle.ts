@@ -402,7 +402,7 @@ function normalizeSubpathAssetUrls(content: string, kind: "html" | "js"): string
     .replaceAll('fetch("/resources.json")', 'fetch("resources.json")')
     .replaceAll(
       'const mcpUrl = location.origin + "/mcp";',
-      'const mcpUrl = location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp";',
+      'const mcpUrl = location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/knowstor" : location.origin + "/mcp";',
     )
     .replaceAll("{ mcpServers: { knowstor:", "{ mcpServers: { resourcus:")
     .replaceAll("{ mcpServers: { resourzeus:", "{ mcpServers: { resourcus:");

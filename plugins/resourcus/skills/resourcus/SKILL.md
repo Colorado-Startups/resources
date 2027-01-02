@@ -5,7 +5,7 @@ description: Use Resourcus, an AI-powered Hero Agent run by Colorado Startups, f
 
 # Resourcus by Colorado Startups
 
-Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. It is read-only, public and keyless. Use the Resourcus MCP server at `https://coloradostartups.org/mcp/resourcus` for questions about starting or growing a company in Colorado.
+Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model. It can make mistakes, so check each resource before you rely on it. It is read-only and requires a free Colorado Startups OAuth 2.1 account. Use the Knowstor MCP server at `https://coloradostartups.org/mcp/knowstor` for questions about starting or growing a company in Colorado.
 
 ## Tool map
 

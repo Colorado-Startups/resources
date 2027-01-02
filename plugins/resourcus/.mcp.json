@@ -2,7 +2,7 @@
   "mcpServers": {
     "resourcus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/resourcus"
+      "url": "https://coloradostartups.org/mcp/knowstor"
     }
   }
 }
