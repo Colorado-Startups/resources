@@ -79,17 +79,17 @@ flowchart LR
 
 ## 🔌 Connect Resourcus
 
-**Endpoint:** `https://coloradostartups.org/mcp/resourcus`
+**Endpoint:** `https://coloradostartups.org/mcp/knowstor` (requires a free [Colorado Startups](https://coloradostartups.org/login/) OAuth 2.1 account)
 
 | # | AI app | Setup shape | Key or sign-in |
 | ---: | --- | --- | --- |
-| 1 | Claude Desktop and Claude Code | remote HTTP or plugin | none |
-| 2 | OpenCode | `mcp.servers` with `oauth: false` | none |
-| 3 | Devin | `devin mcp add -s user` | none |
-| 4 | Zed | `context_servers` | none |
-| 5 | Goose | Streamable HTTP extension | none |
-| 6 | Copilot in VS Code | workspace `servers` or global `mcpServers` | none |
-| 7 | Gemini | `httpUrl` | none |
+| 1 | Claude Desktop and Claude Code | remote HTTP or plugin | OAuth 2.1 (free account) |
+| 2 | OpenCode | `mcp.servers` | OAuth 2.1 (free account) |
+| 3 | Devin | `devin mcp add -s user` | OAuth 2.1 (free account) |
+| 4 | Zed | `context_servers` | OAuth 2.1 (free account) |
+| 5 | Goose | Streamable HTTP extension | OAuth 2.1 (free account) |
+| 6 | Copilot in VS Code | workspace `servers` or global `mcpServers` | OAuth 2.1 (free account) |
+| 7 | Gemini | `httpUrl` | OAuth 2.1 (free account) |
 
 <details>
 <summary><strong>1. Claude Desktop and Claude Code</strong></summary>
@@ -100,12 +100,12 @@ Claude Desktop path:
 | ---: | --- |
 | 1 | Open Settings, then Connectors |
 | 2 | Choose Add custom connector |
-| 3 | Paste `https://coloradostartups.org/mcp/resourcus` |
+| 3 | Paste `https://coloradostartups.org/mcp/knowstor` |
 
 Claude Code command:
 
 ```bash
-claude mcp add --transport http resourcus https://coloradostartups.org/mcp/resourcus
+claude mcp add --transport http resourcus https://coloradostartups.org/mcp/knowstor
 ```
 
 Claude Code plugin:
@@ -129,8 +129,7 @@ Claude Code plugin:
     "servers": {
       "resourcus": {
         "type": "remote",
-        "url": "https://coloradostartups.org/mcp/resourcus",
-        "oauth": false
+        "url": "https://coloradostartups.org/mcp/knowstor"
       }
     }
   }
@@ -143,7 +142,7 @@ Claude Code plugin:
 <summary><strong>3. Devin</strong></summary>
 
 ```bash
-devin mcp add -s user resourcus https://coloradostartups.org/mcp/resourcus
+devin mcp add -s user resourcus https://coloradostartups.org/mcp/knowstor
 ```
 
 </details>
@@ -157,7 +156,7 @@ devin mcp add -s user resourcus https://coloradostartups.org/mcp/resourcus
 {
   "context_servers": {
     "resourcus": {
-      "url": "https://coloradostartups.org/mcp/resourcus"
+      "url": "https://coloradostartups.org/mcp/knowstor"
     }
   }
 }
@@ -173,7 +172,7 @@ Desktop path: Extensions, Add custom extension, Streamable HTTP.
 One-session command:
 
 ```bash
-goose session --with-streamable-http-extension "https://coloradostartups.org/mcp/resourcus"
+goose session --with-streamable-http-extension "https://coloradostartups.org/mcp/knowstor"
 ```
 
 `config.yaml`:
@@ -184,7 +183,7 @@ extensions:
     name: Resourcus by Colorado Startups
     type: streamable_http
     enabled: true
-    uri: https://coloradostartups.org/mcp/resourcus
+    uri: https://coloradostartups.org/mcp/knowstor
     timeout: 300
 ```
 
@@ -200,7 +199,7 @@ Workspace `.vscode/mcp.json` uses `servers`:
   "servers": {
     "resourcus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/resourcus"
+      "url": "https://coloradostartups.org/mcp/knowstor"
     }
   }
 }
@@ -213,7 +212,7 @@ Global `~/.copilot/mcp-config.json` uses `mcpServers`:
   "mcpServers": {
     "resourcus": {
       "type": "http",
-      "url": "https://coloradostartups.org/mcp/resourcus",
+      "url": "https://coloradostartups.org/mcp/knowstor",
       "tools": ["*"]
     }
   }
@@ -231,7 +230,7 @@ Global `~/.copilot/mcp-config.json` uses `mcpServers`:
 {
   "mcpServers": {
     "resourcus": {
-      "httpUrl": "https://coloradostartups.org/mcp/resourcus",
+      "httpUrl": "https://coloradostartups.org/mcp/knowstor",
       "timeout": 60000
     }
   }

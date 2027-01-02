@@ -2,16 +2,16 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Colorado-Startups/resourcus",
   "title": "Resourcus by Colorado Startups",
-  "description": "Resourcus, AI-powered Hero Agent run by Colorado Startups: read-only Colorado startup resources MCP.",
+  "description": "Resources MCP by Knowstor (AI-powered Hero Agent, Colorado Startups). Free OAuth 2.1 login.",
   "repository": {
     "url": "https://github.com/Colorado-Startups/resources",
     "source": "github"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://coloradostartups.org/mcp/resourcus"
+      "url": "https://coloradostartups.org/mcp/knowstor"
     }
   ]
 }

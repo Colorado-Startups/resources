@@ -171,8 +171,8 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.equal(server.name, "io.github.Colorado-Startups/resourcus");
     assert.equal(server.title, "Resourcus by Colorado Startups");
     assert.ok(server.description.length <= 100);
-    assert.ok(server.description.includes("AI-powered Hero Agent run by Colorado Startups"));
-    assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/resourcus");
+    assert.ok(server.description.includes("AI-powered Hero Agent"));
+    assert.equal(server.remotes[0]?.url, "https://coloradostartups.org/mcp/knowstor");
 
     const skill = fs.readFileSync(path.join(ROOT, "plugins", "resourcus", "skills", "resourcus", "SKILL.md"), "utf8");
     assert.ok(skill.includes("Resourcus is a Hero Agent run by Colorado Startups on an open-source AI model."));
@@ -254,7 +254,7 @@ describe("Colorado Startup Resources corpus and safety", () => {
     assert.equal(appJs.includes('fetch("/resources.json")'), false, "unexpected root-relative fetch in app.js");
     assert.ok(appJs.includes('fetch("resources.json")'), "missing relative fetch in app.js");
     assert.ok(
-      appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/resourcus" : location.origin + "/mcp"'),
+      appJs.includes('location.hostname.endsWith(".github.io") ? "https://coloradostartups.org/mcp/knowstor" : location.origin + "/mcp"'),
       "app.js should route .github.io MCP setup to live Resourcus endpoint while keeping Worker origin + /mcp",
     );
     assert.ok(
